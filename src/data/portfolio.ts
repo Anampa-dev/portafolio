@@ -1,0 +1,581 @@
+/**
+ * Fuente única de contenido del portafolio.
+ * Edita este archivo para actualizar textos, proyectos, trayectoria y enlaces.
+ * Los componentes solo leen de aquí: no hay textos de contenido dentro de /components.
+ */
+
+/* ───────────────────────── Tipos ───────────────────────── */
+
+export type ProjectStatus = "produccion" | "evolucion" | "prototipo" | "taller";
+
+export interface LinkItem {
+  label: string;
+  href: string;
+}
+
+export interface BusinessRule {
+  id: string;
+  rule: string;
+}
+
+export interface KeyDecision {
+  decision: string;
+  rationale: string;
+}
+
+export interface ArchitectureLayer {
+  name: string;
+  detail: string;
+}
+
+export interface CaseStudy {
+  slug: string;
+  index: string;
+  name: string;
+  codename?: string;
+  tagline: string;
+  category: string;
+  status: ProjectStatus;
+  summary: string;
+  stack: string[];
+  links: LinkItem[];
+  /** 1. Contexto y Problema de Negocio */
+  context: {
+    problem: string;
+    stakeholders: string[];
+    painPoints: string[];
+  };
+  /** 2. Solución y Flujo Operativo */
+  solution: {
+    overview: string;
+    asIs: string[];
+    toBe: string[];
+    businessRules: BusinessRule[];
+  };
+  /** 3. Arquitectura y Stack Técnico */
+  architecture: {
+    overview: string;
+    layers: ArchitectureLayer[];
+  };
+  /** 4. Mi Rol y Decisiones Clave */
+  role: {
+    summary: string;
+    responsibilities: string[];
+    decisions: KeyDecision[];
+  };
+  /** 5. Estado / Entregables */
+  delivery: {
+    statusNote: string;
+    deliverables: string[];
+    nextSteps: string[];
+    limitations: string;
+  };
+}
+
+export interface Pillar {
+  id: string;
+  title: string;
+  description: string;
+  skills: string[];
+  tools: string[];
+  /** Dónde se ve esta capacidad en los casos de estudio. */
+  evidence: { slug: string; note: string }[];
+}
+
+export interface TimelineItem {
+  org: string;
+  role: string;
+  period: string;
+  type: "academico" | "operativo";
+  status: string;
+  summary: string;
+  points: string[];
+  /** Lo que esa etapa aporta hoy a mi trabajo como analista. */
+  takeaways?: string[];
+}
+
+/* ───────────────────────── Etiquetas de estado ───────────────────────── */
+
+export const statusMeta: Record<ProjectStatus, { label: string; description: string }> = {
+  produccion: {
+    label: "En producción",
+    description: "Desplegado y accesible públicamente.",
+  },
+  evolucion: {
+    label: "En evolución",
+    description: "Desarrollo activo; funcionalidades núcleo en construcción o validación.",
+  },
+  prototipo: {
+    label: "Prototipo funcional",
+    description: "Flujo completo implementado y probado fuera de un entorno productivo.",
+  },
+  taller: {
+    label: "En el taller",
+    description: "Proyecto propio en construcción. Lo mostraré cuando esté a la altura de lo que imagino.",
+  },
+};
+
+/* ───────────────────────── Perfil ───────────────────────── */
+
+export const profile = {
+  name: "Gustavo",
+  role: "Analista de Negocio & Sistemas · Arquitectura de Producto",
+  location: "Lima, Perú",
+  headline: {
+    lead: "Del piso de tienda",
+    highlight: "al software que lo ordena.",
+  },
+  subheadline:
+    "Traduzco problemas operativos en soluciones digitales que funcionan. Casi 3 años gestionando inventarios y equipos en retail me enseñaron dónde se rompen los procesos; mis carreras en Administración de Empresas y en Gestión de Sistemas de Información me dieron el método para modelarlos, y construir producto real, la forma de resolverlos.",
+  intersections: ["Gestión Empresarial", "Sistemas de Información", "Construcción de Producto"],
+  availabilityShort: "Disponible para nuevos roles",
+  contactPitch: {
+    title: "¿Continuamos la partida?",
+    body: "Cuéntame qué se traba en tu operación o qué producto quieres construir, y lo conversamos. Te respondo personalmente.",
+  },
+  availability:
+    "Disponible para roles de Analista Funcional / Sistemas, Operaciones, Soporte Administrativo o Desarrollo de Producto.",
+};
+
+/**
+ * Enlaces de contacto.
+ * Los campos vacíos se ocultan automáticamente en la interfaz.
+ * - cvUrl: coloca tu CV en /public (ej. /cv-gustavo.pdf) y escribe aquí la ruta.
+ */
+export const contact = {
+  email: "jsguswil@gmail.com",
+  github: "https://github.com/Anampa-dev",
+  linkedin: "",
+  cvUrl: "/cv-gustavo.pdf",
+};
+
+export const navItems: LinkItem[] = [
+  { label: "Historia", href: "/#historia" },
+  { label: "Casos", href: "/#casos" },
+  { label: "Enfoque & Stack", href: "/#enfoque" },
+  { label: "Trayectoria", href: "/#experiencia" },
+  { label: "Contacto", href: "/#contacto" },
+];
+
+/* ───────────────────────── Casos de estudio ───────────────────────── */
+
+export const caseStudies: CaseStudy[] = [
+  {
+    slug: "citaya",
+    index: "01",
+    name: "Citaya",
+    tagline: "Plataforma SaaS de reservas y agendamiento",
+    category: "SaaS · Gestión de Citas · Orquestación de Producto",
+    status: "produccion",
+    summary:
+      "SaaS multi-negocio de reservas online para barberías, peluquerías, estética o fisioterapia: web pública por negocio, panel de gestión y zona privada del cliente, sobre PostgreSQL sin reservas dobles.",
+    stack: ["Next.js (App Router)", "TypeScript", "Tailwind CSS 4", "PostgreSQL", "RLS", "PWA", "node:test", "GitHub", "CHESIA Workspace", "Claude Code"],
+    links: [{ label: "citaya.chesia.app", href: "https://citaya.chesia.app" }],
+    context: {
+      problem:
+        "Los negocios de servicios (salones, consultorios, estudios) manejan su agenda con mensajes, cuadernos u hojas sueltas. Cada cambio de horario, cancelación o confirmación depende de una persona respondiendo a mano, lo que genera cruces de citas, huecos no aprovechados y una experiencia inconsistente para el cliente final.",
+      stakeholders: [
+        "Dueño o administrador del comercio",
+        "Personal que atiende las citas",
+        "Cliente final que reserva",
+      ],
+      painPoints: [
+        "Doble reserva del mismo horario por falta de una fuente única de disponibilidad.",
+        "Confirmaciones y cancelaciones manuales que consumen tiempo operativo.",
+        "Sin trazabilidad del estado de cada cita (solicitada, confirmada, atendida, cancelada).",
+      ],
+    },
+    solution: {
+      overview:
+        "Plataforma SaaS multi-negocio con tres frentes: la web pública de cada negocio (servicios, equipo, cómo llegar, reservar), un panel de gestión (agenda, clientes, estadísticas, servicios, equipo, horarios, locales y usuarios) y una zona privada donde el cliente consulta o cancela sus citas. Un acceso único redirige a cada persona según su rol.",
+      asIs: [
+        "Cliente escribe por mensaje para pedir un horario.",
+        "El comercio revisa su agenda manual y responde disponibilidad.",
+        "Se negocia el horario en varios mensajes.",
+        "La cita se anota a mano; cambios y cancelaciones se gestionan igual.",
+      ],
+      toBe: [
+        "El comercio configura servicios, duración y horarios disponibles.",
+        "El cliente ve solo los espacios realmente libres y reserva.",
+        "La reserva entra con estado inicial y transita por estados válidos.",
+        "El comercio gestiona confirmaciones, reprogramaciones y cancelaciones desde su panel.",
+      ],
+      businessRules: [
+        { id: "RN-01", rule: "Un profesional no puede tener dos citas activas solapadas; una cita cancelada libera el hueco." },
+        { id: "RN-02", rule: "Cada negocio solo ve y modifica sus propios datos: ninguna fila puede apuntar a otro negocio." },
+        { id: "RN-03", rule: "Un servicio solo se muestra en la web si está activo y lo presta alguien del equipo que también está activo." },
+        { id: "RN-04", rule: "Los apartados de la web pública que el negocio no rellena desde su panel se ocultan." },
+      ],
+    },
+    architecture: {
+      overview:
+        "Next.js (App Router) + TypeScript con PostgreSQL como fuente de verdad. Las reglas críticas viven en la base de datos: aislamiento por negocio con organization_id, claves compuestas y Row-Level Security, y una restricción de exclusión (appointments_no_overlap) que impide reservas dobles aunque falle la lógica de la aplicación.",
+      layers: [
+        { name: "Web pública por negocio", detail: "Contenido leído desde la base de datos; cada negocio con su subdominio." },
+        { name: "Panel /admin y zona /cliente", detail: "Gestión del negocio y citas del cliente, con acceso único por rol." },
+        { name: "PostgreSQL + RLS", detail: "Negocios, locales, profesionales, servicios, horarios, bloqueos, clientes y citas, aislados por negocio." },
+        { name: "Migraciones versionadas", detail: "Scripts SQL que se aplican al arrancar el servidor." },
+        { name: "Pruebas automatizadas", detail: "Más de 30 suites con node:test (reservas, horarios, reglas, cuentas, PWA…)." },
+        { name: "Flujo de despliegue", detail: "GitHub como fuente de verdad (development → main) e importación y publicación desde CHESIA Workspace." },
+      ],
+    },
+    role: {
+      summary:
+        "Dirección técnica y de producto: defino qué debe hacer el sistema, cómo debe comportarse cada flujo y verifico que lo construido cumpla esas reglas.",
+      responsibilities: [
+        "Definición de reglas de negocio y estados de la reserva.",
+        "Verificación funcional de los flujos de reserva de punta a punta.",
+        "Sincronización y orden de repositorios.",
+        "Orquestación del desarrollo asistido por agentes de IA bajo el workspace CHESIA.",
+      ],
+      decisions: [
+        {
+          decision: "Impedir las reservas dobles en la base de datos, no solo en la interfaz.",
+          rationale: "Una restricción de PostgreSQL garantiza la regla aunque dos personas reserven al mismo tiempo.",
+        },
+        {
+          decision: "Multi-negocio desde el primer día con Row-Level Security.",
+          rationale: "Escalar a muchos negocios sin riesgo de que uno vea los datos de otro.",
+        },
+        {
+          decision: "GitHub como única fuente de verdad del código.",
+          rationale: "Solo llega a main lo que pasó las pruebas, y el Workspace únicamente importa y publica: no hay cambios que se pierdan.",
+        },
+        {
+          decision: "Trabajar con agentes de IA en iteraciones cortas y verificadas.",
+          rationale: "Acelera la construcción sin perder control: cada entrega se valida con pruebas antes de avanzar.",
+        },
+      ],
+    },
+    delivery: {
+      statusNote: "Publicada en citaya.chesia.app con un negocio de demostración.",
+      deliverables: [
+        "Web pública, panel de gestión y zona de cliente en producción.",
+        "Modelo de datos multi-negocio con aislamiento y sin reservas dobles.",
+        "Suites de pruebas automatizadas y guía de despliegue con vuelta atrás.",
+        "Documentación de historias de reserva y pruebas manuales.",
+      ],
+      nextSteps: [
+        "Incorporar los primeros negocios reales.",
+        "Cerrar los puntos pendientes del backlog del producto.",
+      ],
+      limitations:
+        "Por ahora funciona con un negocio de demostración: no se reportan métricas de uso porque todavía no hay clientes reales. Es un proyecto de equipo dentro de CHESIA.",
+    },
+  },
+  {
+    slug: "pasteleria-almendra",
+    index: "02",
+    name: "Pastelería Almendra",
+    tagline: "Catálogo digital y gestión de pedidos para una PyME",
+    category: "Digitalización PyME · Mobile, API REST y web",
+    status: "evolucion",
+    summary:
+      "Digitalización de los pedidos de una pastelería de Villa El Salvador: primero una app Android con catálogo, pedidos y mapa de entregas; hoy, una web de catálogo con pedidos directos por WhatsApp.",
+    stack: ["Android Studio", "Java / Kotlin", "API REST (PHP)", "MySQL", "Google Maps SDK", "HTML", "CSS", "JavaScript"],
+    links: [{ label: "Código de la web en GitHub", href: "https://github.com/Anampa-dev/Bocaditos-ALMENDRA" }],
+    context: {
+      problem:
+        "Una pastelería local en Villa El Salvador recibía pedidos personalizados de forma manual. Las cotizaciones, las direcciones de entrega y el seguimiento de cada pedido dependían de mensajes y anotaciones, generando cuellos de botella en las fechas de mayor demanda.",
+      stakeholders: ["Dueña/o de la pastelería", "Personal de producción y entrega", "Clientes que encargan pedidos"],
+      painPoints: [
+        "Cotizaciones repetidas por falta de un catálogo de referencia.",
+        "Direcciones de entrega imprecisas o incompletas.",
+        "Sin un registro único del estado de cada pedido.",
+      ],
+    },
+    solution: {
+      overview:
+        "Aplicación móvil nativa en Android con catálogo de productos, gestión completa de pedidos (crear, consultar, actualizar, eliminar), ubicación de entrega en mapa y una base de datos central accesible vía API REST.",
+      asIs: [
+        "El cliente consulta precios y modelos por mensaje.",
+        "El negocio cotiza a mano cada vez.",
+        "La dirección se describe por texto.",
+        "El pedido se anota en papel y su seguimiento depende de la memoria.",
+      ],
+      toBe: [
+        "El cliente revisa el catálogo digital.",
+        "Se registra el pedido con sus detalles personalizados.",
+        "La ubicación de entrega se marca en Google Maps.",
+        "El pedido queda en la base central y se actualiza hasta su entrega.",
+      ],
+      businessRules: [
+        { id: "RN-01", rule: "Todo pedido debe tener cliente, producto, fecha de entrega y ubicación." },
+        { id: "RN-02", rule: "Los precios del pedido parten del catálogo vigente." },
+        { id: "RN-03", rule: "Solo se puede modificar un pedido que aún no fue entregado." },
+      ],
+    },
+    architecture: {
+      overview:
+        "Dos versiones. La primera fue cliente-servidor clásico: app Android nativa que consumía una API REST en PHP, con MySQL centralizado y Google Maps SDK. La versión actual simplifica para el negocio: una web estática de catálogo, sin servidor que mantener, donde cada pedido sale armado hacia el WhatsApp de la pastelería.",
+      layers: [
+        { name: "v1 · App Android", detail: "Android Studio (Java/Kotlin): catálogo, CRUD de pedidos y mapa de entrega." },
+        { name: "v1 · API REST + MySQL", detail: "Endpoints en PHP para productos y pedidos sobre una base MySQL central." },
+        { name: "v2 · Web de catálogo", detail: "HTML, CSS y JavaScript sin dependencias: carta configurable con búsqueda e historia del negocio." },
+        { name: "v2 · Pedido por WhatsApp", detail: "El cliente arma su pedido con cantidades, total y fecha mínima de entrega, y llega listo al WhatsApp del negocio." },
+      ],
+    },
+    role: {
+      summary: "Llevé el proyecto desde la conversación con el negocio hasta una app funcional conectada a su base de datos.",
+      responsibilities: [
+        "Levantamiento de requerimientos con el negocio local.",
+        "Diseño del flujo de pedidos.",
+        "Desarrollo móvil en Android.",
+        "Integración backend (API REST en PHP) y base de datos MySQL.",
+      ],
+      decisions: [
+        {
+          decision: "App nativa Android.",
+          rationale: "Es la plataforma que usan el negocio y la mayoría de sus clientes.",
+        },
+        {
+          decision: "API REST en PHP + MySQL.",
+          rationale: "Stack accesible y económico de alojar para una PyME.",
+        },
+        {
+          decision: "Geolocalización integrada.",
+          rationale: "Ataca directamente el problema de direcciones imprecisas en las entregas.",
+        },
+        {
+          decision: "Pasar de app a web con WhatsApp.",
+          rationale: "El negocio ya vende por WhatsApp: una web sin servidor es más barata de mantener y no obliga al cliente a instalar nada.",
+        },
+      ],
+    },
+    delivery: {
+      statusNote: "La web de catálogo (v2) está terminada y su código es público; falta publicarla en vivo. La app Android fue un prototipo funcional.",
+      deliverables: [
+        "Levantamiento de requerimientos del negocio.",
+        "v1: app Android con catálogo, CRUD de pedidos y mapa (prototipo).",
+        "v2: web de catálogo con armado de pedido (cantidades, total y fecha de entrega) que se envía por WhatsApp.",
+      ],
+      nextSteps: ["Publicar la web en vivo para el negocio.", "Reemplazar las fotos de referencia por fotos reales de los productos."],
+      limitations:
+        "El código de la app Android no se conservó; lo que se puede revisar hoy es el código de la web de catálogo. Las dos fotos que muestra son de referencia y están rotuladas así.",
+    },
+  },
+];
+
+/** Casos visibles: los que están "en el taller" no se publican todavía. */
+export const publicCases = caseStudies.filter((c) => c.status !== "taller");
+/** Proyectos propios en construcción: solo se muestra cuántos son, sin nombres ni enlaces. */
+export const tallerCount = 2;
+
+export function getCaseStudy(slug: string): CaseStudy | undefined {
+  return publicCases.find((c) => c.slug === slug);
+}
+
+/* ───────────────────────── Cómo trabajo ───────────────────────── */
+
+export const approach = {
+  intro:
+    "Tres capacidades que uso juntas: entender el negocio, estructurar los datos y sistemas, y dirigir la construcción hasta que funcione.",
+  steps: ["Entender la operación", "Modelar reglas y datos", "Construir en iteraciones", "Verificar de punta a punta"],
+  pillars: [
+    {
+      id: "negocio",
+      title: "Análisis de Negocio y Operaciones",
+      description:
+        "Antes de escribir código, entiendo cómo trabaja el negocio, dónde pierde tiempo y qué reglas no se pueden romper.",
+      skills: [
+        "Levantamiento de requerimientos",
+        "Mapeo de procesos (AS-IS / TO-BE)",
+        "Control de inventarios",
+        "KPIs operativos",
+        "Reglas de negocio",
+        "Documentación funcional",
+      ],
+      tools: ["Entrevistas", "Diagramas de flujo", "Hojas de cálculo"],
+      evidence: [
+        { slug: "pasteleria-almendra", note: "levantamiento con el negocio y rediseño del flujo de pedidos" },
+        { slug: "citaya", note: "reglas de negocio de un sistema de reservas real" },
+      ],
+    },
+    {
+      id: "sistemas",
+      title: "Sistemas, Datos y Arquitectura",
+      description: "Convierto procesos en modelos de datos y arquitecturas que protegen la integridad de la información.",
+      skills: [
+        "Modelado relacional",
+        "Diseño de APIs REST",
+        "Arquitectura local-first",
+        "Portabilidad de datos (JSON / Markdown)",
+        "Control de versiones",
+      ],
+      tools: ["PostgreSQL", "MySQL", "Supabase", "Git", "GitHub"],
+      evidence: [
+        { slug: "citaya", note: "PostgreSQL multi-negocio con aislamiento por RLS y sin reservas dobles" },
+      ],
+    },
+    {
+      id: "ia",
+      title: "Orquestación de Producto y Flujos con IA",
+      description:
+        "Dirijo agentes de código como un equipo: defino el objetivo, divido el trabajo y verifico cada entrega antes de avanzar.",
+      skills: [
+        "Prototipado rápido",
+        "Dirección de agentes de código",
+        "Pruebas funcionales end-to-end",
+        "Enfoque iterativo paso a paso",
+      ],
+      tools: ["Claude Code", "Codex", "Gemini"],
+      evidence: [
+        { slug: "citaya", note: "desarrollo con agentes respaldado por pruebas automatizadas" },
+      ],
+    },
+  ] satisfies Pillar[],
+  siteStack: ["Next.js (App Router)", "TypeScript", "Tailwind CSS", "Lucide React"],
+};
+
+/* ───────────────────────── Trayectoria ───────────────────────── */
+
+export const timelineIntro =
+  "Casi 3 años en el piso de una tienda y dos carreras completadas: una para entender el negocio y otra para construir los sistemas que lo sostienen.";
+
+/**
+ * Las funciones listadas describen el trabajo típico del puesto.
+ * Ajusta cargo, fechas y tareas a tu experiencia exacta.
+ */
+export const timeline: TimelineItem[] = [
+  {
+    org: "Supermercados Peruanos (Mass)",
+    role: "Operaciones de tienda",
+    period: "~3 años",
+    type: "operativo",
+    status: "Experiencia laboral",
+    summary:
+      "Formato de tiendas de descuento y alta rotación: poco personal, mucho volumen y cero margen para el desorden. Ahí aprendí cómo funciona de verdad una operación.",
+    points: [
+      "Recepción de mercadería, conteos y cuadre del inventario contra el sistema.",
+      "Reposición de góndolas según la rotación y las prioridades del día.",
+      "Seguimiento de productos próximos a vencer y control de mermas.",
+      "Apertura, cierre y flujo operativo diario de la tienda.",
+      "Coordinación del equipo por turnos y reparto de tareas.",
+      "Atención al cliente en piso y resolución de incidencias.",
+    ],
+    takeaways: [
+      "Cada diferencia entre lo que dice el sistema y lo que hay en el estante me enseñó por qué la calidad de los datos importa.",
+      "Repetir los mismos procesos cada día me dio ojo para ver dónde un sistema ahorra tiempo y dónde estorba.",
+      "Coordinar personas me enseñó a dar instrucciones claras; hoy las escribo para equipos y para agentes de IA.",
+    ],
+  },
+  {
+    org: "Zegel IPAE",
+    role: "Gestión de Sistemas de Información",
+    period: "Carrera profesional",
+    type: "academico",
+    status: "Finalizado",
+    summary: "La parte técnica: cómo pasar de un requerimiento a un sistema funcionando, documentado y con datos bien modelados.",
+    points: [
+      "Análisis y diseño de sistemas de información.",
+      "Bases de datos relacionales y SQL.",
+      "Desarrollo de aplicaciones web y móviles.",
+      "Gestión de proyectos de TI.",
+    ],
+  },
+  {
+    org: "Instituto ISAM",
+    role: "Administración de Empresas",
+    period: "Carrera profesional",
+    type: "academico",
+    status: "Finalizado",
+    summary: "La parte de negocio: leer una empresa por sus procesos, sus números y su gente, no solo por su tecnología.",
+    points: [
+      "Gestión y mejora de procesos.",
+      "Contabilidad y finanzas para la toma de decisiones.",
+      "Logística, marketing y gestión de personas.",
+    ],
+  },
+];
+
+/* ───────────────────────── Historia (mundo que se recorre con el scroll) ───────────────────────── */
+
+export type ZoneId =
+  | "inicio"
+  | "tienda"
+  | "instituto"
+  | "pasteleria"
+  | "taller"
+  | "citaya"
+  | "continuar";
+
+export interface StoryLevel {
+  zone: ZoneId;
+  level: string;
+  title: string;
+  place: string;
+  text: string;
+  loot: string[];
+  /** Conocimientos que se suman a la mochila al llegar a este nivel. */
+  skills: string[];
+  caseSlug?: string;
+  /** Qué detalle de la trayectoria se puede desplegar en este nivel. */
+  detail?: "experiencia" | "formacion";
+}
+
+export const story: StoryLevel[] = [
+  {
+    zone: "tienda",
+    level: "01",
+    title: "Piso de tienda",
+    place: "Supermercados Peruanos (Mass) · ~3 años",
+    text: "Mi primer gran escenario fue una tienda de descuento: mucho volumen, poco personal y cero margen para el desorden. Cuadré inventarios, repuse góndolas, abrí y cerré tienda y coordiné al equipo por turnos.",
+    loot: ["Ojo para los procesos", "Datos que cuadran", "Liderazgo de turno"],
+    skills: ["Control de inventarios", "Mapeo de procesos", "KPIs operativos", "Coordinación de equipos", "Atención al cliente"],
+    detail: "experiencia",
+  },
+  {
+    zone: "instituto",
+    level: "02",
+    title: "Doble carrera",
+    place: "Instituto ISAM + Zegel IPAE · Finalizado",
+    text: "Dos carreras completas, en paralelo: Administración de Empresas para leer un negocio por sus procesos y sus números, y Gestión de Sistemas de Información para construir lo que lo sostiene.",
+    loot: ["Administración", "Sistemas de información", "Modelado de datos"],
+    skills: ["Administración de empresas", "Contabilidad y finanzas", "Análisis de sistemas", "SQL", "Modelado relacional"],
+    detail: "formacion",
+  },
+  {
+    zone: "pasteleria",
+    level: "03",
+    title: "Primer cliente real",
+    place: "Pastelería Almendra · Villa El Salvador",
+    text: "Una pastelería tomaba sus pedidos a mano. Me senté con el negocio, levanté requerimientos y construí una app Android con catálogo y pedidos. Hoy la estoy llevando a una web de catálogo con pedidos por WhatsApp.",
+    loot: ["Levantamiento de requerimientos", "Android + API REST", "Catálogo web"],
+    skills: ["Levantamiento de requerimientos", "Android Studio", "Java / Kotlin", "PHP · API REST", "MySQL", "HTML + Tailwind"],
+    caseSlug: "pasteleria-almendra",
+  },
+  {
+    zone: "taller",
+    level: "04",
+    title: "En el taller",
+    place: "Proyectos propios · Próximamente",
+    text: "Detrás de estas persianas estoy construyendo dos productos propios, con calma y como los imagino. Abrirán sus puertas cuando estén listos; mientras tanto, lo aprendido ya viaja en la mochila.",
+    loot: ["Producto propio", "Backend y datos", "Paciencia de artesano"],
+    skills: ["Next.js", "TypeScript", "PWA", "IndexedDB", "Rust", "PostgreSQL", "Supabase", "Diseño UX/UI"],
+  },
+  {
+    zone: "citaya",
+    level: "05",
+    title: "Modo equipo",
+    place: "Citaya · CHESIA",
+    text: "Con el equipo de CHESIA llevamos a producción un SaaS de reservas multi-negocio. Mi parte: reglas de negocio, verificación funcional de los flujos y orquestación del desarrollo con agentes de IA.",
+    loot: ["Reglas de negocio", "QA funcional", "Orquestación con IA"],
+    skills: ["Reglas de negocio", "Row-Level Security", "Tailwind CSS", "Pruebas automatizadas", "Git / GitHub", "Claude Code", "Codex", "Gemini"],
+    caseSlug: "citaya",
+  },
+  {
+    zone: "continuar",
+    level: "06",
+    title: "¿Continuar?",
+    place: "Lima, Perú · Disponible",
+    text: "La siguiente misión puede ser en tu equipo: análisis funcional, sistemas, operaciones o producto. Presiona SÍ y conversemos.",
+    loot: [],
+    skills: [],
+  },
+];
+
+/** Escena que ilustra cada caso de estudio. */
+export const caseZone: Record<string, ZoneId> = {
+  citaya: "citaya",
+  "pasteleria-almendra": "pasteleria",
+};

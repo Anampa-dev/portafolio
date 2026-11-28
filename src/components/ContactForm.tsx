@@ -1,0 +1,90 @@
+"use client";
+
+import { Check, Send } from "lucide-react";
+import { useState } from "react";
+import { contact } from "@/data/portfolio";
+
+const reasons = [
+  "Rol de Analista Funcional / Sistemas",
+  "Rol de Operaciones",
+  "Soporte Administrativo",
+  "Desarrollo de Producto",
+  "Otro",
+];
+
+const field =
+  "w-full rounded-xl border border-line bg-bg px-4 py-3 text-base text-fg placeholder:text-subtle transition-colors focus:border-accent-ink focus:outline-none";
+
+/**
+ * Formulario sin backend: arma un correo con los datos y lo abre en el cliente
+ * de correo del visitante. Requiere `contact.email` en src/data/portfolio.ts.
+ */
+export function ContactForm() {
+  const [sent, setSent] = useState(false);
+  const enabled = Boolean(contact.email);
+
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!enabled) return;
+    const data = new FormData(e.currentTarget);
+    const subject = `[Portafolio] ${data.get("reason")} — ${data.get("name")}`;
+    const body = `${data.get("message")}\n\n—\n${data.get("name")}\n${data.get("email")}`;
+    window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSent(true);
+  }
+
+  return (
+    <form
+      onSubmit={onSubmit}
+      className="space-y-5 rounded-2xl bg-surface p-6 text-fg shadow-[0_24px_60px_-20px_rgba(18,19,13,0.45)] sm:p-8"
+    >
+      <p className="text-xl font-bold tracking-[-0.02em]">Escríbeme aquí</p>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <label className="block">
+          <span className="mb-2 block text-sm font-medium text-muted">Tu nombre</span>
+          <input name="name" required autoComplete="name" className={field} />
+        </label>
+        <label className="block">
+          <span className="mb-2 block text-sm font-medium text-muted">Tu correo</span>
+          <input name="email" type="email" required autoComplete="email" className={field} />
+        </label>
+      </div>
+      <label className="block">
+        <span className="mb-2 block text-sm font-medium text-muted">Motivo</span>
+        <select name="reason" className={field} defaultValue={reasons[0]}>
+          {reasons.map((r) => (
+            <option key={r}>{r}</option>
+          ))}
+        </select>
+      </label>
+      <label className="block">
+        <span className="mb-2 block text-sm font-medium text-muted">Mensaje</span>
+        <textarea
+          name="message"
+          required
+          rows={5}
+          placeholder="Cuéntame el contexto, el problema o el rol."
+          className={`${field} resize-y`}
+        />
+      </label>
+
+      <button
+        type="submit"
+        disabled={!enabled}
+        className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-fg px-6 py-3.5 text-base font-semibold text-bg transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        {sent ? <Check className="size-4" /> : <Send className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />}
+        {sent ? "Mensaje listo en tu correo" : "Enviar mensaje"}
+      </button>
+
+      {sent && (
+        <p className="text-sm text-muted" role="status">
+          Se abrió tu programa de correo con el mensaje armado: solo falta presionar enviar.
+        </p>
+      )}
+      {!enabled && process.env.NODE_ENV === "development" && (
+        <p className="text-sm text-warn">Dev: define contact.email en src/data/portfolio.ts para activar el envío.</p>
+      )}
+    </form>
+  );
+}

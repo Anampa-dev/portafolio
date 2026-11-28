@@ -1,0 +1,461 @@
+import type { ZoneId } from "@/data/portfolio";
+import { C, Pixels, R, seeded } from "./Pixels";
+
+/*
+ * Cada zona mide 160 × 90 unidades. La vereda empieza en y = 72.
+ * Todo se dibuja con rectángulos: no hay imágenes.
+ */
+export const ZONE_W = 160;
+export const ZONE_H = 90;
+export const GROUND = 72;
+
+function Txt({
+  x,
+  y,
+  size,
+  fill,
+  children,
+  anchor = "middle",
+  className,
+  font = "pixel",
+}: {
+  x: number;
+  y: number;
+  size: number;
+  fill: string;
+  children: React.ReactNode;
+  anchor?: "start" | "middle" | "end";
+  className?: string;
+  font?: "pixel" | "hud";
+}) {
+  return (
+    <text
+      x={x}
+      y={y}
+      fontSize={size}
+      fill={fill}
+      textAnchor={anchor}
+      className={className}
+      style={{ fontFamily: font === "pixel" ? "var(--font-pixelify)" : "var(--font-vt323)" }}
+    >
+      {children}
+    </text>
+  );
+}
+
+export function Streetlight({ x }: { x: number }) {
+  return (
+    <g>
+      <R x={x} y={38} w={1} h={34} f={C.steel} />
+      <R x={x} y={38} w={6} h={1} f={C.steel} />
+      <R x={x + 4} y={39} w={4} h={2} f={C.yellow} className="px-flicker" />
+      <polygon points={`${x + 3},41 ${x + 9},41 ${x + 13},72 ${x - 1},72`} fill={C.yellow} opacity={0.08} />
+    </g>
+  );
+}
+
+/* ── Productos en una góndola ── */
+function Shelf({ x, y, w, seed }: { x: number; y: number; w: number; seed: number }) {
+  const rnd = seeded(seed);
+  const colors = [C.lime, C.yellow, C.red, C.cyan, C.orange, C.white, C.pink];
+  const items: React.ReactNode[] = [];
+  for (let px = x + 1; px < x + w - 2; px += 3) {
+    const h = 2 + Math.floor(rnd() * 3);
+    items.push(<R key={px} x={px} y={y - h} w={2} h={h} f={colors[Math.floor(rnd() * colors.length)]} />);
+  }
+  return (
+    <g>
+      {items}
+      <R x={x} y={y} w={w} h={1} f={C.shelf} />
+    </g>
+  );
+}
+
+function Zone0() {
+  return (
+    <g>
+      {/* Paradero */}
+      <R x={112} y={50} w={1} h={22} f={C.gray} />
+      <R x={108} y={44} w={9} h={7} f={C.lime} />
+      <Txt x={112.5} y={49.5} size={4} fill={C.ink}>
+        P
+      </Txt>
+      <R x={120} y={56} w={26} h={1} f={C.gray} />
+      <R x={120} y={56} w={1} h={16} f={C.gray} />
+      <R x={145} y={56} w={1} h={16} f={C.gray} />
+      <R x={121} y={57} w={24} h={9} f={C.cyan} style={{ opacity: 0.18 }} />
+      <R x={124} y={66} w={18} h={2} f={C.wood} />
+      <R x={125} y={68} w={1} h={4} f={C.wood} />
+      <R x={140} y={68} w={1} h={4} f={C.wood} />
+      <Txt x={133} y={63} size={3.2} fill={C.white} font="hud">
+        LIMA
+      </Txt>
+    </g>
+  );
+}
+
+function ZoneTienda() {
+  return (
+    <g>
+      <R x={36} y={28} w={96} h={44} f="#2b2470" />
+      {/* Letrero */}
+      <R x={36} y={28} w={96} h={10} f={C.lime} />
+      <Txt x={84} y={36} size={8} fill={C.ink}>
+        TIENDA
+      </Txt>
+      <R x={36} y={38} w={96} h={1} f={C.ink} />
+      {/* Vitrinas con góndolas */}
+      <R x={40} y={42} w={30} h={26} f={C.warm} />
+      <Shelf x={41} y={50} w={28} seed={11} />
+      <Shelf x={41} y={57} w={28} seed={12} />
+      <Shelf x={41} y={64} w={28} seed={13} />
+      <R x={98} y={42} w={30} h={26} f={C.warm} />
+      <Shelf x={99} y={50} w={28} seed={21} />
+      <Shelf x={99} y={57} w={28} seed={22} />
+      <Shelf x={99} y={64} w={28} seed={23} />
+      {/* Puerta automática */}
+      <R x={74} y={44} w={20} h={28} f={C.ink} />
+      <R x={75} y={45} w={8} h={27} f={C.cyan} style={{ opacity: 0.35 }} />
+      <R x={85} y={45} w={8} h={27} f={C.cyan} style={{ opacity: 0.35 }} />
+      <Txt x={84} y={42.5} size={3} fill={C.red} font="hud" className="px-blink-slow">
+        ABIERTO
+      </Txt>
+      {/* Cajas de mercadería */}
+      <R x={136} y={62} w={10} h={10} f={C.woodLight} />
+      <R x={136} y={66} w={10} h={1} f="#e6c18f" />
+      <R x={138} y={54} w={8} h={8} f="#b07a4f" />
+      <R x={138} y={57} w={8} h={1} f="#e6c18f" />
+      <R x={148} y={66} w={7} h={6} f={C.woodLight} />
+    </g>
+  );
+}
+
+function ZoneInstituto() {
+  const rnd = seeded(7);
+  const windows: React.ReactNode[] = [];
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 6; c++) {
+      const lit = rnd() > 0.3;
+      windows.push(<R key={`${r}${c}`} x={44 + c * 14} y={26 + r * 10} w={8} h={6} f={lit ? C.warm : C.night} />);
+    }
+  }
+  return (
+    <g>
+      <R x={36} y={16} w={96} h={56} f="#3d3478" />
+      <R x={32} y={14} w={104} h={3} f={C.gray} />
+      <polygon points="84,2 32,14 136,14" fill="#4a4090" />
+      <Txt x={84} y={12.5} size={5} fill={C.white}>
+        INSTITUTO
+      </Txt>
+      {windows}
+      {/* Columnas y puerta */}
+      <R x={74} y={56} w={20} h={16} f={C.ink} />
+      <R x={76} y={58} w={16} h={14} f={C.warm} style={{ opacity: 0.85 }} />
+      {[40, 58, 104, 122].map((x) => (
+        <R key={x} x={x} y={56} w={4} h={16} f={C.gray} />
+      ))}
+      {/* Banderolas de egresado */}
+      <R x={50} y={58} w={2} h={14} f={C.gray} />
+      <R x={52} y={58} w={6} h={9} f={C.lime} className="px-wave" />
+      <R x={116} y={58} w={2} h={14} f={C.gray} />
+      <R x={110} y={58} w={6} h={9} f={C.violet} className="px-wave" />
+      {/* Cinta "EGRESADO" */}
+      <R x={60} y={47} w={48} h={6} f={C.yellow} />
+      <Txt x={84} y={51.8} size={4.2} fill={C.ink}>
+        EGRESADO x2
+      </Txt>
+      {/* Birrete flotando */}
+      <g className="px-float">
+        <R x={140} y={40} w={10} h={2} f={C.ink} />
+        <R x={142} y={42} w={6} h={3} f={C.ink} />
+        <R x={149} y={41} w={1} h={4} f={C.yellow} />
+      </g>
+    </g>
+  );
+}
+
+function Cake({ x, y }: { x: number; y: number }) {
+  return (
+    <g>
+      <R x={x} y={y + 6} w={12} h={1} f={C.white} />
+      <R x={x + 1} y={y + 2} w={10} h={4} f={C.pink} />
+      <R x={x + 1} y={y} w={10} h={2} f={C.white} />
+      <R x={x + 2} y={y + 2} w={1} h={1} f={C.white} />
+      <R x={x + 6} y={y + 2} w={1} h={2} f={C.white} />
+      <R x={x + 5} y={y - 3} w={2} h={3} f={C.cyan} />
+      <R x={x + 5} y={y - 5} w={2} h={2} f={C.yellow} className="px-flicker" />
+    </g>
+  );
+}
+
+function ZonePasteleria() {
+  return (
+    <g>
+      <R x={44} y={34} w={80} h={38} f="#5b2a55" />
+      {/* Toldo */}
+      {Array.from({ length: 20 }).map((_, i) => (
+        <R key={i} x={42 + i * 4.2} y={34} w={4.2} h={7} f={i % 2 ? C.white : C.red} />
+      ))}
+      <R x={42} y={41} w={84} h={1} f={C.ink} />
+      <R x={56} y={22} w={56} h={10} f={C.ink} />
+      <Txt x={84} y={29.6} size={6} fill={C.pink}>
+        PASTELERÍA
+      </Txt>
+      {/* Torta gigante en el techo */}
+      <g className="px-float">
+        <Cake x={114} y={15} />
+      </g>
+      {/* Vitrina */}
+      <R x={48} y={45} w={44} h={23} f={C.warm} />
+      <R x={48} y={58} w={44} h={1} f={C.woodLight} />
+      <Cake x={51} y={50} />
+      <Cake x={65} y={50} />
+      <Cake x={79} y={50} />
+      <R x={52} y={61} w={8} h={3} f={C.orange} />
+      <R x={64} y={61} w={8} h={3} f={C.pink} />
+      <R x={76} y={61} w={8} h={3} f={C.yellow} />
+      {/* Puerta y pedido con ubicación */}
+      <R x={98} y={46} w={16} h={26} f={C.ink} />
+      <R x={100} y={48} w={12} h={10} f={C.warm} style={{ opacity: 0.8 }} />
+      <g className="px-bounce">
+        <R x={104} y={50} w={4} h={4} f={C.red} />
+        <R x={105} y={54} w={2} h={2} f={C.red} />
+        <R x={105} y={51} w={2} h={2} f={C.white} />
+      </g>
+    </g>
+  );
+}
+
+const catRows = ["o...o..", "ooooo..", "okoko..", "ooooo.o", ".oooo.o", ".oooooo"];
+
+function Garage({ x, wall, seed }: { x: number; wall: string; seed: number }) {
+  const slats: React.ReactNode[] = [];
+  for (let y = 44; y < 71; y += 2) slats.push(<R key={y} x={x + 4} y={y} w={40} h={1} f="#454872" />);
+  return (
+    <g>
+      <R x={x} y={30} w={48} h={42} f={wall} />
+      <R x={x - 2} y={28} w={52} h={3} f={C.steel} />
+      {/* Letrero */}
+      <R x={x + 4} y={33} w={40} h={7} f={C.ink} />
+      <Txt x={x + 24} y={38.6} size={3.8} fill={C.yellow} font="hud" className="px-blink-slow">
+        PRÓXIMAMENTE
+      </Txt>
+      {/* Persiana metálica bajada */}
+      <R x={x + 4} y={43} w={40} h={28} f="#5b5f8a" />
+      {slats}
+      <R x={x + 21} y={67} w={6} h={2} f={C.gray} />
+      {/* Luz de alguien trabajando adentro */}
+      <R x={x + 5} y={71} w={38} h={1} f={C.yellow} className="px-flicker" style={{ animationDelay: `${seed * 0.7}s` }} />
+    </g>
+  );
+}
+
+function ZoneTaller() {
+  return (
+    <g>
+      <Garage x={30} wall="#2d2a6a" seed={1} />
+      <Garage x={86} wall="#3a2f6a" seed={2} />
+      {/* Cartel del taller */}
+      <R x={52} y={12} w={64} h={11} f={C.orange} />
+      <R x={56} y={23} w={1} h={5} f={C.steel} />
+      <R x={111} y={23} w={1} h={5} f={C.steel} />
+      <Txt x={84} y={20.4} size={6.4} fill={C.ink}>
+        EN EL TALLER
+      </Txt>
+      {/* El michi vigila el taller */}
+      <g className="px-tail">
+        <Pixels rows={catRows} palette={{ o: C.orange, k: C.ink }} x={40} y={22} />
+      </g>
+      {/* Cono y caja de herramientas */}
+      <R x={141} y={70} w={9} h={2} f={C.orange} />
+      <R x={143} y={64} w={5} h={6} f={C.orange} />
+      <R x={143} y={66} w={5} h={1} f={C.white} />
+      <R x={144} y={61} w={3} h={3} f={C.orange} />
+      <R x={14} y={66} w={12} h={6} f={C.red} />
+      <R x={18} y={64} w={4} h={2} f={C.steel} />
+      <R x={14} y={68} w={12} h={1} f={C.ink} />
+    </g>
+  );
+}
+
+const robotRows = ["...y...", "..ggg..", ".ggggg.", ".gtgtg.", ".ggggg.", "..vvv..", ".vvvvv.", ".v.v.v.", ".g...g."];
+
+function ZoneCitaya() {
+  const cells: React.ReactNode[] = [];
+  const state = ["ok", "busy", "", "ok", "busy", "", "ok", "", "busy", "ok", "new", "", "ok", "busy", "ok"];
+  state.forEach((s, i) => {
+    const c = i % 5;
+    const r = Math.floor(i / 5);
+    const x = 50 + c * 13;
+    const y = 30 + r * 9;
+    const fill = s === "ok" ? C.lime : s === "busy" ? C.violet : s === "new" ? C.yellow : "#e4e0f5";
+    cells.push(
+      <g key={i} className={s === "new" ? "px-blink-slow" : undefined}>
+        <R x={x} y={y} w={11} h={7} f={fill} />
+        {s === "ok" && (
+          <>
+            <R x={x + 3} y={y + 3} w={1} h={1} f={C.ink} />
+            <R x={x + 4} y={y + 4} w={1} h={1} f={C.ink} />
+            <R x={x + 5} y={y + 3} w={1} h={1} f={C.ink} />
+            <R x={x + 6} y={y + 2} w={1} h={1} f={C.ink} />
+          </>
+        )}
+      </g>,
+    );
+  });
+  return (
+    <g>
+      {/* Oficina de vidrio */}
+      <R x={34} y={8} w={100} h={64} f="#16324a" />
+      {Array.from({ length: 6 }).map((_, i) => (
+        <R key={i} x={34 + i * 20} y={8} w={1} h={64} f="#24506f" />
+      ))}
+      <R x={40} y={10} w={88} h={9} f={C.ink} />
+      <Txt x={84} y={17.2} size={7} fill="#2dd4bf">
+        CITAYA
+      </Txt>
+      {/* Pantalla con la agenda */}
+      <R x={46} y={22} w={76} h={36} f={C.white} />
+      <R x={46} y={22} w={76} h={6} f="#0f766e" />
+      <Txt x={84} y={26.8} size={3.6} fill={C.white} font="hud">
+        AGENDA · HOY
+      </Txt>
+      {cells}
+      <R x={76} y={62} w={16} h={10} f={C.ink} />
+      <Txt x={84} y={70} size={3} fill={C.gray} font="hud">
+        CHESIA
+      </Txt>
+      {/* Agentes de IA */}
+      <g className="px-bob">
+        <Pixels rows={robotRows} palette={{ y: C.yellow, g: C.gray, t: C.cyan, v: C.violet }} x={138} y={63} />
+      </g>
+      <g className="px-bob" style={{ animationDelay: "0.3s" }}>
+        <Pixels rows={robotRows} palette={{ y: C.lime, g: C.white, t: C.violet, v: C.cyan }} x={148} y={63} />
+      </g>
+    </g>
+  );
+}
+
+function ZoneContinuar() {
+  return (
+    <g>
+      <R x={40} y={18} w={84} h={54} f="#1a0f3d" />
+      <R x={38} y={16} w={88} h={2} f={C.pink} className="px-flicker" />
+      <R x={38} y={16} w={2} h={56} f={C.pink} className="px-flicker" />
+      <R x={124} y={16} w={2} h={56} f={C.pink} className="px-flicker" />
+      <R x={46} y={22} w={72} h={14} f={C.ink} />
+      <Txt x={82} y={32.5} size={8} fill={C.lime} className="px-blink-slow">
+        ¿CONTINUAR?
+      </Txt>
+      {/* Máquina arcade */}
+      <R x={56} y={40} w={24} h={32} f={C.violet} />
+      <R x={59} y={43} w={18} h={13} f={C.ink} />
+      <Txt x={68} y={51.5} size={3.6} fill={C.yellow} font="hud" className="px-blink">
+        JUGADOR 2
+      </Txt>
+      <R x={60} y={59} w={3} h={3} f={C.red} />
+      <R x={66} y={60} w={2} h={2} f={C.lime} />
+      <R x={70} y={60} w={2} h={2} f={C.cyan} />
+      <R x={88} y={44} w={26} h={28} f={C.ink} />
+      <R x={90} y={46} w={22} h={26} f={C.lime} style={{ opacity: 0.25 }} />
+      <Txt x={101} y={58} size={5} fill={C.lime}>
+        SÍ
+      </Txt>
+      <Txt x={101} y={66} size={3.6} fill={C.gray} font="hud">
+        PRESIONA
+      </Txt>
+    </g>
+  );
+}
+
+export function ZoneArt({ zone }: { zone: ZoneId }) {
+  switch (zone) {
+    case "inicio":
+      return <Zone0 />;
+    case "tienda":
+      return <ZoneTienda />;
+    case "instituto":
+      return <ZoneInstituto />;
+    case "pasteleria":
+      return <ZonePasteleria />;
+    case "taller":
+      return <ZoneTaller />;
+    case "citaya":
+      return <ZoneCitaya />;
+    case "continuar":
+      return <ZoneContinuar />;
+  }
+}
+
+/* ── Fondo: cielo, estrellas, luna y skyline (lejano) ── */
+export function Sky({ width }: { width: number }) {
+  const rnd = seeded(99);
+  const stars: React.ReactNode[] = [];
+  for (let i = 0; i < width / 11; i++) {
+    const x = Math.floor(rnd() * width);
+    const y = Math.floor(rnd() * 30);
+    stars.push(
+      <R key={i} x={x} y={y} w={1} h={1} f={C.white} className={i % 4 === 0 ? "px-twinkle" : undefined} style={{ animationDelay: `${(i % 7) * 0.4}s` }} />,
+    );
+  }
+  return (
+    <g>
+      <R x={0} y={0} w={width} h={ZONE_H} f={C.sky} />
+      <R x={0} y={40} w={width} h={50} f={C.sky2} />
+      <g style={{ opacity: "var(--px-stars)" as unknown as number }}>{stars}</g>
+    </g>
+  );
+}
+
+export function Skyline({ width, seed = 5 }: { width: number; seed?: number }) {
+  const rnd = seeded(seed);
+  const items: React.ReactNode[] = [];
+  let x = 0;
+  while (x < width) {
+    const w = 10 + Math.floor(rnd() * 14);
+    const h = 16 + Math.floor(rnd() * 26);
+    const top = GROUND - h;
+    items.push(<R key={`b${x}`} x={x} y={top} w={w} h={h} f={C.bldg} />);
+    for (let wy = top + 3; wy < GROUND - 4; wy += 4) {
+      for (let wx = x + 2; wx < x + w - 2; wx += 3) {
+        if (rnd() > 0.72) items.push(<R key={`w${wx}-${wy}`} x={wx} y={wy} w={1} h={2} f={C.yellow} style={{ opacity: 0.75 }} />);
+      }
+    }
+    x += w + Math.floor(rnd() * 3);
+  }
+  return <g>{items}</g>;
+}
+
+export function Street({ width }: { width: number }) {
+  const dashes: React.ReactNode[] = [];
+  for (let x = 4; x < width; x += 14) dashes.push(<R key={x} x={x} y={83} w={7} h={1} f={C.yellow} style={{ opacity: 0.8 }} />);
+  const tiles: React.ReactNode[] = [];
+  for (let x = 0; x < width; x += 8) tiles.push(<R key={x} x={x} y={72} w={1} h={4} f={C.ink} style={{ opacity: 0.25 }} />);
+  return (
+    <g>
+      <R x={0} y={72} w={width} h={4} f={C.floor} />
+      {tiles}
+      <R x={0} y={76} w={width} h={14} f={C.street} />
+      {dashes}
+    </g>
+  );
+}
+
+/** Escena aislada de una zona (para miniaturas y cabeceras de casos). */
+export function ZoneScene({ zone, className, align = "xMidYMax" }: { zone: ZoneId; className?: string; align?: string }) {
+  return (
+    <svg
+      viewBox={`0 0 ${ZONE_W} ${ZONE_H}`}
+      shapeRendering="crispEdges"
+      className={className}
+      preserveAspectRatio={`${align} slice`}
+      role="img"
+      aria-hidden="true"
+    >
+      <Sky width={ZONE_W} />
+      <Skyline width={ZONE_W} seed={zone.length * 13} />
+      <Street width={ZONE_W} />
+      <ZoneArt zone={zone} />
+    </svg>
+  );
+}

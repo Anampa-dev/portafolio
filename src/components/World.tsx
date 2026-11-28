@@ -1,0 +1,372 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowRight, ChevronsDown, Download } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { contact, profile, statusMeta, publicCases, story } from "@/data/portfolio";
+import type { ZoneId } from "@/data/portfolio";
+import { Avatar } from "./pixel/Pixels";
+import { GROUND, Sky, Skyline, Street, Streetlight, ZONE_H, ZONE_W, ZoneArt } from "./pixel/zones";
+
+const zones: ZoneId[] = ["inicio", ...story.map((s) => s.zone)];
+const N = zones.length;
+const WORLD_W = N * ZONE_W;
+const FAR = 0.45; // velocidad relativa del skyline lejano
+const FAR_W = Math.ceil(WORLD_W * FAR + ZONE_W * 2);
+
+const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = (t: number) => t * t * (3 - 2 * t);
+
+/** Convierte el avance del scroll en posición de cámara, con pausa en cada local. */
+function zoneFromProgress(p: number) {
+  const z = p * (N - 1);
+  const i = Math.min(N - 2, Math.floor(z));
+  const fr = z - i;
+  return i + smooth(clamp((fr - 0.22) / 0.56));
+}
+
+function useTyped(text: string, active: boolean) {
+  const [count, setCount] = useState(text.length);
+  useEffect(() => {
+    if (!active) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setCount(text.length);
+      return;
+    }
+    setCount(0);
+    let raf = 0;
+    const start = performance.now();
+    const tick = (t: number) => {
+      const n = Math.min(text.length, Math.floor(((t - start) / 1000) * 150));
+      setCount(n);
+      if (n < text.length) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [text, active]);
+  return text.slice(0, count);
+}
+
+function Dialog({ index }: { index: number }) {
+  const lvl = story[index - 1];
+  const typed = useTyped(lvl?.text ?? "", Boolean(lvl));
+  if (!lvl) return null;
+  const project = lvl.caseSlug ? publicCases.find((c) => c.slug === lvl.caseSlug) : undefined;
+  const done = typed.length === lvl.text.length;
+
+  return (
+    <div key={lvl.zone} className="pixel-box fade-up w-full max-w-xl p-5 sm:p-6">
+      <p className="font-hud text-lg uppercase leading-none tracking-wide text-[#c8f031]">
+        Nivel {lvl.level} / {String(story.length).padStart(2, "0")}
+      </p>
+      <h2 className="mt-2 font-pixel text-3xl leading-none sm:text-4xl">{lvl.title}</h2>
+      <p className="mt-2 font-hud text-lg leading-tight text-[#ffd23f]">{lvl.place}</p>
+
+      <p className="sr-only">{lvl.text}</p>
+      <p aria-hidden="true" className={`mt-4 min-h-[6.5em] text-[0.95rem] leading-relaxed text-[#e4e0ff] sm:text-base ${done ? "" : "caret"}`}>
+        {typed}
+      </p>
+
+      {lvl.loot.length > 0 && (
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Lo que gané en este nivel">
+          {lvl.loot.map((l) => (
+            <li key={l} className="bg-[#1d1950] px-2 py-0.5 font-hud text-base leading-tight text-[#c8f031]">
+              + {l}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+        {project && (
+          <>
+            <Link
+              href={`/proyectos/${project.slug}`}
+              className="group inline-flex items-center gap-2 bg-[#c8f031] px-4 py-2 font-hud text-lg uppercase leading-none text-[#0d0b24]"
+            >
+              Ver el caso
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+            <span className="font-hud text-base text-[#b0abd6]">{statusMeta[project.status].label}</span>
+          </>
+        )}
+        {lvl.detail && (
+          <a href="#experiencia" className="font-hud text-lg uppercase text-[#ab98ff] underline underline-offset-4">
+            Ver detalle completo
+          </a>
+        )}
+        {lvl.zone === "continuar" && (
+          <Link
+            href="/#contacto"
+            className="pulse group inline-flex items-center gap-2 bg-[#c8f031] px-5 py-2.5 font-pixel text-xl leading-none text-[#0d0b24]"
+          >
+            SÍ, hablemos
+            <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
+          </Link>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* Cada nivel pinta sus conocimientos con un color del mundo. */
+const levelColors = ["#ffd23f", "#ab98ff", "#ff8fb1", "#c8f031", "#4cc9f0", "#ff8a3d", "#f4f1ff"];
+const TOTAL_SKILLS = story.reduce((n, s) => n + s.skills.length, 0);
+
+/** Mochila: los conocimientos se suman a medida que avanzas por los niveles. */
+function Backpack({ active }: { active: number }) {
+  const collected = story
+    .slice(0, active)
+    .flatMap((s, li) => s.skills.map((skill) => ({ skill, li })))
+    .reverse(); // lo más reciente primero
+  const visible = active > 0;
+
+  return (
+    <div
+      className={`absolute inset-x-0 bottom-0 z-20 border-t-4 border-[#f4f1ff] bg-[#0d0b24]/92 transition-transform duration-500 ease-out-expo ${
+        visible ? "translate-y-0" : "translate-y-full"
+      }`}
+      aria-live="polite"
+    >
+      <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-2.5 sm:px-6 sm:py-3">
+        <div className="shrink-0 text-[#f4f1ff]">
+          <p className="font-hud text-base uppercase leading-none text-[#ffd23f] sm:text-lg">Mochila</p>
+          <p className="font-pixel text-2xl leading-none tabular-nums sm:text-3xl">
+            {collected.length}
+            <span className="text-base text-[#9690c2] sm:text-lg">/{TOTAL_SKILLS}</span>
+          </p>
+        </div>
+        <ul
+          className="flex max-h-[1.9rem] min-w-0 flex-1 flex-wrap gap-1.5 overflow-hidden sm:max-h-[4.1rem]"
+          aria-label="Conocimientos recogidos"
+        >
+          {collected.map(({ skill, li }) => (
+            <li
+              key={skill}
+              className={`px-2 py-0.5 font-hud text-base leading-tight text-[#0d0b24] sm:text-lg ${li === active - 1 ? "pop-in" : ""}`}
+              style={{ background: levelColors[li % levelColors.length] }}
+            >
+              {skill}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+export function World() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const nearRef = useRef<SVGSVGElement>(null);
+  const farRef = useRef<SVGSVGElement>(null);
+  const walkerRef = useRef<SVGSVGElement>(null);
+  const introRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [view, setView] = useState({ w: 1280, h: 800 });
+
+  const wide = view.w >= 1024;
+  const scale = Math.min(view.h / 100, view.w / (wide ? 170 : 115));
+  /* Punto de la pantalla donde se centra el local activo */
+  const anchor = view.w * (wide ? 0.63 : 0.5);
+  /* En móvil la escena sube para dejar sitio a la mochila */
+  const lift = wide ? 0 : 58;
+
+  useEffect(() => {
+    const onResize = () => setView({ w: window.innerWidth, h: window.innerHeight });
+    onResize();
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  useEffect(() => {
+    let cur = -1;
+    let raf = 0;
+    let last = performance.now();
+    let shown = 0;
+    const s = scale;
+    const ax = anchor;
+
+    const target = () => {
+      const el = sectionRef.current;
+      if (!el) return 0;
+      const scrollable = el.offsetHeight - window.innerHeight;
+      const p = clamp(-el.getBoundingClientRect().top / Math.max(1, scrollable));
+      return zoneFromProgress(p);
+    };
+
+    const frame = (t: number) => {
+      const dt = Math.min(0.05, (t - last) / 1000);
+      last = t;
+      const goal = target();
+      if (cur < 0) cur = goal;
+      const delta = goal - cur;
+      cur += delta * (1 - Math.exp(-dt * 7));
+
+      // Cámara: el local de cada nivel queda centrado en pantalla.
+      const camX = (cur * ZONE_W + 84) * s;
+      if (nearRef.current) nearRef.current.style.transform = `translate3d(${Math.round(ax - camX)}px,0,0)`;
+      if (farRef.current) farRef.current.style.transform = `translate3d(${Math.round(ax - camX * FAR - ZONE_W * s)}px,0,0)`;
+
+      const walker = walkerRef.current;
+      if (walker) {
+        walker.classList.toggle("is-walking", Math.abs(delta) > 0.004);
+        if (Math.abs(delta) > 0.004) walker.style.transform = `translateX(-50%) scaleX(${delta < 0 ? -1 : 1})`;
+      }
+      if (introRef.current) {
+        const o = clamp(1 - cur * 2.2);
+        introRef.current.style.opacity = String(o);
+        introRef.current.style.visibility = o < 0.02 ? "hidden" : "visible";
+      }
+      if (barRef.current) barRef.current.style.transform = `scaleX(${cur / (N - 1)})`;
+
+      const idx = Math.round(cur);
+      if (idx !== shown) {
+        shown = idx;
+        setActive(idx);
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+  }, [scale, anchor]);
+
+  const lights = useMemo(() => Array.from({ length: N * 2 }, (_, i) => i * (ZONE_W / 2) + 18), []);
+
+  return (
+    <section ref={sectionRef} id="mundo" aria-label="Mi historia" className="relative" style={{ height: `${N * 100}svh` }}>
+      {/* Anclas de navegación por nivel */}
+      <div id="inicio" className="pointer-events-none absolute inset-x-0 top-0 h-[100svh]" />
+      <div id="historia" className="pointer-events-none absolute inset-x-0 h-px" style={{ top: "100svh" }} />
+
+      <div className="sticky top-0 h-[100svh] overflow-hidden" style={{ background: "var(--px-sky)" }}>
+        {/* Capa lejana: cielo y skyline */}
+        <svg
+          ref={farRef}
+          className="absolute left-0 will-change-transform"
+          style={{ bottom: lift }}
+          width={FAR_W * scale}
+          height={ZONE_H * scale}
+          viewBox={`0 0 ${FAR_W} ${ZONE_H}`}
+          shapeRendering="crispEdges"
+          aria-hidden="true"
+        >
+          <Sky width={FAR_W} />
+          <rect x={FAR_W * 0.08} y={8} width={7} height={7} fill="#ffd23f" />
+          <rect x={FAR_W * 0.08 + 2} y={8} width={5} height={5} fill="var(--px-sky)" />
+          <g opacity={0.55}>
+            <Skyline width={FAR_W} />
+          </g>
+        </svg>
+
+        {/* Capa cercana: calle y locales */}
+        <svg
+          ref={nearRef}
+          className="absolute left-0 will-change-transform"
+          style={{ bottom: lift }}
+          width={WORLD_W * scale}
+          height={ZONE_H * scale}
+          viewBox={`0 0 ${WORLD_W} ${ZONE_H}`}
+          shapeRendering="crispEdges"
+          aria-hidden="true"
+        >
+          <Street width={WORLD_W} />
+          {zones.map((z, i) => (
+            <g key={z} transform={`translate(${i * ZONE_W},0)`}>
+              <ZoneArt zone={z} />
+            </g>
+          ))}
+          {lights.map((x) => (
+            <Streetlight key={x} x={x} />
+          ))}
+        </svg>
+
+        {/* Gustavo: siempre al centro, la calle se mueve bajo sus pies */}
+        <svg
+          ref={walkerRef}
+          className="walker absolute will-change-transform"
+          style={{ left: anchor - 30 * scale, bottom: lift + (ZONE_H - GROUND) * scale, width: 12 * scale, height: 19 * scale, transform: "translateX(-50%)" }}
+          viewBox="0 0 12 19"
+          shapeRendering="crispEdges"
+          aria-hidden="true"
+        >
+          <Avatar x={0} y={0} bob={false} />
+        </svg>
+
+        {/* Barra de experiencia */}
+        <div className="absolute inset-x-0 top-16 z-10 h-1.5 bg-black/30">
+          <div ref={barRef} className="h-full origin-left bg-[#c8f031]" style={{ transform: "scaleX(0)" }} />
+        </div>
+
+        {/* Pantalla de inicio */}
+        <div ref={introRef} className="absolute inset-x-0 top-0 z-10 pt-24 sm:pt-28">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <p className="font-hud text-xl uppercase text-[#ffd23f]">Jugador 1 · {profile.location}</p>
+            <h1 className="mt-2 font-pixel text-[clamp(3.5rem,13vw,9rem)] leading-[0.85] text-[#c8f031] [text-shadow:4px_4px_0_#3a24b0]">
+              {profile.name.toUpperCase()}
+            </h1>
+            <p className="mt-4 font-hud text-2xl uppercase leading-tight text-fg sm:text-3xl">{profile.role}</p>
+            <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-muted sm:text-lg">
+              ¿Cómo alguien que cuadraba inventarios en una tienda terminó diseñando sistemas? Desliza y camina conmigo.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                href="/#contacto"
+                className="pulse group inline-flex items-center gap-2 rounded-full bg-[#c8f031] px-6 py-3 font-semibold text-[#0d0b24]"
+              >
+                Hablemos
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/#casos"
+                className="inline-flex items-center gap-2 rounded-full border border-line bg-bg/60 px-6 py-3 font-semibold text-fg backdrop-blur-sm hover:bg-surface-2"
+              >
+                Ver casos de estudio
+              </Link>
+              {contact.cvUrl && (
+                <a href={contact.cvUrl} download className="inline-flex items-center gap-2 px-2 py-3 text-sm font-medium text-muted underline underline-offset-4 hover:text-fg">
+                  <Download className="size-4" />
+                  CV
+                </a>
+              )}
+            </div>
+          </div>
+          <p className="absolute inset-x-0 top-[calc(100svh-7.5rem)] flex justify-center">
+            <span className="pixel-box inline-flex items-center gap-2 px-4 py-2 font-hud text-xl uppercase">
+              <ChevronsDown className="size-5 animate-bounce text-[#c8f031]" />
+              Desliza para caminar
+            </span>
+          </p>
+        </div>
+
+        {/* Diálogo del nivel actual */}
+        <div className="absolute inset-x-0 top-20 z-10 sm:top-24">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">{active > 0 && <Dialog index={active} />}</div>
+        </div>
+
+        {/* Aviso flotante sobre el avatar al recoger conocimientos */}
+        {active > 0 && story[active - 1].skills.length > 0 && (
+          <div
+            key={`toast-${active}`}
+            className="toast-up pointer-events-none absolute z-20 whitespace-nowrap bg-[#ffd23f] px-2 py-0.5 font-hud text-base leading-tight sm:text-lg text-[#0d0b24] shadow-[0_3px_0_#0d0b24]"
+            style={{ left: Math.max(anchor - 30 * scale, 120), bottom: lift + (ZONE_H - GROUND + 21) * scale }}
+          >
+            +{story[active - 1].skills.length} conocimientos
+          </div>
+        )}
+
+        <Backpack active={active} />
+      </div>
+
+      {/* Transcripción para lectores de pantalla */}
+      <ol className="sr-only">
+        {story.map((s) => (
+          <li key={s.zone}>
+            Nivel {s.level}: {s.title}. {s.place}. {s.text}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
