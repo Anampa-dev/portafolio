@@ -273,7 +273,10 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Digitalización de los pedidos de una pastelería de Villa El Salvador: primero una app Android con catálogo, pedidos y mapa de entregas; hoy, una web de catálogo con pedidos directos por WhatsApp.",
     stack: ["Android Studio", "Java / Kotlin", "API REST (PHP)", "MySQL", "Google Maps SDK", "HTML", "CSS", "JavaScript"],
-    links: [{ label: "Código de la web en GitHub", href: "https://github.com/Anampa-dev/Bocaditos-ALMENDRA" }],
+    links: [
+      { label: "Ver la carta en vivo", href: "https://anampa-dev.github.io/Bocaditos-ALMENDRA/" },
+      { label: "Código de la web en GitHub", href: "https://github.com/Anampa-dev/Bocaditos-ALMENDRA" },
+    ],
     context: {
       problem:
         "Una pastelería local en Villa El Salvador recibía pedidos personalizados de forma manual. Las cotizaciones, las direcciones de entrega y el seguimiento de cada pedido dependían de mensajes y anotaciones, generando cuellos de botella en las fechas de mayor demanda.",
@@ -343,13 +346,13 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     delivery: {
-      statusNote: "La web de catálogo (v2) está terminada y su código es público; falta publicarla en vivo. La app Android fue un prototipo funcional.",
+      statusNote: "La web de catálogo (v2) está publicada y su código es público. La app Android fue un prototipo funcional.",
       deliverables: [
         "Levantamiento de requerimientos del negocio.",
         "v1: app Android con catálogo, CRUD de pedidos y mapa (prototipo).",
         "v2: web de catálogo con armado de pedido (cantidades, total y fecha de entrega) que se envía por WhatsApp.",
       ],
-      nextSteps: ["Publicar la web en vivo para el negocio.", "Reemplazar las fotos de referencia por fotos reales de los productos."],
+      nextSteps: ["Reemplazar las fotos de referencia por fotos reales de los productos."],
       limitations:
         "El código de la app Android no se conservó; lo que se puede revisar hoy es el código de la web de catálogo. Las dos fotos que muestra son de referencia y están rotuladas así.",
     },
