@@ -477,3 +477,67 @@ svg text {
     animation: toast-up 1.8s linear both;
   }
 }
+
+/* Nubes que cruzan el cielo de día */
+@keyframes cloud-drift {
+  from {
+    transform: translateX(-30vw);
+  }
+  to {
+    transform: translateX(110vw);
+  }
+}
+.px-cloud {
+  animation: cloud-drift 60s linear infinite;
+  opacity: 0.92;
+}
+
+/* Cambio de atuendo: un destello blanco y chispas que salen del avatar */
+.outfit-flash {
+  transform: translateX(-50%);
+}
+.outfit-flash::before {
+  opacity: 0;
+  content: "";
+  position: absolute;
+  inset: 8% 18%;
+  background: #fff;
+  animation: outfit-flash 520ms steps(4) both;
+}
+@keyframes outfit-flash {
+  0% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.outfit-spark {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 8%;
+  aspect-ratio: 1;
+  background: #ffd23f;
+  animation: outfit-spark 620ms var(--ease-out-expo) both;
+}
+@keyframes outfit-spark {
+  0% {
+    transform: rotate(var(--a)) translateX(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--a)) translateX(320%) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .px-cloud {
+    animation: none;
+  }
+  .outfit-flash::before,
+  .outfit-spark {
+    animation-duration: 1ms;
+  }
+}

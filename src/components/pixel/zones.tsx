@@ -459,3 +459,9 @@ export function ZoneScene({ zone, className, align = "xMidYMax" }: { zone: ZoneI
     </svg>
   );
 }
+
+/** Estrellas fijas a la pantalla (en %), iguales en servidor y cliente. */
+export const seededStars = (() => {
+  const rnd = seeded(42);
+  return Array.from({ length: 46 }, () => ({ x: Math.round(rnd() * 980) / 10, y: Math.round(rnd() * 950) / 10 }));
+})();

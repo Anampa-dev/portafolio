@@ -137,12 +137,115 @@ const avatarPalette: Palette = {
 const legsA = [".eeee..eeee.", ".eeee..eeee.", ".kkkk..kkkk."];
 const legsB = ["..eeeeeeee..", "..eee..eee..", ".kkk....kkk."];
 
-export function Avatar({ x, y, bob = true }: { x: number; y: number; bob?: boolean }) {
+/* ── Atuendos: el avatar cambia de ropa en cada etapa de la historia ── */
+
+export type OutfitId = "casual" | "tienda" | "egresado" | "pastelero" | "taller" | "equipo" | "final";
+
+interface Outfit {
+  /** Colores que reemplazan a la paleta base (v = prenda, l = detalle, w = insignia, e = pantalón, k = zapatos). */
+  pal: Partial<Palette>;
+  /** Sombrero o accesorio de cabeza, dibujado encima del pelo. dy puede ser negativo. */
+  hat?: { rows: string[]; dy: number; pal: Palette };
+  /** Filas de la cara que cambian (por ejemplo, lentes). */
+  face?: Record<number, string>;
+  /** Objeto en la mano derecha. */
+  prop?: (x: number, y: number) => React.ReactNode;
+}
+
+const OUTFITS: Record<OutfitId, Outfit> = {
+  casual: { pal: {} },
+  tienda: {
+    pal: { v: "#e63946", l: C.yellow, w: C.white },
+    hat: { dy: -1, rows: ["...rrrrrr...", "..rrrrrrrr..", "..rrrrrrrryy"], pal: { r: "#e63946", y: C.yellow } },
+    prop: (x, y) => (
+      <g>
+        <R x={x + 11} y={y + 10} w={3} h={2} f={C.steel} />
+        <R x={x + 12} y={y + 12} w={1} h={2} f={C.steel} />
+        <R x={x + 14} y={y + 10} w={2} h={1} f={C.red} className="px-blink" />
+      </g>
+    ),
+  },
+  egresado: {
+    pal: { v: "#1a1830", l: C.yellow, w: C.yellow, e: "#1a1830" },
+    hat: { dy: -2, rows: [".kkkkkkkkkk.", "...kkkkkk.y.", "...kkkkkk.y."], pal: { k: "#0b0a18", y: C.yellow } },
+    prop: (x, y) => (
+      <g>
+        <R x={x + 11} y={y + 11} w={4} h={2} f={C.white} />
+        <R x={x + 12} y={y + 11} w={1} h={2} f={C.red} />
+      </g>
+    ),
+  },
+  pastelero: {
+    pal: { v: C.white, l: C.pink, w: C.pink },
+    hat: {
+      dy: -4,
+      rows: ["...wwwwww...", "..wwwwwwww..", "..wwwwwwww..", "...wwwwww...", "..gggggggg.."],
+      pal: { w: C.white, g: "#d9d4f0" },
+    },
+    prop: (x, y) => (
+      <g>
+        <R x={x + 11} y={y + 9} w={2} h={4} f={C.ink} />
+        <R x={x + 11} y={y + 10} w={2} h={2} f={C.lime} />
+      </g>
+    ),
+  },
+  taller: {
+    pal: { v: C.orange, l: C.yellow, w: "#c9d1d9", e: "#3a5a8c", k: "#5b3a1e" },
+    hat: { dy: -1, rows: ["...yyyyyy...", "..yyyyyyyy..", ".yyyyyyyyyy."], pal: { y: C.yellow } },
+    prop: (x, y) => (
+      <g>
+        <R x={x + 12} y={y + 8} w={1} h={5} f={C.gray} />
+        <R x={x + 11} y={y + 6} w={3} h={2} f={C.gray} />
+        <R x={x + 12} y={y + 6} w={1} h={1} f="#1d1950" />
+      </g>
+    ),
+  },
+  equipo: {
+    pal: { v: "#0f766e", l: "#2dd4bf", w: C.white },
+    hat: {
+      dy: 0,
+      rows: ["...gggggg...", "..g......g..", ".g........g.", ".g........g.", ".gg......gg.", ".g..........", "..gg........"],
+      pal: { g: C.gray },
+    },
+    prop: (x, y) => (
+      <g>
+        <R x={x + 10} y={y + 12} w={5} h={1} f={C.gray} />
+        <R x={x + 11} y={y + 9} w={4} h={3} f={C.ink} />
+        <R x={x + 12} y={y + 10} w={2} h={1} f={C.cyan} />
+      </g>
+    ),
+  },
+  final: {
+    pal: { w: C.yellow },
+    face: { 4: "..kkkkkkkk.." },
+    prop: (x, y) => <R x={x + 11} y={y + 9} w={2} h={2} f={C.yellow} className="px-blink-slow" />,
+  },
+};
+
+/** Caja que ocupa el avatar con sombreros y objetos (para el viewBox). */
+export const AVATAR_BOX = { x: -2, y: -4, w: 18, h: 23 };
+
+export function Avatar({
+  x,
+  y,
+  bob = true,
+  outfit = "casual",
+}: {
+  x: number;
+  y: number;
+  bob?: boolean;
+  outfit?: OutfitId;
+}) {
+  const o = OUTFITS[outfit];
+  const pal = { ...avatarPalette, ...o.pal } as Palette;
+  const rows = avatarRows.slice(0, 16).map((r, i) => o.face?.[i] ?? r);
   return (
     <g className={bob ? "px-bob" : undefined}>
-      <Pixels rows={avatarRows.slice(0, 16)} palette={avatarPalette} x={x} y={y} />
-      <Pixels rows={legsA} palette={avatarPalette} x={x} y={y + 16} className="leg-a" />
-      <Pixels rows={legsB} palette={avatarPalette} x={x} y={y + 16} className="leg-b" />
+      <Pixels rows={rows} palette={pal} x={x} y={y} />
+      {o.hat && <Pixels rows={o.hat.rows} palette={o.hat.pal} x={x} y={y + o.hat.dy} />}
+      <Pixels rows={legsA} palette={pal} x={x} y={y + 16} className="leg-a" />
+      <Pixels rows={legsB} palette={pal} x={x} y={y + 16} className="leg-b" />
+      {o.prop?.(x, y)}
     </g>
   );
 }

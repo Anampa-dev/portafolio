@@ -5,10 +5,60 @@ import { ArrowRight, ChevronsDown, Download } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { contact, profile, statusMeta, publicCases, story } from "@/data/portfolio";
 import type { ZoneId } from "@/data/portfolio";
-import { Avatar } from "./pixel/Pixels";
-import { GROUND, Sky, Skyline, Street, Streetlight, ZONE_H, ZONE_W, ZoneArt } from "./pixel/zones";
+import { AVATAR_BOX, Avatar, Pixels } from "./pixel/Pixels";
+import type { OutfitId } from "./pixel/Pixels";
+import { GROUND, Skyline, Street, Streetlight, ZONE_H, ZONE_W, ZoneArt, seededStars } from "./pixel/zones";
 
 const zones: ZoneId[] = ["inicio", ...story.map((s) => s.zone)];
+
+/* Qué ropa lleva Gustavo en cada etapa */
+const OUTFIT_BY_ZONE: Record<ZoneId, OutfitId> = {
+  inicio: "casual",
+  tienda: "tienda",
+  instituto: "egresado",
+  pasteleria: "pastelero",
+  taller: "taller",
+  citaya: "equipo",
+  continuar: "final",
+};
+
+/*
+ * Un día que pasa mientras caminas: noche → amanecer → mediodía → tarde → atardecer → noche.
+ * Un punto de color por zona; entre zonas se interpolan.
+ */
+const SKY_KEYS = [
+  { sky: "#0d0b24", band: "#15123a", day: 0 },
+  { sky: "#3b3f8f", band: "#ff9a76", day: 0.55 },
+  { sky: "#4aa8f0", band: "#a9dcff", day: 1 },
+  { sky: "#5b9fe0", band: "#ffd59e", day: 0.9 },
+  { sky: "#5a3d8f", band: "#ff7b54", day: 0.45 },
+  { sky: "#1b1650", band: "#3b2a7a", day: 0.1 },
+  { sky: "#0d0b24", band: "#2a0f3d", day: 0 },
+];
+
+function mixHex(a: string, b: string, t: number) {
+  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
+  const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  return `rgb(${pa.map((v, i) => Math.round(v + (pb[i] - v) * t)).join(",")})`;
+}
+
+function skyAt(z: number) {
+  const i = Math.max(0, Math.min(SKY_KEYS.length - 2, Math.floor(z)));
+  const t = clamp(z - i);
+  const a = SKY_KEYS[i];
+  const b = SKY_KEYS[i + 1];
+  return { sky: mixHex(a.sky, b.sky, t), band: mixHex(a.band, b.band, t), day: a.day + (b.day - a.day) * t };
+}
+
+const sunRows = ["...yyy...", ".yyyyyyy.", ".yyoyyyy.", "yyyyyyyyy", "yyyyyyyyy", "yyyyyyyyy", ".yyyyyyy.", ".yyyyyyy.", "...yyy..."];
+const moonRows = ["..mmmm.", ".mmm...", "mmm....", "mmm....", "mmm....", ".mmm...", "..mmmm."];
+const cloudRows = ["...wwww.....", ".wwwwwwww.w.", "wwwwwwwwwwww", ".wwwwwwwwww."];
+const CLOUDS = [
+  { top: "12%", size: 1.6, dur: 70, delay: -10 },
+  { top: "22%", size: 1.1, dur: 55, delay: -35 },
+  { top: "8%", size: 0.9, dur: 85, delay: -60 },
+  { top: "30%", size: 1.3, dur: 64, delay: -22 },
+];
 const N = zones.length;
 const WORLD_W = N * ZONE_W;
 const FAR = 0.45; // velocidad relativa del skyline lejano
@@ -163,6 +213,12 @@ export function World() {
   const walkerRef = useRef<SVGSVGElement>(null);
   const introRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
+  const skyRef = useRef<HTMLDivElement>(null);
+  const bandRef = useRef<HTMLDivElement>(null);
+  const starsRef = useRef<HTMLDivElement>(null);
+  const cloudsRef = useRef<HTMLDivElement>(null);
+  const sunRef = useRef<HTMLDivElement>(null);
+  const moonRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [view, setView] = useState({ w: 1280, h: 800 });
 
@@ -185,8 +241,11 @@ export function World() {
     let raf = 0;
     let last = performance.now();
     let shown = 0;
+    let lastSky = -1;
     const s = scale;
     const ax = anchor;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
 
     const target = () => {
       const el = sectionRef.current;
@@ -221,6 +280,33 @@ export function World() {
       }
       if (barRef.current) barRef.current.style.transform = `scaleX(${cur / (N - 1)})`;
 
+      // Cielo según la hora del "día" que se recorre. Solo capas del tamaño de la pantalla:
+      // la calle no se vuelve a pintar.
+      const k = Math.round(cur * 100);
+      if (k !== lastSky) {
+        lastSky = k;
+        const sk = skyAt(cur);
+        if (skyRef.current) skyRef.current.style.background = sk.sky;
+        if (bandRef.current) bandRef.current.style.background = `linear-gradient(to bottom, transparent, ${sk.band})`;
+        if (starsRef.current) starsRef.current.style.opacity = String(clamp(1 - sk.day * 2));
+        if (cloudsRef.current) cloudsRef.current.style.opacity = String(clamp((sk.day - 0.25) * 1.4) * 0.9);
+        if (farRef.current) farRef.current.style.opacity = String(0.6 - sk.day * 0.25);
+
+        // El sol cruza el cielo entre el amanecer y el atardecer.
+        const u = clamp((cur - 0.55) / (4.6 - 0.55));
+        const sunO = clamp(Math.min((cur - 0.55) / 0.35, (4.6 - cur) / 0.35));
+        if (sunRef.current) {
+          const sx = vw * (0.06 + 0.86 * u);
+          const sy = vh * 0.12 + (1 - Math.sin(Math.PI * u)) * vh * 0.32;
+          sunRef.current.style.transform = `translate3d(${Math.round(sx)}px,${Math.round(sy)}px,0)`;
+          sunRef.current.style.opacity = String(sunO);
+        }
+        if (moonRef.current) {
+          const mo = Math.max(clamp(1 - cur / 0.6), clamp((cur - 4.55) / 0.5));
+          moonRef.current.style.opacity = String(mo);
+        }
+      }
+
       const idx = Math.round(cur);
       if (idx !== shown) {
         shown = idx;
@@ -240,24 +326,54 @@ export function World() {
       <div id="inicio" className="pointer-events-none absolute inset-x-0 top-0 h-[100svh]" />
       <div id="historia" className="pointer-events-none absolute inset-x-0 h-px" style={{ top: "100svh" }} />
 
-      <div className="sticky top-0 h-[100svh] overflow-hidden" style={{ background: "var(--px-sky)" }}>
-        {/* Capa lejana: cielo y skyline */}
+      <div ref={skyRef} className="sticky top-0 h-[100svh] overflow-hidden" style={{ background: SKY_KEYS[0].sky }}>
+        {/* Cielo: banda de horizonte, estrellas, nubes, sol y luna (fijos a la pantalla) */}
+        <div ref={bandRef} className="absolute inset-x-0 bottom-0 h-[60%]" aria-hidden="true" />
+        <div ref={starsRef} className="absolute inset-x-0 top-0 h-[55%]" aria-hidden="true">
+          {seededStars.map((st, i) => (
+            <span
+              key={i}
+              className={`absolute bg-[#f4f1ff] ${i % 4 === 0 ? "px-twinkle" : ""}`}
+              style={{ left: `${st.x}%`, top: `${st.y}%`, width: scale * 0.8, height: scale * 0.8, animationDelay: `${(i % 7) * 0.4}s` }}
+            />
+          ))}
+        </div>
+        <div ref={cloudsRef} className="absolute inset-0" style={{ opacity: 0 }} aria-hidden="true">
+          {CLOUDS.map((c, i) => (
+            <svg
+              key={i}
+              viewBox="0 0 12 4"
+              shapeRendering="crispEdges"
+              className="px-cloud absolute left-0"
+              style={{ top: c.top, width: 12 * scale * c.size, height: 4 * scale * c.size, animationDuration: `${c.dur}s`, animationDelay: `${c.delay}s` }}
+            >
+              <Pixels rows={cloudRows} palette={{ w: "#ffffff" }} />
+            </svg>
+          ))}
+        </div>
+        <div ref={sunRef} className="absolute left-0 top-0 will-change-transform" style={{ opacity: 0 }} aria-hidden="true">
+          <svg viewBox="0 0 9 9" shapeRendering="crispEdges" style={{ width: 9 * scale, height: 9 * scale, marginLeft: -4.5 * scale }}>
+            <Pixels rows={sunRows} palette={{ y: "#ffd23f", o: "#fff3b0" }} />
+          </svg>
+        </div>
+        <div ref={moonRef} className="absolute right-[12%] top-[16%]" aria-hidden="true">
+          <svg viewBox="0 0 7 7" shapeRendering="crispEdges" style={{ width: 7 * scale, height: 7 * scale }}>
+            <Pixels rows={moonRows} palette={{ m: "#ffe9a8" }} />
+          </svg>
+        </div>
+
+        {/* Capa lejana: skyline en silueta */}
         <svg
           ref={farRef}
           className="absolute left-0 will-change-transform"
-          style={{ bottom: lift }}
+          style={{ bottom: lift, opacity: 0.6 }}
           width={FAR_W * scale}
           height={ZONE_H * scale}
           viewBox={`0 0 ${FAR_W} ${ZONE_H}`}
           shapeRendering="crispEdges"
           aria-hidden="true"
         >
-          <Sky width={FAR_W} />
-          <rect x={FAR_W * 0.08} y={8} width={7} height={7} fill="#ffd23f" />
-          <rect x={FAR_W * 0.08 + 2} y={8} width={5} height={5} fill="var(--px-sky)" />
-          <g opacity={0.55}>
-            <Skyline width={FAR_W} />
-          </g>
+          <Skyline width={FAR_W} />
         </svg>
 
         {/* Capa cercana: calle y locales */}
@@ -286,13 +402,38 @@ export function World() {
         <svg
           ref={walkerRef}
           className="walker absolute will-change-transform"
-          style={{ left: anchor - 30 * scale, bottom: lift + (ZONE_H - GROUND) * scale, width: 12 * scale, height: 19 * scale, transform: "translateX(-50%)" }}
-          viewBox="0 0 12 19"
+          style={{
+            left: anchor - 30 * scale,
+            bottom: lift + (ZONE_H - GROUND) * scale,
+            width: AVATAR_BOX.w * scale,
+            height: AVATAR_BOX.h * scale,
+            transform: "translateX(-50%)",
+          }}
+          viewBox={`${AVATAR_BOX.x} ${AVATAR_BOX.y} ${AVATAR_BOX.w} ${AVATAR_BOX.h}`}
           shapeRendering="crispEdges"
           aria-hidden="true"
         >
-          <Avatar x={0} y={0} bob={false} />
+          <Avatar x={0} y={0} bob={false} outfit={OUTFIT_BY_ZONE[zones[active]]} />
         </svg>
+
+        {/* Destello al cambiar de atuendo */}
+        {active > 0 && (
+          <div
+            key={`flash-${active}`}
+            className="outfit-flash pointer-events-none absolute z-10"
+            style={{
+              left: anchor - 30 * scale,
+              bottom: lift + (ZONE_H - GROUND) * scale,
+              width: AVATAR_BOX.w * scale,
+              height: AVATAR_BOX.h * scale,
+            }}
+            aria-hidden="true"
+          >
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <span key={i} className="outfit-spark" style={{ ["--a" as string]: `${i * 60}deg` }} />
+            ))}
+          </div>
+        )}
 
         {/* Barra de experiencia */}
         <div className="absolute inset-x-0 top-16 z-10 h-1.5 bg-black/30">
