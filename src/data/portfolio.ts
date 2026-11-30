@@ -354,7 +354,7 @@ export const caseStudies: CaseStudy[] = [
       ],
       nextSteps: ["Reemplazar las fotos de referencia por fotos reales de los productos."],
       limitations:
-        "El código de la app Android no se conservó; lo que se puede revisar hoy es el código de la web de catálogo. Las dos fotos que muestra son de referencia y están rotuladas así.",
+        "El código de la app Android no se conservó; lo que se puede revisar hoy es la web de catálogo en vivo y su código. Sus fotos son de referencia (de banco, con créditos) y están rotuladas así hasta tener fotos reales de los productos.",
     },
   },
 ];
