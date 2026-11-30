@@ -90,8 +90,10 @@ export const C = {
   shelf: "#3a2f8f",
   wood: "#7b4a2a",
   woodLight: "#c98b5b",
-  skin: "#c98b5b",
-  hair: "#2b1a12",
+  skin: "#e8b893",
+  skinShade: "#d49c78",
+  hair: "#3a2418",
+  hairLight: "#5c3a26",
   sky: "var(--px-sky)",
   sky2: "var(--px-sky-2)",
   bldg: "var(--px-bldg)",
@@ -102,15 +104,15 @@ export const C = {
 
 /* ── Avatar de Gustavo (12 × 19) ── */
 const avatarRows = [
-  "....hhhh....",
-  "...hhhhhh...",
-  "..hhhhhhhh..",
-  "..hssssssh..",
-  "..skssssks..",
+  "...hh.hhh...",
+  "..hhhhhhhhh.",
+  ".hhHhhhHhhh.",
+  ".hhsssssshh.",
+  ".hskssssksh.",
   "..ssssssss..",
   "..sssccsss..",
-  "...ssssss...",
-  "....ssss....",
+  "...dssssd...",
+  "....dddd....",
   "..vvvllvvv..",
   ".vvvvllvvvv.",
   "svvvvllvvvvs",
@@ -125,9 +127,11 @@ const avatarRows = [
 
 const avatarPalette: Palette = {
   h: C.hair,
+  H: C.hairLight,
   s: C.skin,
+  d: C.skinShade,
   k: C.ink,
-  c: "#8a4b33",
+  c: "#b0675a",
   v: C.violet,
   l: C.lime,
   w: C.white,
@@ -217,7 +221,7 @@ const OUTFITS: Record<OutfitId, Outfit> = {
   },
   final: {
     pal: { w: C.yellow },
-    face: { 4: "..kkkkkkkk.." },
+    face: { 4: ".hkkkkkkkkh." },
     prop: (x, y) => <R x={x + 11} y={y + 9} w={2} h={2} f={C.yellow} className="px-blink-slow" />,
   },
 };

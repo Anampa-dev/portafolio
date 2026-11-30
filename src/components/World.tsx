@@ -165,6 +165,96 @@ const levelColors = ["#ffd23f", "#ab98ff", "#ff8fb1", "#c8f031", "#4cc9f0", "#ff
 const TOTAL_SKILLS = story.reduce((n, s) => n + s.skills.length, 0);
 
 /** Mochila: los conocimientos se suman a medida que avanzas por los niveles. */
+/* Tiempos de las monedas de conocimiento (ms) */
+const COIN_START = 350;
+const COIN_STEP = 210;
+const COIN_DUR = 1100;
+/** Momento en que la moneda j llega al avatar y se absorbe. */
+const absorbAt = (j: number) => COIN_START + j * COIN_STEP + Math.round(COIN_DUR * 0.95);
+
+const coinRows = ["..yyyy..", ".yyooyyy", "yyoyyyyy", "yyoyyyyy", "yyoyyyyy", "yyyyyyyy", ".yyyyyy.", "..yyyy.."];
+
+/**
+ * Cada conocimiento sale del local como una moneda, flota un momento con su nombre
+ * y vuela en arco hasta el pecho del avatar, que la absorbe con un brillo.
+ */
+function CoinBurst({
+  skills,
+  from,
+  to,
+  scale,
+  vw,
+}: {
+  skills: string[];
+  from: { x: number; y: number };
+  to: { x: number; y: number };
+  scale: number;
+  vw: number;
+}) {
+  const n = skills.length;
+  const gap = Math.min(11 * scale, (vw - 64) / Math.max(1, n - 1));
+  const size = Math.max(30, 6 * scale);
+  return (
+    <div className="coin-layer pointer-events-none absolute inset-0 z-20" aria-hidden="true">
+      {skills.map((skill, j) => {
+        const sx = Math.min(vw - 32, Math.max(32, from.x + (j - (n - 1) / 2) * gap));
+        const sy = from.y + (j % 2) * 5 * scale;
+        return (
+          <div
+            key={skill}
+            className="coin"
+            style={
+              {
+                left: sx,
+                top: sy,
+                "--dx": `${to.x - sx}px`,
+                "--dy": `${to.y - sy}px`,
+                animationDelay: `${COIN_START + j * COIN_STEP}ms`,
+                animationDuration: `${COIN_DUR}ms`,
+              } as React.CSSProperties
+            }
+          >
+            <svg viewBox="0 0 8 8" shapeRendering="crispEdges" className="coin-spin" style={{ width: size, height: size }}>
+              <Pixels rows={coinRows} palette={{ y: "#ffd23f", o: "#fff3b0" }} />
+            </svg>
+          </div>
+        );
+      })}
+      {/* Al absorber cada moneda, su nombre sube flotando sobre la cabeza */}
+      {skills.map((skill, j) => (
+        <span
+          key={`p-${skill}`}
+          className="pickup"
+          style={{
+            // Alterna izquierda/derecha y altura para que los nombres no se encimen.
+            left: (() => {
+              const half = (skill.length + 2) * 5 + 10; // mitad aproximada del texto, para no salirse de la pantalla
+              return Math.min(vw - half, Math.max(half, to.x + (j % 2 ? 1 : -1) * 10 * scale));
+            })(),
+            top: to.y - 12 * scale - (j % 3) * 4 * scale,
+            animationDelay: `${absorbAt(j)}ms`,
+          }}
+        >
+          + {skill}
+        </span>
+      ))}
+      {/* Brillo del avatar cada vez que absorbe una moneda */}
+      <div
+        className="absorb-aura"
+        style={{
+          left: to.x,
+          top: to.y,
+          width: 20 * scale,
+          height: 20 * scale,
+          animationDelay: `${absorbAt(0) - 60}ms`,
+          animationIterationCount: n,
+          animationDuration: `${COIN_STEP}ms`,
+        }}
+      />
+    </div>
+  );
+}
+
 function Backpack({ active }: { active: number }) {
   const collected = story
     .slice(0, active)
@@ -195,7 +285,11 @@ function Backpack({ active }: { active: number }) {
             <li
               key={skill}
               className={`px-2 py-0.5 font-hud text-base leading-tight text-[#0d0b24] sm:text-lg ${li === active - 1 ? "pop-in" : ""}`}
-              style={{ background: levelColors[li % levelColors.length] }}
+              style={{
+                background: levelColors[li % levelColors.length],
+                // Entra a la mochila justo cuando su moneda llega al avatar.
+                ...(li === active - 1 ? { animationDelay: `${absorbAt(story[li].skills.indexOf(skill))}ms` } : {}),
+              }}
             >
               {skill}
             </li>
@@ -495,6 +589,18 @@ export function World() {
           >
             +{story[active - 1].skills.length} conocimientos
           </div>
+        )}
+
+        {/* Monedas de conocimiento que el avatar absorbe */}
+        {active > 0 && story[active - 1].skills.length > 0 && (
+          <CoinBurst
+            key={`coins-${active}`}
+            skills={story[active - 1].skills}
+            from={{ x: anchor, y: view.h - lift - 50 * scale }}
+            to={{ x: anchor - 30 * scale, y: view.h - lift - (ZONE_H - GROUND + 10) * scale }}
+            scale={scale}
+            vw={view.w}
+          />
         )}
 
         <Backpack active={active} />

@@ -8,15 +8,15 @@ export const contentType = "image/png";
 const P = 14; // tamaño de un pixel del avatar
 
 const avatar = [
-  "....hhhh....",
-  "...hhhhhh...",
-  "..hhhhhhhh..",
-  "..hssssssh..",
-  "..skssssks..",
+  "...hh.hhh...",
+  "..hhhhhhhhh.",
+  ".hhHhhhHhhh.",
+  ".hhsssssshh.",
+  ".hskssssksh.",
   "..ssssssss..",
   "..sssccsss..",
-  "...ssssss...",
-  "....ssss....",
+  "...dssssd...",
+  "....dddd....",
   "..vvvllvvv..",
   ".vvvvllvvvv.",
   "svvvvllvvvvs",
@@ -29,10 +29,12 @@ const avatar = [
   ".kkkk..kkkk.",
 ];
 const pal: Record<string, string> = {
-  h: "#2b1a12",
-  s: "#c98b5b",
+  h: "#3a2418",
+  H: "#5c3a26",
+  s: "#e8b893",
+  d: "#d49c78",
   k: "#0e0b2a",
-  c: "#8a4b33",
+  c: "#b0675a",
   v: "#5a3ae6",
   l: "#c8f031",
   w: "#f4f1ff",
