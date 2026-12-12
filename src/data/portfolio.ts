@@ -462,6 +462,112 @@ export const caseStudies: CaseStudy[] = [
         "El dataset no trae costo ni inventario: no hay margen ni rotación de inventario, y las mermas se valorizan a precio de venta. Las categorías se asignaron por palabras clave y es un negocio online con muchos clientes mayoristas, no un supermercado.",
     },
   },
+  {
+    slug: "nova-vendedor-ia",
+    index: "04",
+    name: "Nova, vendedora virtual con IA",
+    tagline: "Atiende el chat de un live de ventas con el catálogo real",
+    category: "Producto con IA · Automatización de ventas en TikTok LIVE",
+    status: "evolucion",
+    summary:
+      "Un personaje 3D que lee el chat de un live de TikTok, responde con el catálogo de la tienda, muestra letreros de oferta y habla con voz natural. Todo corre en una PC, sin APIs de pago, y el mismo cerebro genera clips de video para publicar.",
+    stack: ["Node.js", "Unity (C#)", "Ollama (IA local)", "OBS", "PowerShell", "Git / GitHub"],
+    links: [
+      { label: "Código en GitHub", href: "https://github.com/Anampa-dev/nova-vendedor-virtual-ia" },
+      { label: "Cómo la construí (blog)", href: `${blogUrl}/blog/nova-vendedor-virtual-ia` },
+    ],
+    context: {
+      problem:
+        "Una marca peruana de productos naturales a base de coco quería vender en TikTok LIVE. Las ventas se cierran por WhatsApp, pero sostener un live exige a alguien atendiendo el chat todo el tiempo: precios, tamaños, envíos y cómo pagar, las mismas preguntas decenas de veces.",
+      stakeholders: ["Dueño de la marca (también conduce el live)", "Espectadores del live", "Clientes que escriben por WhatsApp"],
+      painPoints: [
+        "Quien conduce no puede, a la vez, presentar productos, leer el chat y cuidar la cuenta.",
+        "Las preguntas se repiten en cada live y, si nadie responde rápido, el espectador se va.",
+        "Un asistente de IA genérico inventa productos y precios que la marca no vende.",
+        "La plataforma penaliza los lives que parecen automáticos o grabados.",
+      ],
+    },
+    solution: {
+      overview:
+        "Un asistente que atiende lo repetitivo y deja al anfitrión lo que no se puede automatizar. El catálogo es la única fuente de verdad: respuestas, letreros, temas y clips salen de un CSV que el dueño edita en Excel.",
+      asIs: [
+        "Una persona conduce, lee el chat, contesta, presenta producto y recuerda cómo comprar.",
+        "Los precios se dicen de memoria y las presentaciones dependen del ánimo del día.",
+        "Sin forma de reutilizar el contenido fuera del live.",
+      ],
+      toBe: [
+        "Nova responde precios, tamaños, envíos y formas de pago con datos reales del catálogo.",
+        "Presenta productos con letrero (uso, datos clave y precio) y alterna presentaciones, preguntas y promos.",
+        "Cuatro formatos de live (general, recetas, rutina de cuidado, día de packs) que se cambian en pleno directo.",
+        "El mismo cerebro genera guiones de clips cortos y los graba automáticamente.",
+        "La persona conversa, cierra la venta por WhatsApp y atiende lo que Nova no sabe.",
+      ],
+      businessRules: [
+        { id: "RN-01", rule: "Solo se dicen precios de venta; costos y márgenes no se cargan en ningún componente." },
+        { id: "RN-02", rule: "Todo precio que dice Nova debe existir en el catálogo; si no, se reemplaza por una respuesta segura." },
+        { id: "RN-03", rule: "Sin afirmaciones de salud: las descripciones salen de una columna de datos aprobados." },
+        { id: "RN-04", rule: "La venta se cierra por WhatsApp, no en el live." },
+        { id: "RN-05", rule: "Nova se presenta como asistente con IA y siempre debe haber una persona presente en el live." },
+      ],
+    },
+    architecture: {
+      overview:
+        "Piezas locales desacopladas por HTTP: el bot lee el chat y decide; el personaje solo actúa lo que le llega por un puente en 127.0.0.1. Se puede probar el bot sin Unity y reemplazar el personaje por otro cliente.",
+      layers: [
+        { name: "Bot (Node.js)", detail: "Lee el chat, filtra insultos, enlaces, spam y manipulación, prioriza preguntas y dirige el show con pausas largas y variables." },
+        { name: "Cerebro", detail: "Catálogo primero y IA local después (Ollama con un modelo de 3B); valida importes y afirmaciones de salud antes de hablar." },
+        { name: "Personaje (Unity)", detail: "Modelo VRM con lip-sync por vocales, expresiones, gestos, letrero de producto y subtítulos." },
+        { name: "Voz y salida", detail: "Voces neuronales con respaldo sin internet; OBS como cámara virtual hacia TikTok LIVE Studio." },
+        { name: "Operación", detail: "Panel de un botón que arranca y vigila los servicios, cambia el tema del live y recuerda al anfitrión hablar." },
+      ],
+    },
+    role: {
+      summary:
+        "Proyecto individual: definí el problema, las reglas de negocio, el catálogo como fuente única y el flujo del show, y dirigí la construcción con agentes de código verificando cada entrega contra el comportamiento real.",
+      responsibilities: [
+        "Levantamiento del problema y definición de las reglas de negocio.",
+        "Diseño del catálogo como fuente de verdad y de los formatos de live.",
+        "Arquitectura local desacoplada y flujo de un comentario de punta a punta.",
+        "Pruebas con espectadores reales y ajustes a partir de lo que falló.",
+        "Documentación, panel de operación y publicación del repositorio con datos de ejemplo.",
+      ],
+      decisions: [
+        {
+          decision: "Catálogo antes que IA.",
+          rationale: "El modelo pequeño inventaba productos; las preguntas frecuentes ahora salen de datos reales y la IA solo cubre el resto.",
+        },
+        {
+          decision: "Plantillas con datos aprobados para presentar productos.",
+          rationale: "La IA improvisaba frases raras; una plantilla suena natural y es predecible.",
+        },
+        {
+          decision: "Todo local, sin APIs de pago.",
+          rationale: "Cero costo por uso y sin datos de clientes en servicios de terceros.",
+        },
+        {
+          decision: "Ritmo irregular y presencia humana obligatoria.",
+          rationale: "TikTok suspendió los regalos de una prueba totalmente automática por parecer contenido pregrabado; Nova asiste al anfitrión, no lo reemplaza.",
+        },
+      ],
+    },
+    delivery: {
+      statusNote:
+        "En evolución: funciona y se probó en vivo con espectadores reales; sigue creciendo hacia atención por WhatsApp y clips diarios.",
+      deliverables: [
+        "Repositorio público con el bot, los scripts de Unity, el panel y un catálogo de ejemplo.",
+        "Respuestas de catálogo y con IA, letreros con uso y datos clave, y cuatro temas de live.",
+        "Panel de control, arranque automático y 37 guiones de clips con su grabación.",
+        "Documentación de arquitectura, reglas de plataforma y riesgos.",
+      ],
+      nextSteps: [
+        "Atención 24/7 por WhatsApp con el mismo cerebro, usando la API oficial de Meta.",
+        "Instagram y Messenger.",
+        "Medir cuántas ventas por WhatsApp salen de lives y de clips.",
+      ],
+      limitations:
+        "Todavía no hay medición de ventas: los resultados comerciales están por validar. TikTok exige una persona presente en el live, así que Nova no puede conducir sola. El modelo local de 3B se equivoca con preguntas complejas y la voz usa una biblioteca no oficial. En Windows 11, el Control inteligente de aplicaciones puede bloquear la compilación sin firmar.",
+    },
+  },
 ];
 
 /** Casos visibles: los que están "en el taller" no se publican todavía. */
@@ -497,6 +603,7 @@ export const approach = {
       evidence: [
         { slug: "pasteleria-almendra", note: "levantamiento con el negocio y rediseño del flujo de pedidos" },
         { slug: "citaya", note: "reglas de negocio de un sistema de reservas real" },
+        { slug: "nova-vendedor-ia", note: "reglas de un live de ventas: solo precios de venta, datos aprobados y cierre por WhatsApp" },
       ],
     },
     {
@@ -513,6 +620,7 @@ export const approach = {
       tools: ["PostgreSQL", "MySQL", "Supabase", "Git", "GitHub"],
       evidence: [
         { slug: "citaya", note: "PostgreSQL multi-negocio con aislamiento por RLS y sin reservas dobles" },
+        { slug: "nova-vendedor-ia", note: "piezas locales desacopladas por HTTP y un catálogo como fuente única de verdad" },
       ],
     },
     {
@@ -526,9 +634,10 @@ export const approach = {
         "Pruebas funcionales end-to-end",
         "Enfoque iterativo paso a paso",
       ],
-      tools: ["Claude Code", "Codex", "Gemini"],
+      tools: ["Claude Code", "Codex", "Gemini", "Ollama"],
       evidence: [
         { slug: "citaya", note: "desarrollo con agentes respaldado por pruebas automatizadas" },
+        { slug: "nova-vendedor-ia", note: "IA local con el catálogo primero y validación de cada respuesta antes de hablar" },
       ],
     },
   ] satisfies Pillar[],
@@ -687,4 +796,5 @@ export const caseZone: Record<string, ZoneId> = {
   citaya: "citaya",
   "pasteleria-almendra": "pasteleria",
   "analisis-ventas-retail": "tienda",
+  "nova-vendedor-ia": "tienda",
 };
