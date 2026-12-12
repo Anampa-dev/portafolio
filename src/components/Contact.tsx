@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, Download, Mail } from "lucide-react";
+import { BookOpen, Download, Mail, MessageCircle } from "lucide-react";
 import { contact, profile, publicCases, statusMeta, tallerCount } from "@/data/portfolio";
 import type { ProjectStatus } from "@/data/portfolio";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
@@ -12,6 +12,7 @@ export function Contact() {
   const links = [
     contact.github && { label: "GitHub", href: contact.github, icon: <GithubIcon className="size-5" /> },
     contact.linkedin && { label: "LinkedIn", href: contact.linkedin, icon: <LinkedinIcon className="size-5" /> },
+    contact.whatsapp && { label: "WhatsApp", href: `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent("Hola Gustavo, vi tu portafolio y quiero conversar.")}`, icon: <MessageCircle className="size-5" /> },
     contact.blog && { label: "Mi blog", href: contact.blog, icon: <BookOpen className="size-5" /> },
     contact.cvUrl && { label: "Descargar CV", href: contact.cvUrl, icon: <Download className="size-5" />, download: true },
   ].filter(Boolean) as { label: string; href: string; icon: React.ReactNode; download?: boolean }[];

@@ -150,6 +150,8 @@ export const contact = {
   github: "https://github.com/Anampa-dev",
   linkedin: "https://www.linkedin.com/in/gustavo-wiliams-anampa-ventura/",
   blog: blogUrl,
+  /** WhatsApp con código de país (Perú = 51), solo dígitos. */
+  whatsapp: "51999042058",
   cvUrl: "/cv-gustavo.pdf",
 };
 
