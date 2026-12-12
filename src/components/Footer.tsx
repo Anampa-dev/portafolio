@@ -1,4 +1,4 @@
-import { profile } from "@/data/portfolio";
+import { blogUrl, profile } from "@/data/portfolio";
 import { Container } from "./ui";
 
 export function Footer() {
@@ -8,7 +8,12 @@ export function Footer() {
         <p>
           © {new Date().getFullYear()} {profile.name} · {profile.location}
         </p>
-        <p>Pixel art escrito como código · Next.js, TypeScript y Tailwind CSS.</p>
+        <p>
+          Pixel art escrito como código · Next.js, TypeScript y Tailwind CSS ·{" "}
+          <a href={blogUrl} target="_blank" rel="noopener" className="font-semibold text-fg underline underline-offset-4">
+            Lee mi blog ↗
+          </a>
+        </p>
       </Container>
     </footer>
   );

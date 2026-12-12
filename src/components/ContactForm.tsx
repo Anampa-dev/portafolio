@@ -21,12 +21,40 @@ const field =
  */
 export function ContactForm() {
   const [sent, setSent] = useState(false);
-  const enabled = Boolean(contact.email);
+  const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
+  const key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+  const enabled = Boolean(key || contact.email);
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!enabled) return;
-    const data = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    if (data.get("botcheck")) return; // trampa anti-spam
+
+    // Con clave de Web3Forms el mensaje se envía directo; sin ella, se abre el correo del visitante.
+    if (key) {
+      setStatus("sending");
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: key,
+            subject: `[Portafolio] ${data.get("reason")} — ${data.get("name")}`,
+            from_name: "Portafolio de Gustavo",
+            name: data.get("name"),
+            email: data.get("email"),
+            message: `${data.get("reason")}\n\n${data.get("message")}`,
+          }),
+        });
+        const json = await res.json();
+        if (json.success) { setStatus("ok"); setSent(true); form.reset(); } else setStatus("error");
+      } catch {
+        setStatus("error");
+      }
+      return;
+    }
     const subject = `[Portafolio] ${data.get("reason")} — ${data.get("name")}`;
     const body = `${data.get("message")}\n\n—\n${data.get("name")}\n${data.get("email")}`;
     window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -68,18 +96,26 @@ export function ContactForm() {
         />
       </label>
 
+      <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <button
         type="submit"
-        disabled={!enabled}
+        disabled={!enabled || status === "sending"}
         className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-fg px-6 py-3.5 text-base font-semibold text-bg transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
       >
         {sent ? <Check className="size-4" /> : <Send className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />}
-        {sent ? "Mensaje listo en tu correo" : "Enviar mensaje"}
+        {status === "sending" ? "Enviando…" : sent ? (status === "ok" ? "Mensaje enviado" : "Mensaje listo en tu correo") : "Enviar mensaje"}
       </button>
 
       {sent && (
         <p className="text-sm text-muted" role="status">
-          Se abrió tu programa de correo con el mensaje armado: solo falta presionar enviar.
+          {status === "ok"
+            ? "¡Gracias! Recibí tu mensaje y te respondo personalmente."
+            : "Se abrió tu programa de correo con el mensaje armado: solo falta presionar enviar."}
+        </p>
+      )}
+      {status === "error" && (
+        <p className="text-sm text-warn" role="alert">
+          No se pudo enviar. Inténtalo de nuevo o escríbeme por LinkedIn.
         </p>
       )}
       {!enabled && process.env.NODE_ENV === "development" && (

@@ -142,10 +142,14 @@ export const profile = {
  * Los campos vacíos se ocultan automáticamente en la interfaz.
  * - cvUrl: coloca tu CV en /public (ej. /cv-gustavo.pdf) y escribe aquí la ruta.
  */
+/** URL del blog. Si cambias de dominio, define NEXT_PUBLIC_BLOG_URL en Vercel (o edita esta línea). */
+export const blogUrl = process.env.NEXT_PUBLIC_BLOG_URL ?? "https://blog-chi-lovat-34.vercel.app";
+
 export const contact = {
   email: "jsguswil@gmail.com",
   github: "https://github.com/Anampa-dev",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/gustavo-wiliams-anampa-ventura/",
+  blog: blogUrl,
   cvUrl: "/cv-gustavo.pdf",
 };
 
@@ -154,6 +158,7 @@ export const navItems: LinkItem[] = [
   { label: "Casos", href: "/#casos" },
   { label: "Enfoque & Stack", href: "/#enfoque" },
   { label: "Trayectoria", href: "/#experiencia" },
+  { label: "Blog", href: blogUrl },
   { label: "Contacto", href: "/#contacto" },
 ];
 
@@ -355,6 +360,104 @@ export const caseStudies: CaseStudy[] = [
       nextSteps: ["Reemplazar las fotos de referencia por fotos reales de los productos."],
       limitations:
         "El código de la app Android no se conservó; lo que se puede revisar hoy es la web de catálogo en vivo y su código. Sus fotos son de referencia (de banco, con créditos) y están rotuladas así hasta tener fotos reales de los productos.",
+    },
+  },
+  {
+    slug: "analisis-ventas-retail",
+    index: "03",
+    name: "Análisis de ventas retail",
+    tagline: "Dónde crece y dónde se pierde la venta, con SQL",
+    category: "Análisis de datos · SQL, KPIs y tablero",
+    status: "produccion",
+    summary:
+      "Análisis de 1,067,371 líneas de factura reales de un minorista del Reino Unido (2009–2011): modelo estrella en DuckDB, consultas SQL comentadas, KPIs comerciales y un tablero web con hallazgos y recomendaciones.",
+    stack: ["SQL", "DuckDB", "Node.js", "HTML", "CSS", "JavaScript (SVG)", "Git / GitHub"],
+    links: [{ label: "Código y SQL en GitHub", href: "https://github.com/Anampa-dev/analisis-ventas-retail-sql" }],
+    context: {
+      problem:
+        "Un minorista online de artículos de regalo y hogar cerró dos años comerciales casi iguales (venta neta +1.4 %). Antes de planificar el siguiente, la pregunta era de dónde vino ese crecimiento, qué categorías empujan o frenan y dónde se pierde venta o mercadería.",
+      stakeholders: ["Gerencia comercial", "Compras y planeamiento de surtido", "Operaciones y almacén", "Atención a clientes mayoristas"],
+      painPoints: [
+        "La venta total no explica si se crece por más pedidos, más unidades o precios más altos.",
+        "Surtido de miles de SKUs sin una clasificación por importancia.",
+        "Bajas de inventario registradas con texto libre y, en su mayoría, sin motivo.",
+        "Pedidos mal digitados que inflan la venta y las devoluciones.",
+      ],
+    },
+    solution: {
+      overview:
+        "Llevé el Excel original a un esquema estrella en DuckDB, documenté reglas de limpieza y escribí una consulta SQL por cada pregunta de negocio. El tablero web solo lee el resultado de esas consultas: ninguna cifra está escrita a mano.",
+      asIs: [
+        "Dos hojas de Excel con más de un millón de filas y un tramo duplicado entre ellas.",
+        "Ventas, anulaciones, bajas de stock y cargos de envío mezclados en la misma tabla.",
+        "Productos sin categoría y fechas guardadas como número de serie.",
+        "Sin KPIs comparables entre años.",
+      ],
+      toBe: [
+        "Modelo estrella: fact_lineas con dim_producto, dim_cliente, dim_fecha y dim_factura.",
+        "Cada línea clasificada (venta, devolución, baja de stock, cargo, corrección de pedido).",
+        "KPIs de venta, ticket, estacionalidad, categorías, ABC, rotación de venta, mermas y clientes.",
+        "Tablero público con siete hallazgos y una recomendación accionable por cada uno.",
+      ],
+      businessRules: [
+        { id: "RN-01", rule: "Las 22,523 filas repetidas entre las dos hojas del Excel se cuentan una sola vez." },
+        { id: "RN-02", rule: "Una venta anulada en menos de un día con el mismo cliente, SKU y cantidad es una corrección de pedido, no una venta ni una devolución." },
+        { id: "RN-03", rule: "Envíos, comisiones, vales y ajustes contables no son mercadería y no entran a los KPIs de venta." },
+        { id: "RN-04", rule: "Se comparan años comerciales completos (dic–nov) para no mezclar temporadas incompletas." },
+      ],
+    },
+    architecture: {
+      overview:
+        "Pipeline reproducible: un script descarga el dataset público, otro ejecuta el SQL en orden sobre DuckDB y exporta un JSON; el tablero es una web estática que dibuja los gráficos en SVG a partir de ese JSON.",
+      layers: [
+        { name: "Datos", detail: "UCI Online Retail II (CC BY 4.0): ventas reales 2009–2011 de un minorista del Reino Unido." },
+        { name: "Modelo SQL", detail: "DuckDB: staging, limpieza, esquema estrella y categorías por reglas de texto." },
+        { name: "Análisis", detail: "Nueve archivos .sql comentados: calidad, KPIs, estacionalidad, categorías, surtido, mermas y clientes." },
+        { name: "Tablero", detail: "HTML + CSS + JavaScript, gráficos en SVG con tooltips, modo oscuro y versión móvil." },
+      ],
+    },
+    role: {
+      summary:
+        "Proyecto individual: definí las preguntas de negocio, el modelo de datos y los KPIs, y redacté las conclusiones con el criterio de quien gestionó inventarios en tienda.",
+      responsibilities: [
+        "Selección del dataset y revisión de su licencia.",
+        "Perfilado y reglas de limpieza de datos.",
+        "Modelado relacional y consultas SQL.",
+        "Definición de KPIs y lectura de negocio de los resultados.",
+        "Diseño del tablero y redacción de hallazgos y limitaciones.",
+      ],
+      decisions: [
+        {
+          decision: "DuckDB en lugar de un servidor de base de datos.",
+          rationale: "Lee el Excel directo y corre el análisis completo en segundos en cualquier computadora, sin instalar nada más.",
+        },
+        {
+          decision: "Separar las correcciones de pedido de las devoluciones.",
+          rationale: "Un solo error de 74,215 frascos facturados y anulados el mismo día se volvía el quinto producto más vendido del año.",
+        },
+        {
+          decision: "Medir rotación de venta, no de inventario.",
+          rationale: "El dataset no tiene stock; prefiero un indicador honesto con nombre claro que uno inventado.",
+        },
+        {
+          decision: "Tablero estático que lee el resultado del SQL.",
+          rationale: "Cada cifra publicada se puede rastrear hasta su consulta.",
+        },
+      ],
+    },
+    delivery: {
+      statusNote: "Análisis terminado y publicado: repositorio con el SQL y tablero en línea.",
+      deliverables: [
+        "Repositorio público con modelo, consultas SQL comentadas y README de caso.",
+        "Tablero web con KPIs, estacionalidad, categorías, surtido, mermas y clientes.",
+        "Siete hallazgos con recomendaciones de negocio.",
+      ],
+      nextSteps: [
+        "Repetir el análisis con un dataset que incluya costo para medir margen por categoría.",
+        "Agregar un pronóstico simple de la temporada septiembre–noviembre.",
+      ],
+      limitations:
+        "El dataset no trae costo ni inventario: no hay margen ni rotación de inventario, y las mermas se valorizan a precio de venta. Las categorías se asignaron por palabras clave y es un negocio online con muchos clientes mayoristas, no un supermercado.",
     },
   },
 ];
@@ -581,4 +684,5 @@ export const story: StoryLevel[] = [
 export const caseZone: Record<string, ZoneId> = {
   citaya: "citaya",
   "pasteleria-almendra": "pasteleria",
+  "analisis-ventas-retail": "tienda",
 };

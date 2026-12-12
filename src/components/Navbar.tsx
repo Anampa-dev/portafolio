@@ -35,9 +35,11 @@ export function Navbar() {
             <li key={item.href}>
               <Link
                 href={item.href}
+                {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
                 className="rounded-full px-3 py-1.5 font-hud text-xl uppercase leading-none text-muted transition-colors hover:bg-surface-2 hover:text-fg"
               >
                 {item.label}
+                {item.href.startsWith("http") ? " ↗" : ""}
               </Link>
             </li>
           ))}
@@ -71,9 +73,11 @@ export function Navbar() {
               <Link
                 href={item.href}
                 onClick={() => setOpen(false)}
+                {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
                 className="block rounded-lg px-2 py-3 text-lg font-semibold text-fg hover:bg-surface-2 hover:text-fg"
               >
                 {item.label}
+                {item.href.startsWith("http") ? " ↗" : ""}
               </Link>
             </li>
           ))}
