@@ -5,6 +5,8 @@ al hacer scroll caminas por una calle pixel de Lima y cada local es un nivel de 
 (Mass → dos carreras → Pastelería Almendra → el taller de proyectos propios → Citaya → ¿Continuar?).
 Los conocimientos se van sumando a una mochila mientras avanzas.
 
+**En vivo:** https://portafolio-beta-pink.vercel.app · **Blog:** https://blog-chi-lovat-34.vercel.app
+
 Next.js (App Router) · TypeScript · Tailwind CSS v4 · Lucide React · pixel art escrito como código en SVG (sin imágenes).
 
 ## Desarrollo
