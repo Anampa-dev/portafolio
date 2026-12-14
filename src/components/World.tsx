@@ -19,6 +19,7 @@ const OUTFIT_BY_ZONE: Record<ZoneId, OutfitId> = {
   pasteleria: "pastelero",
   taller: "taller",
   citaya: "equipo",
+  movil: "casual",
   continuar: "final",
 };
 

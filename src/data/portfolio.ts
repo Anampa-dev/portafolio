@@ -163,6 +163,7 @@ export const repoCase: Record<string, string> = {
   "nova-vendedor-virtual-ia": "nova-vendedor-ia",
   "Bocaditos-ALMENDRA": "pasteleria-almendra",
   "analisis-ventas-retail-sql": "analisis-ventas-retail",
+  SwipeLab: "swipelab-agente-android",
 };
 
 /** Respaldo: se muestra solo si GitHub no responde. Lo normal es que esta lista salga sola de GitHub. */
@@ -586,6 +587,110 @@ export const caseStudies: CaseStudy[] = [
         "Todavía no hay medición de ventas: los resultados comerciales están por validar. TikTok exige una persona presente en el live, así que Nova no puede conducir sola. El modelo local de 3B se equivoca con preguntas complejas y la voz usa una biblioteca no oficial. En Windows 11, el Control inteligente de aplicaciones puede bloquear la compilación sin firmar.",
     },
   },
+  {
+    slug: "swipelab-agente-android",
+    index: "05",
+    name: "SwipeLab, un agente que explica cada decisión",
+    tagline: "IA dentro del teléfono que filtra perfiles y dice el porqué",
+    category: "Producto con IA · App Android con IA en el dispositivo",
+    status: "prototipo",
+    summary:
+      "Un agente Android que lee la pantalla de una app de citas con un servicio de accesibilidad, deja que una IA que corre en el propio teléfono decida si un perfil encaja con lo que buscas y muestra el porqué en una tarjeta flotante. Las capturas no salen del dispositivo.",
+    stack: ["Kotlin", "Jetpack Compose", "AccessibilityService", "LiteRT-LM + Gemma 4 E2B", "JUnit", "GitHub Actions"],
+    links: [
+      { label: "Código en GitHub", href: "https://github.com/Anampa-dev/SwipeLab" },
+      { label: "Descargar APK", href: "https://github.com/Anampa-dev/SwipeLab/releases/latest" },
+      { label: "Cómo la construí (blog)", href: `${blogUrl}/blog/swipelab-agente-android` },
+    ],
+    context: {
+      problem:
+        "Filtrar perfiles en una app de citas es repetitivo: cada uno exige mirar las fotos, leer el texto y compararlo con lo que uno busca. Quise probar si una IA que corre en el propio teléfono podía hacer ese filtro y, sobre todo, explicar cada decisión para poder confiar en ella o corregirla.",
+      stakeholders: ["Yo, como usuario y desarrollador", "Las personas de los perfiles, cuya privacidad pesó en el diseño"],
+      painPoints: [
+        "Revisar fotos y texto de cada perfil es lento y se repite decenas de veces.",
+        "Un filtro que decide sin explicar no se puede corregir ni inspira confianza.",
+        "Mandar capturas de perfiles ajenos a un servidor en la nube sería un problema de privacidad.",
+        "Android no deja que una app opere otra, salvo con un servicio de accesibilidad.",
+      ],
+    },
+    solution: {
+      overview:
+        "Un servicio de accesibilidad lee el texto del perfil, captura las fotos y se las pasa a un modelo local junto con lo que el usuario escribió que busca. La IA responde ❤ o ✗ con el motivo; el agente lo muestra en una tarjeta flotante y, según el modo elegido, solo recomienda o toca el botón.",
+      asIs: [
+        "Abrir cada perfil, pasar las fotos y leer el texto a mano.",
+        "Decidir de memoria, con criterios que no quedan escritos.",
+        "Sin historial de a quién se descartó ni por qué.",
+      ],
+      toBe: [
+        "El usuario describe en lenguaje natural lo que busca.",
+        "El agente captura de 2 a 4 fotos, lee el texto y consulta a la IA local.",
+        "Cada decisión llega con su motivo en una tarjeta flotante y queda en un historial.",
+        "Tres modos por app: apagado, asistente (recomienda) y automático (toca por ti).",
+      ],
+      businessRules: [
+        { id: "RN-01", rule: "Si la IA no da una respuesta clara, el agente no toca nada y espera a que decida el usuario." },
+        { id: "RN-02", rule: "En una app en modo Apagado, el agente no lee ni captura nada." },
+        { id: "RN-03", rule: "Las capturas y el texto de los perfiles se procesan en el teléfono y no se envían a ningún servidor." },
+        { id: "RN-04", rule: "El modo Automático viene apagado por defecto (se empieza en Asistente) y nunca toca “Super Like”." },
+        { id: "RN-05", rule: "Si tras tocar sigue en el mismo perfil, reintenta una vez; si persiste, se pausa y avisa." },
+      ],
+    },
+    architecture: {
+      overview:
+        "El servicio de accesibilidad escucha los cambios de pantalla, detecta si hay un perfil nuevo, captura las fotos y consulta a un modelo local; el resultado se muestra en una capa flotante y se guarda en un historial dentro del teléfono. La lógica que decide (instrucciones a la IA, lectura del perfil, búsqueda de botones) es código puro y tiene pruebas.",
+      layers: [
+        { name: "Servicio", detail: "AccessibilityService: lee el árbol de la interfaz, toma capturas (Android 11 o superior), muestra la tarjeta flotante y ejecuta toques o deslizamientos." },
+        { name: "IA local", detail: "LiteRT-LM con Gemma 4 E2B (Apache 2.0): imágenes y texto en el teléfono, con GPU y respaldo en CPU. Se descarga una sola vez (2,6 GB)." },
+        { name: "Motor", detail: "Instrucciones a la IA con lectura tolerante de su respuesta, extractor de nombre y edad para no juzgar dos veces a la misma persona, y buscador de botones por su nombre accesible." },
+        { name: "Panel", detail: "Jetpack Compose con Material 3: descripción libre de lo que buscas, descarga del modelo con progreso, modo por app e historial." },
+        { name: "Calidad", detail: "18 pruebas unitarias y GitHub Actions, que corre las pruebas y compila los APK en cada cambio." },
+      ],
+    },
+    role: {
+      summary:
+        "Proyecto individual: definí el problema, las reglas de seguridad y privacidad, la experiencia de uso y la arquitectura, y construí la app dirigiendo agentes de código y verificando cada entrega con pruebas y con una app demo de perfiles ficticios.",
+      responsibilities: [
+        "Definir cuándo la app toca y cuándo se detiene.",
+        "Diseñar la privacidad: todo se procesa en el teléfono.",
+        "Diseñar el panel y los tres modos por app.",
+        "Probar primero con una app demo de perfiles ficticios, antes de apps reales.",
+        "Documentar la instalación, la privacidad y los riesgos.",
+      ],
+      decisions: [
+        {
+          decision: "IA en el teléfono, no en la nube.",
+          rationale: "Las capturas de perfiles de otras personas no salen del dispositivo y no hay costo por uso.",
+        },
+        {
+          decision: "No tocar si la IA no está segura.",
+          rationale: "Un toque equivocado no se deshace; ante la duda, la decisión vuelve al usuario.",
+        },
+        {
+          decision: "Tres formas de tocar, en cascada: botón por nombre, puntos calibrados y deslizar.",
+          rationale: "Cada app dibuja sus botones distinto; así la app no depende de una sola forma de encontrarlos.",
+        },
+        {
+          decision: "Una app demo con perfiles generados.",
+          rationale: "Permite probar y mostrar el proyecto sin usar datos de personas reales.",
+        },
+      ],
+    },
+    delivery: {
+      statusNote: "Prototipo funcional publicado: versión v0.3.0 con APK descargable, pruebas y compilación automática.",
+      deliverables: [
+        "Repositorio público con el código, las pruebas y la documentación.",
+        "APK del agente y de la app demo en la última versión.",
+        "18 pruebas unitarias y un flujo de GitHub Actions que las corre y compila los APK.",
+        "Artículo del blog con las decisiones de diseño.",
+      ],
+      nextSteps: [
+        "Medir qué tan seguido la decisión de la IA coincide con la del usuario.",
+        "Probar otros modelos y comparar velocidad y precisión en distintos teléfonos.",
+      ],
+      limitations:
+        "Las apps de citas prohíben la automatización en sus términos de uso y pueden suspender la cuenta: el modo Automático en apps reales es responsabilidad de quien lo use, y por eso viene apagado. Android solo permite tocar la app que está en pantalla, así que el agente no trabaja mientras se usa otra. Pide Android 11 o superior, 6 GB de RAM y 3 GB libres para el modelo; sin GPU compatible es más lento. La IA se equivoca, y por eso explica cada decisión.",
+    },
+  },
 ];
 
 /** Casos visibles: los que están "en el taller" no se publican todavía. */
@@ -638,10 +743,11 @@ export const approach = {
         "Integración de servicios por HTTP",
         "Automatización de procesos",
       ],
-      tools: ["PostgreSQL", "MySQL", "Supabase", "SQL / DuckDB", "Node.js", "Unity", "OBS", "PowerShell", "Git", "GitHub"],
+      tools: ["PostgreSQL", "MySQL", "Supabase", "SQL / DuckDB", "Node.js", "Unity", "OBS", "PowerShell", "Kotlin", "Git", "GitHub"],
       evidence: [
         { slug: "citaya", note: "PostgreSQL multi-negocio con aislamiento por RLS y sin reservas dobles" },
         { slug: "nova-vendedor-ia", note: "piezas locales desacopladas por HTTP y un catálogo como fuente única de verdad" },
+        { slug: "swipelab-agente-android", note: "un servicio de accesibilidad con la lógica de decisión separada y probada" },
       ],
     },
     {
@@ -657,10 +763,11 @@ export const approach = {
         "IA local con datos aprobados",
         "Validación de respuestas de IA antes de usarlas",
       ],
-      tools: ["Claude Code", "Codex", "Gemini", "Ollama", "Qwen (modelo local)"],
+      tools: ["Claude Code", "Codex", "Gemini", "Ollama", "Qwen (modelo local)", "Gemma (modelo local)"],
       evidence: [
         { slug: "citaya", note: "desarrollo con agentes respaldado por pruebas automatizadas" },
         { slug: "nova-vendedor-ia", note: "IA local con el catálogo primero y validación de cada respuesta antes de hablar" },
+        { slug: "swipelab-agente-android", note: "IA multimodal en el teléfono que explica cada decisión y no actúa si hay duda" },
       ],
     },
   ] satisfies Pillar[],
@@ -737,6 +844,7 @@ export type ZoneId =
   | "pasteleria"
   | "taller"
   | "citaya"
+  | "movil"
   | "continuar";
 
 export interface StoryLevel {
@@ -820,4 +928,5 @@ export const caseZone: Record<string, ZoneId> = {
   "pasteleria-almendra": "pasteleria",
   "analisis-ventas-retail": "tienda",
   "nova-vendedor-ia": "tienda",
+  "swipelab-agente-android": "movil",
 };

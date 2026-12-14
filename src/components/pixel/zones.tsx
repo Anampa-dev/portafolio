@@ -336,6 +336,45 @@ function ZoneCitaya() {
   );
 }
 
+const heartRows = ["..k.k..", ".kkkkk.", ".kkkkk.", "..kkk..", "...k..."];
+const crossRows = ["w...w", ".w.w.", "..w..", ".w.w.", "w...w"];
+
+/** SwipeLab: un teléfono gigante con la tarjeta de un perfil y los botones ✗ y ❤; un robot vigila. */
+function ZoneMovil() {
+  return (
+    <g>
+      {/* Cartel */}
+      <R x={10} y={22} w={44} h={11} f={C.lime} />
+      <R x={14} y={33} w={1} h={5} f={C.steel} />
+      <R x={49} y={33} w={1} h={5} f={C.steel} />
+      <Txt x={32} y={30.4} size={6.4} fill={C.ink}>
+        SWIPELAB
+      </Txt>
+      {/* Teléfono */}
+      <R x={62} y={8} w={36} h={64} f={C.steel} />
+      <R x={64} y={11} w={32} h={58} f="#2b2470" />
+      <R x={74} y={9} w={12} h={1} f={C.ink} />
+      {/* Tarjeta de un perfil (silueta genérica) */}
+      <R x={66} y={14} w={28} h={30} f={C.warm} />
+      <R x={77} y={19} w={6} h={6} f={C.skin} />
+      <R x={73} y={26} w={14} h={9} f={C.violet} />
+      <R x={68} y={37} w={18} h={1} f="#c9bfa0" />
+      <R x={68} y={40} w={12} h={1} f="#c9bfa0" />
+      {/* Botones ✗ y ❤ */}
+      <R x={67} y={50} w={11} h={11} f={C.red} />
+      <Pixels rows={crossRows} palette={{ w: C.white }} x={70} y={53} />
+      <R x={82} y={50} w={11} h={11} f={C.lime} />
+      <Pixels rows={heartRows} palette={{ k: C.ink }} x={84} y={53} />
+      {/* Corazones que flotan */}
+      <Pixels rows={heartRows} palette={{ k: C.pink }} x={108} y={20} className="px-blink-slow" />
+      <Pixels rows={heartRows} palette={{ k: C.yellow }} x={118} y={32} className="px-blink" />
+      {/* El agente */}
+      <Pixels rows={robotRows} palette={{ y: C.lime, g: C.white, t: C.violet, v: C.cyan }} x={118} y={63} />
+      <Streetlight x={142} />
+    </g>
+  );
+}
+
 function ZoneContinuar() {
   return (
     <g>
@@ -382,6 +421,8 @@ export function ZoneArt({ zone }: { zone: ZoneId }) {
       return <ZoneTaller />;
     case "citaya":
       return <ZoneCitaya />;
+    case "movil":
+      return <ZoneMovil />;
     case "continuar":
       return <ZoneContinuar />;
   }
