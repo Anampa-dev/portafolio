@@ -155,6 +155,24 @@ export const contact = {
   cvUrl: "/cv-gustavo.pdf",
 };
 
+/** Cuenta de GitHub de la que se leen los repositorios con la etiqueta "portafolio" (sección "Más en GitHub"). */
+export const githubUser = "Anampa-dev";
+
+/** Repositorio → caso de estudio (para ofrecer "Leer el caso" en la tarjeta de GitHub). */
+export const repoCase: Record<string, string> = {
+  "nova-vendedor-virtual-ia": "nova-vendedor-ia",
+  "Bocaditos-ALMENDRA": "pasteleria-almendra",
+  "analisis-ventas-retail-sql": "analisis-ventas-retail",
+};
+
+/** Respaldo: se muestra solo si GitHub no responde. Lo normal es que esta lista salga sola de GitHub. */
+export const githubFallback = [
+  { name: "nova-vendedor-virtual-ia", description: "Nova: vendedora virtual con IA para TikTok LIVE. Lee el chat, responde con el catálogo, personaje 3D en Unity, voz y panel de control. Datos de ejemplo.", language: "JavaScript" },
+  { name: "SwipeLab", description: "Agente Android (AccessibilityService + Compose) que lee perfiles de apps de citas, aplica tus filtros y explica cada decisión en una capa flotante.", language: "Kotlin" },
+  { name: "Bocaditos-ALMENDRA", description: "Carta web de una pastelería de Lima con armado de pedidos por WhatsApp (HTML, CSS y JS sin dependencias).", language: "JavaScript", homepage: "https://anampa-dev.github.io/Bocaditos-ALMENDRA/" },
+  { name: "analisis-ventas-retail-sql", description: "Análisis de ventas retail con SQL (DuckDB): modelo estrella, KPIs, estacionalidad, surtido, mermas y clientes, con tablero web.", language: "JavaScript" },
+];
+
 export const navItems: LinkItem[] = [
   { label: "Historia", href: "/#historia" },
   { label: "Casos", href: "/#casos" },
