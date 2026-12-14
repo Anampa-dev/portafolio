@@ -11,9 +11,9 @@ const avatar = [
   "...hh.hhh...",
   "..hhhhhhhhh.",
   ".hhHhhhHhhh.",
-  ".hhsssssshh.",
-  ".hskssssksh.",
-  "..ssssssss..",
+  ".hgggssgggh.",
+  ".hgkggggkgh.",
+  "..gggssggg..",
   "..sssccsss..",
   "...dssssd...",
   "....dddd....",
@@ -29,6 +29,7 @@ const avatar = [
   ".kkkk..kkkk.",
 ];
 const pal: Record<string, string> = {
+  g: "#ffd23f",
   h: "#3a2418",
   H: "#5c3a26",
   s: "#e8b893",
