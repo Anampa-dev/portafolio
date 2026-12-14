@@ -169,7 +169,7 @@ export const repoCase: Record<string, string> = {
 /** Respaldo: se muestra solo si GitHub no responde. Lo normal es que esta lista salga sola de GitHub. */
 export const githubFallback = [
   { name: "nova-vendedor-virtual-ia", description: "Nova: vendedora virtual con IA para TikTok LIVE. Lee el chat, responde con el catálogo, personaje 3D en Unity, voz y panel de control. Datos de ejemplo.", language: "JavaScript" },
-  { name: "SwipeLab", description: "Agente Android (AccessibilityService + Compose) que lee perfiles de apps de citas, aplica tus filtros y explica cada decisión en una capa flotante.", language: "Kotlin" },
+  { name: "SwipeLab", description: "Agente Android (AccessibilityService + Compose) que lee los perfiles que aparecen en otras apps, aplica tus filtros y explica cada decisión en una capa flotante.", language: "Kotlin" },
   { name: "Bocaditos-ALMENDRA", description: "Carta web de una pastelería de Lima con armado de pedidos por WhatsApp (HTML, CSS y JS sin dependencias).", language: "JavaScript", homepage: "https://anampa-dev.github.io/Bocaditos-ALMENDRA/" },
   { name: "analisis-ventas-retail-sql", description: "Análisis de ventas retail con SQL (DuckDB): modelo estrella, KPIs, estacionalidad, surtido, mermas y clientes, con tablero web.", language: "JavaScript" },
 ];
@@ -595,7 +595,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Producto con IA · App Android con IA en el dispositivo",
     status: "prototipo",
     summary:
-      "Un agente Android que lee la pantalla de una app de citas con un servicio de accesibilidad, deja que una IA que corre en el propio teléfono decida si un perfil encaja con lo que buscas y muestra el porqué en una tarjeta flotante. Las capturas no salen del dispositivo.",
+      "Un agente Android que lee la pantalla de otras apps con un servicio de accesibilidad, deja que una IA que corre en el propio teléfono decida si un perfil encaja con lo que buscas y muestra el porqué en una tarjeta flotante. Las capturas no salen del dispositivo.",
     stack: ["Kotlin", "Jetpack Compose", "AccessibilityService", "LiteRT-LM + Gemma 4 E2B", "JUnit", "GitHub Actions"],
     links: [
       { label: "Código en GitHub", href: "https://github.com/Anampa-dev/SwipeLab" },
@@ -604,7 +604,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     context: {
       problem:
-        "Filtrar perfiles en una app de citas es repetitivo: cada uno exige mirar las fotos, leer el texto y compararlo con lo que uno busca. Quise probar si una IA que corre en el propio teléfono podía hacer ese filtro y, sobre todo, explicar cada decisión para poder confiar en ella o corregirla.",
+        "Filtrar perfiles en una app es repetitivo: cada uno exige mirar las fotos, leer el texto y compararlo con lo que uno busca. Quise probar si una IA que corre en el propio teléfono podía hacer ese filtro y, sobre todo, explicar cada decisión para poder confiar en ella o corregirla.",
       stakeholders: ["Yo, como usuario y desarrollador", "Las personas de los perfiles, cuya privacidad pesó en el diseño"],
       painPoints: [
         "Revisar fotos y texto de cada perfil es lento y se repite decenas de veces.",
@@ -688,7 +688,7 @@ export const caseStudies: CaseStudy[] = [
         "Probar otros modelos y comparar velocidad y precisión en distintos teléfonos.",
       ],
       limitations:
-        "Las apps de citas prohíben la automatización en sus términos de uso y pueden suspender la cuenta: el modo Automático en apps reales es responsabilidad de quien lo use, y por eso viene apagado. Android solo permite tocar la app que está en pantalla, así que el agente no trabaja mientras se usa otra. Pide Android 11 o superior, 6 GB de RAM y 3 GB libres para el modelo; sin GPU compatible es más lento. La IA se equivoca, y por eso explica cada decisión.",
+        "Muchas apps prohíben en sus términos de uso que otra herramienta opere por el usuario y pueden suspender la cuenta: el modo Automático en apps reales es responsabilidad de quien lo use, y por eso viene apagado. Android solo permite tocar la app que está en pantalla, así que el agente no trabaja mientras se usa otra. Pide Android 11 o superior, 6 GB de RAM y 3 GB libres para el modelo; sin GPU compatible es más lento. La IA se equivoca, y por eso explica cada decisión.",
     },
   },
 ];
