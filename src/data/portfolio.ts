@@ -148,7 +148,8 @@ export const profile = {
 export const blogUrl = process.env.NEXT_PUBLIC_BLOG_URL ?? "https://blog-chi-lovat-34.vercel.app";
 
 export const contact = {
-  email: "jsguswil@gmail.com",
+  /** Vacío = no se muestra ningún correo en la página (el formulario usa WhatsApp mientras no haya clave de Web3Forms). */
+  email: "",
   github: "https://github.com/Anampa-dev",
   linkedin: "https://www.linkedin.com/in/gustavo-wiliams-anampa-ventura/",
   blog: blogUrl,

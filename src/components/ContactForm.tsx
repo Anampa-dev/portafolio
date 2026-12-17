@@ -16,14 +16,14 @@ const field =
   "w-full rounded-xl border border-line bg-bg px-4 py-3 text-base text-fg placeholder:text-subtle transition-colors focus:border-accent-ink focus:outline-none";
 
 /**
- * Formulario sin backend: arma un correo con los datos y lo abre en el cliente
- * de correo del visitante. Requiere `contact.email` en src/data/portfolio.ts.
+ * Formulario sin backend: con clave de Web3Forms envía directo; sin ella, abre WhatsApp
+ * (o el correo del visitante si `contact.email` está definido en src/data/portfolio.ts).
  */
 export function ContactForm() {
   const [sent, setSent] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
-  const enabled = Boolean(key || contact.email);
+  const enabled = Boolean(key || contact.email || contact.whatsapp);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -53,6 +53,14 @@ export function ContactForm() {
       } catch {
         setStatus("error");
       }
+      return;
+    }
+    if (!contact.email && contact.whatsapp) {
+      // Sin clave de Web3Forms ni correo público: el mensaje se arma y se abre en WhatsApp.
+      const text = `Hola Gustavo, te escribo desde tu portafolio.\nMotivo: ${data.get("reason")}\n\n${data.get("message")}\n\n— ${data.get("name")} (${data.get("email")})`;
+      window.open(`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      setStatus("idle");
+      setSent(true);
       return;
     }
     const subject = `[Portafolio] ${data.get("reason")} — ${data.get("name")}`;
@@ -110,7 +118,9 @@ export function ContactForm() {
         <p className="text-sm text-muted" role="status">
           {status === "ok"
             ? "¡Gracias! Recibí tu mensaje y te respondo personalmente."
-            : "Se abrió tu programa de correo con el mensaje armado: solo falta presionar enviar."}
+            : contact.email
+              ? "Se abrió tu programa de correo con el mensaje armado: solo falta presionar enviar."
+              : "Se abrió WhatsApp con tu mensaje armado: solo falta presionar enviar."}
         </p>
       )}
       {status === "error" && (
