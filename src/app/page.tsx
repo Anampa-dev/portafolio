@@ -6,6 +6,8 @@ import { Inventory } from "@/components/Inventory";
 import { Timeline } from "@/components/Timeline";
 import { Personal } from "@/components/Personal";
 import { Contact } from "@/components/Contact";
+import { ServicesTeaser } from "@/components/ServicesTeaser";
+import { LearnStrip } from "@/components/LearnStrip";
 
 export default function HomePage() {
   return (
@@ -13,10 +15,12 @@ export default function HomePage() {
       <World />
       <Summary />
       <LevelSelect />
+      <ServicesTeaser />
       <GithubRepos />
       <Inventory />
       <Timeline />
       <Personal />
+      <LearnStrip />
       <Contact />
     </>
   );
