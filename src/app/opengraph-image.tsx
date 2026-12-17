@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/data/portfolio";
 
-export const alt = `${profile.fullName} — Analista de negocio y sistemas · Del piso de tienda al software`;
+export const alt = `${profile.fullName} — Analista de negocio y sistemas · De la operación al software`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -68,7 +68,7 @@ export default async function OpenGraphImage() {
   const title = profile.name.toUpperCase();
   const tag = "JUGADOR 1 · LIMA, PERÚ";
   const surname = profile.surname.toUpperCase();
-  const font = await pixelFont(title + surname + tag + "Del piso de tienda al software");
+  const font = await pixelFont(title + surname + tag + "De la operación al software");
 
   const rnd = seeded(7);
   const buildings: { x: number; w: number; h: number }[] = [];
@@ -150,7 +150,7 @@ export default async function OpenGraphImage() {
               fontFamily: font ? "Pixelify" : undefined,
             }}
           >
-            Del piso de tienda al software
+            De la operación al software
           </div>
         </div>
       </div>

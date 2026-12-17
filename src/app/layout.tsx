@@ -18,7 +18,7 @@ const siteUrl =
     : "http://localhost:3000");
 
 const shareDescription =
-  "Analista de negocio y sistemas en Lima. Recorre mi historia como un juego: del piso de tienda al software, con casos de estudio reales.";
+  "Analista de negocio y sistemas en Lima. Recorre mi historia como un juego: de las operaciones y el soporte técnico al software, con casos de estudio reales.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -31,12 +31,12 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_PE",
     siteName: `${profile.fullName} · Portafolio`,
-    title: `${profile.fullName} — Del piso de tienda al software`,
+    title: `${profile.fullName} — De la operación al software`,
     description: shareDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.fullName} — Del piso de tienda al software`,
+    title: `${profile.fullName} — De la operación al software`,
     description: shareDescription,
   },
 };

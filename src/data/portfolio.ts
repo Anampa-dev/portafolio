@@ -124,11 +124,11 @@ export const profile = {
   role: "Analista de Negocio & Sistemas · Arquitectura de Producto",
   location: "Lima, Perú",
   headline: {
-    lead: "Del piso de tienda",
-    highlight: "al software que lo ordena.",
+    lead: "De la operación",
+    highlight: "al software que la ordena.",
   },
   subheadline:
-    "Traduzco problemas operativos en soluciones digitales que funcionan. Casi 3 años gestionando inventarios y equipos en retail me enseñaron dónde se rompen los procesos; mis carreras en Administración de Empresas y en Gestión de Sistemas de Información me dieron el método para modelarlos, y construir producto real, la forma de resolverlos.",
+    "Traduzco problemas operativos en soluciones digitales que funcionan. Mi trayectoria pasa por retail, soporte técnico, logística y apoyo administrativo con TI, y me enseñó dónde se rompen los procesos; mis carreras en Administración de Empresas y en Gestión de Sistemas de Información me dieron el método para modelarlos, y construir producto real, la forma de resolverlos.",
   intersections: ["Gestión Empresarial", "Sistemas de Información", "Construcción de Producto"],
   availabilityShort: "Disponible para nuevos roles",
   contactPitch: {
@@ -780,7 +780,7 @@ export const approach = {
 /* ───────────────────────── Trayectoria ───────────────────────── */
 
 export const timelineIntro =
-  "Casi 3 años en el piso de una tienda y dos carreras completadas: una para entender el negocio y otra para construir los sistemas que lo sostienen.";
+  "Del piso de una tienda al soporte técnico, la logística y el apoyo administrativo con TI, más dos carreras completadas: una para entender el negocio y otra para construir los sistemas que lo sostienen.";
 
 /**
  * Las funciones listadas describen el trabajo típico del puesto.
@@ -788,9 +788,66 @@ export const timelineIntro =
  */
 export const timeline: TimelineItem[] = [
   {
+    org: "Peruvian Health",
+    role: "Asistente de Operaciones (servicios por honorarios)",
+    period: "Oct. 2025 – Actualidad",
+    type: "operativo",
+    status: "Experiencia actual",
+    summary: "Operaciones de almacén y seguimiento logístico, apoyado en el análisis de información para saber cómo van las operaciones.",
+    points: [
+      "Coordinación y gestión de operaciones de almacén.",
+      "Seguimiento de procesos logísticos y operativos.",
+      "Organización y análisis de información para el seguimiento de las operaciones.",
+    ],
+  },
+  {
+    org: "Club Waikiki",
+    role: "Soporte Administrativo con funciones TI",
+    period: "Sept. 2024 – Sept. 2025",
+    type: "operativo",
+    status: "Experiencia laboral",
+    summary: "Un puesto entre la administración y la tecnología: atender a los usuarios internos y mantener en orden los sistemas y la información del club.",
+    points: [
+      "Soporte técnico a equipos y usuarios internos.",
+      "Gestión de incidencias de hardware, software y herramientas digitales.",
+      "Coordinación de actualizaciones de sistemas y procesos operativos.",
+      "Administración de información en plataformas digitales y sistemas empresariales.",
+      "Elaboración de reportes y documentación; participación en mejoras de procesos.",
+    ],
+  },
+  {
+    org: "Zugzug Transporte de Carga E.I.R.L.",
+    role: "Coordinador de Transporte con enfoque tecnológico",
+    period: "Sept. 2022 – Jul. 2023",
+    type: "operativo",
+    status: "Experiencia laboral",
+    summary: "Coordiné transporte de carga usando datos: indicadores, reportes automatizados y control de rutas con herramientas digitales.",
+    points: [
+      "Elaboración de dashboards e indicadores operativos en Power BI.",
+      "Automatización de reportes de costos, ingresos y rentabilidad en Excel.",
+      "Apoyo a la planificación y control de rutas mediante herramientas digitales.",
+      "Organización y análisis de información logística para el seguimiento y la toma de decisiones.",
+    ],
+  },
+  {
+    org: "Tempus",
+    role: "Soporte Técnico",
+    period: "Ene. 2019 – Ene. 2022",
+    type: "operativo",
+    status: "Experiencia laboral",
+    summary: "Tres años resolviendo incidencias de equipos y sistemas, de forma remota y presencial.",
+    points: [
+      "Diagnóstico y resolución de incidencias de hardware y software.",
+      "Mantenimiento preventivo y correctivo de equipos informáticos.",
+      "Soporte remoto y presencial a usuarios.",
+      "Configuración y actualización de sistemas operativos.",
+      "Aplicación de buenas prácticas de seguridad y continuidad operativa.",
+    ],
+  },
+  {
     org: "Supermercados Peruanos (Mass)",
-    role: "Operaciones de tienda",
-    period: "~3 años",
+    role: "Supervisor Retail · operaciones de tienda",
+    period: "Ene. 2016 – Ene. 2019",
     type: "operativo",
     status: "Experiencia laboral",
     summary:
@@ -868,11 +925,11 @@ export const story: StoryLevel[] = [
   {
     zone: "tienda",
     level: "01",
-    title: "Piso de tienda",
-    place: "Supermercados Peruanos (Mass) · ~3 años",
-    text: "Mi primer gran escenario fue una tienda de descuento: mucho volumen, poco personal y cero margen para el desorden. Cuadré inventarios, repuse góndolas, abrí y cerré tienda y coordiné al equipo por turnos.",
+    title: "Operaciones y soporte",
+    place: "Mass · Tempus · Zugzug · Club Waikiki · Peruvian Health",
+    text: "Empecé en una tienda de descuento: mucho volumen, poco personal y cero margen para el desorden. Cuadré inventarios, repuse góndolas y coordiné al equipo por turnos. Después vinieron soporte técnico, logística y apoyo administrativo con TI.",
     loot: ["Ojo para los procesos", "Datos que cuadran", "Liderazgo de turno"],
-    skills: ["Control de inventarios", "Mapeo de procesos", "KPIs operativos", "Coordinación de equipos", "Atención al cliente"],
+    skills: ["Control de inventarios", "Soporte técnico", "Logística", "KPIs operativos", "Coordinación de equipos"],
     detail: "experiencia",
   },
   {

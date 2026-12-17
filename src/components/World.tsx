@@ -549,7 +549,7 @@ export function World() {
             </h1>
             <p className="mt-4 font-hud text-2xl uppercase leading-tight text-fg sm:text-3xl">{profile.role}</p>
             <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-muted sm:text-lg">
-              ¿Cómo alguien que cuadraba inventarios en una tienda terminó diseñando sistemas? Desliza y camina conmigo.
+              ¿Cómo alguien que pasó por tiendas, soporte técnico y logística terminó diseñando sistemas? Desliza y camina conmigo.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
