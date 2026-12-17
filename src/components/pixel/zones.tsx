@@ -536,6 +536,47 @@ function ZoneCitaya() {
       <Txt x={84} y={70} size={3} fill={C.gray} font="hud">
         CHESIA
       </Txt>
+      {/* Mostrador y puestos de trabajo */}
+      <R x={38} y={66} w={36} h={2} f={C.woodLight} />
+      <R x={94} y={66} w={36} h={2} f={C.woodLight} />
+      {[40, 124].map((x) => (
+        <R key={x} x={x} y={68} w={2} h={4} f="#b07a4f" />
+      ))}
+      <R x={70} y={68} w={2} h={4} f="#b07a4f" />
+      <R x={96} y={68} w={2} h={4} f="#b07a4f" />
+      {/* Laptops con vida */}
+      <R x={44} y={61} w={9} h={5} f={C.ink} />
+      <R x={45} y={62} w={7} h={3} f="#0b3d4f" />
+      <R x={46} y={63} w={4} h={1} f={C.lime} className="px-blink-slow" />
+      <R x={108} y={61} w={9} h={5} f={C.ink} />
+      <R x={109} y={62} w={7} h={3} f="#0f766e" />
+      <R x={110} y={63} w={3} h={1} f={C.yellow} className="px-blink" />
+      {/* Taza y papeles */}
+      <R x={58} y={63} w={3} h={3} f={C.white} />
+      <R x={61} y={64} w={1} h={1} f={C.white} />
+      <R x={98} y={64} w={6} h={2} f={C.white} />
+      <R x={99} y={63} w={5} h={1} f="#e4e0f5" />
+      {/* Reflejos del vidrio */}
+      <polygon points="38,8 48,8 34,40 34,30" fill={C.white} opacity={0.07} />
+      <polygon points="104,8 118,8 98,72 90,72" fill={C.white} opacity={0.05} />
+      {/* Reloj y luz de techo */}
+      <R x={126} y={12} w={5} h={5} f={C.white} />
+      <R x={128} y={13} w={1} h={2} f={C.ink} />
+      <R x={128} y={15} w={2} h={1} f={C.ink} />
+      <R x={60} y={19} w={48} h={1} f={C.yellow} style={{ opacity: 0.5 }} />
+      {/* Indicador en vivo */}
+      <R x={41} y={12} w={14} h={5} f="#0f766e" />
+      <R x={42} y={14} w={2} h={2} f={C.lime} className="px-blink" />
+      <Txt x={50} y={16} size={3} fill={C.white} font="hud">
+        EN VIVO
+      </Txt>
+      {/* Plantas junto a la oficina */}
+      <R x={26} y={64} w={6} h={8} f="#b07a4f" />
+      <R x={27} y={60} w={1} h={4} f={C.lime} />
+      <R x={29} y={57} w={1} h={7} f={C.lime} />
+      <R x={31} y={60} w={1} h={4} f={C.lime} />
+      <R x={25} y={59} w={3} h={2} f={C.lime} />
+      <R x={30} y={56} w={3} h={2} f={C.lime} />
       {/* Aviso: llega una reserva nueva */}
       <g className="px-toast">
         <R x={92} y={32} w={38} h={9} f={C.ink} />
