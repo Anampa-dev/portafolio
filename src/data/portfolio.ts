@@ -169,6 +169,19 @@ export const repoCase: Record<string, string> = {
   SwipeLab: "swipelab-agente-android",
 };
 
+/** Cursos y formación complementaria. */
+export const courses = [
+  "Arquitectura de Sistemas de Información (2026)",
+  "Gestión de Proyectos Ágiles y Predictivos (2025)",
+  "Sistemas para la Toma de Decisiones (2025)",
+  "Identificación de Peligros y Evaluación de Riesgos, SAEM (2025)",
+  "Primeros Auxilios, RCP y DEA, SAEM (2024 – 2025)",
+  "Fundamentos de Azure (2024)",
+  "Machine Learning Básico (2024)",
+  "Comprensión de Datos Estadísticos con PSPP (2024)",
+  "Formación del Comité SST, SAEM (2024)",
+];
+
 /** Nombre legible de repositorios cuyo nombre en GitHub no lleva tildes. */
 export const repoNames: Record<string, string> = {
   "kit-analisis-funcional": "Kit de análisis funcional",
@@ -186,7 +199,7 @@ export const navItems: LinkItem[] = [
   { label: "Historia", href: "/#historia" },
   { label: "Proyectos", href: "/proyectos" },
   { label: "Enfoque & Stack", href: "/#enfoque" },
-  { label: "Trayectoria", href: "/#experiencia" },
+  { label: "Sobre mí", href: "/sobre-mi" },
   { label: "Blog", href: blogUrl },
   { label: "Contacto", href: "/contacto" },
 ];
