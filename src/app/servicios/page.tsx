@@ -156,7 +156,7 @@ export default function ServiciosPage() {
             ))}
           </div>
           <p className="mt-10 text-base text-muted">
-            ¿Listo para conversar? <Link href="/contacto" className="font-semibold text-fg underline underline-offset-4">Ir a contacto</Link>. Si prefieres conocerme primero, mira <Link href="/sobre-mi" className="font-semibold text-fg underline underline-offset-4">sobre mí</Link>.
+            ¿Listo para conversar? <Link href="/contacto" className="font-semibold text-fg underline underline-offset-4">Ir a contacto</Link>. Si prefieres conocerme primero, mira <Link href="/sobre-mi" className="font-semibold text-fg underline underline-offset-4">sobre mí</Link> o prueba los <Link href="/recursos" className="font-semibold text-fg underline underline-offset-4">recursos gratis</Link>.
           </p>
         </Container>
       </section>

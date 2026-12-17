@@ -10,6 +10,7 @@ export function Footer() {
         </p>
         <nav aria-label="Enlaces del pie" className="flex flex-wrap gap-x-4 gap-y-1">
           <a href="/proyectos" className="font-semibold text-fg underline underline-offset-4">Proyectos</a>
+          <a href="/recursos" className="font-semibold text-fg underline underline-offset-4">Recursos</a>
           <a href="/servicios" className="font-semibold text-fg underline underline-offset-4">Servicios</a>
           <a href="/sobre-mi" className="font-semibold text-fg underline underline-offset-4">Sobre mí</a>
           <a href="/contacto" className="font-semibold text-fg underline underline-offset-4">Contacto</a>
