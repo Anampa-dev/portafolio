@@ -788,16 +788,18 @@ export const timelineIntro =
  */
 export const timeline: TimelineItem[] = [
   {
-    org: "Peruvian Health",
-    role: "Asistente de Operaciones (servicios por honorarios)",
+    org: "Proyectos propios y para clientes",
+    role: "Desarrollo independiente: productos y servicios a medida",
     period: "Oct. 2025 – Actualidad",
     type: "operativo",
     status: "Experiencia actual",
-    summary: "Operaciones de almacén y seguimiento logístico, apoyado en el análisis de información para saber cómo van las operaciones.",
+    summary: "Diseño y construyo productos propios y desarrollos a medida para negocios: del análisis de lo que necesitan hasta la entrega funcionando.",
     points: [
-      "Coordinación y gestión de operaciones de almacén.",
-      "Seguimiento de procesos logísticos y operativos.",
-      "Organización y análisis de información para el seguimiento de las operaciones.",
+      "Nova: vendedora virtual con IA para lives de TikTok (Node.js, Unity y modelos locales), con el catálogo real como fuente de verdad.",
+      "SwipeLab: agente Android con IA en el dispositivo que explica cada decisión (Kotlin y Jetpack Compose).",
+      "Carta web con pedidos por WhatsApp para una pastelería de Lima (HTML, CSS y JavaScript).",
+      "Análisis de ventas retail con SQL y DuckDB: modelo estrella, KPIs y tablero web.",
+      "Blog, portafolio y herramientas gratis para negocios pequeños (Next.js y TypeScript).",
     ],
   },
   {
@@ -926,7 +928,7 @@ export const story: StoryLevel[] = [
     zone: "tienda",
     level: "01",
     title: "Operaciones y soporte",
-    place: "Mass · Tempus · Zugzug · Club Waikiki · Peruvian Health",
+    place: "Mass · Tempus · Zugzug · Club Waikiki · Independiente",
     text: "Empecé en una tienda de descuento: mucho volumen, poco personal y cero margen para el desorden. Cuadré inventarios, repuse góndolas y coordiné al equipo por turnos. Después vinieron soporte técnico, logística y apoyo administrativo con TI.",
     loot: ["Ojo para los procesos", "Datos que cuadran", "Liderazgo de turno"],
     skills: ["Control de inventarios", "Soporte técnico", "Logística", "KPIs operativos", "Coordinación de equipos"],
