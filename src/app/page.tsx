@@ -1,4 +1,5 @@
 import { World } from "@/components/World";
+import { Summary } from "@/components/Summary";
 import { LevelSelect } from "@/components/LevelSelect";
 import { GithubRepos } from "@/components/GithubRepos";
 import { Inventory } from "@/components/Inventory";
@@ -10,6 +11,7 @@ export default function HomePage() {
   return (
     <>
       <World />
+      <Summary />
       <LevelSelect />
       <GithubRepos />
       <Inventory />

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, Github, Star } from "lucide-react";
-import { contact, githubFallback, githubUser, repoCase, publicCases } from "@/data/portfolio";
+import { contact, githubFallback, githubUser, repoCase, repoNames, publicCases } from "@/data/portfolio";
 import { getPortfolioRepos, portfolioTopic, timeAgo } from "@/lib/github";
 import { Container, Tag } from "./ui";
 
@@ -11,7 +11,7 @@ function humanize(name: string) {
 }
 
 export async function GithubRepos() {
-  const { repos } = await getPortfolioRepos(
+  const { repos: all } = await getPortfolioRepos(
     githubUser,
     githubFallback.map((r) => ({
       name: r.name,
@@ -23,6 +23,8 @@ export async function GithubRepos() {
       stars: 0,
     })),
   );
+  // Los repositorios que ya son un caso de estudio se leen arriba; aquí van los demás.
+  const repos = all.filter((r) => !repoCase[r.name]);
   if (repos.length === 0) return null;
 
   return (
@@ -31,8 +33,8 @@ export async function GithubRepos() {
         <div className="mb-12 max-w-3xl sm:mb-16">
           <h2 className="font-pixel text-4xl leading-none text-fg sm:text-6xl">Más en GitHub</h2>
           <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-muted">
-            Esta lista se arma sola: cada repositorio público mío con la etiqueta{" "}
-            <code className="rounded bg-surface px-1.5 py-0.5 text-base text-fg">{portfolioTopic}</code> aparece aquí, con su
+            Los casos de estudio ya están arriba. Aquí aparece, sola, cada repositorio público mío con la etiqueta{" "}
+            <code className="rounded bg-surface px-1.5 py-0.5 text-base text-fg">{portfolioTopic}</code> que todavía no es un caso, con su
             último cambio.
           </p>
         </div>
@@ -47,7 +49,7 @@ export async function GithubRepos() {
                 className="flex h-full flex-col rounded-3xl border-2 border-line bg-surface p-5 transition-colors duration-300 hover:border-accent"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-pixel text-2xl leading-tight text-fg sm:text-3xl">{caseStudy?.name ?? humanize(r.name)}</h3>
+                  <h3 className="font-pixel text-2xl leading-tight text-fg sm:text-3xl">{caseStudy?.name ?? repoNames[r.name] ?? humanize(r.name)}</h3>
                   <Github className="mt-1 size-5 shrink-0 text-muted" aria-hidden />
                 </div>
                 <p className="mt-3 flex-1 text-base leading-relaxed text-muted">{r.description ?? "Sin descripción todavía."}</p>

@@ -169,6 +169,11 @@ export const repoCase: Record<string, string> = {
   SwipeLab: "swipelab-agente-android",
 };
 
+/** Nombre legible de repositorios cuyo nombre en GitHub no lleva tildes. */
+export const repoNames: Record<string, string> = {
+  "kit-analisis-funcional": "Kit de análisis funcional",
+};
+
 /** Respaldo: se muestra solo si GitHub no responde. Lo normal es que esta lista salga sola de GitHub. */
 export const githubFallback = [
   { name: "nova-vendedor-virtual-ia", description: "Nova: vendedora virtual con IA para TikTok LIVE. Lee el chat, responde con el catálogo, personaje 3D en Unity, voz y panel de control. Datos de ejemplo.", language: "JavaScript" },

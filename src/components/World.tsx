@@ -620,6 +620,9 @@ export function World() {
                   CV
                 </a>
               )}
+              <a href="#resumen" className="inline-flex items-center gap-2 px-2 py-3 text-sm font-medium text-muted underline underline-offset-4 hover:text-fg">
+                Saltar el recorrido
+              </a>
             </div>
           </div>
           <p className="absolute inset-x-0 top-[calc(100svh-7.5rem)] flex justify-center">
