@@ -453,9 +453,10 @@ function ZonePasteleria() {
 
 const catRows = ["o...o..", "ooooo..", "okoko..", "ooooo.o", ".oooo.o", ".oooooo"];
 
-function Garage({ x, wall, seed }: { x: number; wall: string; seed: number }) {
+function Garage({ x, wall, seed, open = false }: { x: number; wall: string; seed: number; open?: boolean }) {
   const slats: React.ReactNode[] = [];
-  for (let y = 44; y < 71; y += 2) slats.push(<R key={y} x={x + 4} y={y} w={40} h={1} f="#454872" />);
+  const shutterH = open ? 12 : 28;
+  for (let y = 44; y < 43 + shutterH; y += 2) slats.push(<R key={y} x={x + 4} y={y} w={40} h={1} f="#454872" />);
   return (
     <g>
       <R x={x} y={30} w={48} h={42} f={wall} />
@@ -465,10 +466,37 @@ function Garage({ x, wall, seed }: { x: number; wall: string; seed: number }) {
       <Txt x={x + 24} y={38.6} size={3.8} fill={C.yellow} font="hud" className="px-blink-slow">
         PRÓXIMAMENTE
       </Txt>
-      {/* Persiana metálica bajada */}
-      <R x={x + 4} y={43} w={40} h={28} f="#5b5f8a" />
+      {/* Interior: banco de trabajo con monitor y planos (solo en la persiana entreabierta) */}
+      {open && (
+        <g>
+          <R x={x + 4} y={43} w={40} h={28} f="#1a1530" />
+          <R x={x + 6} y={58} w={14} h={9} f={C.ink} />
+          <R x={x + 7} y={59} w={12} h={6} f="#0b3d4f" />
+          <R x={x + 8} y={60} w={6} h={1} f={C.lime} />
+          <R x={x + 8} y={62} w={9} h={1} f={C.cyan} />
+          <R x={x + 8} y={64} w={3} h={1} f={C.lime} className="px-blink" />
+          <R x={x + 4} y={67} w={40} h={2} f={C.woodLight} />
+          <R x={x + 26} y={57} w={12} h={9} f="#2f6fb3" />
+          <R x={x + 28} y={59} w={8} h={1} f={C.white} />
+          <R x={x + 28} y={61} w={5} h={1} f={C.white} />
+          <R x={x + 28} y={63} w={7} h={1} f={C.white} />
+          <R x={x + 4} y={55} w={40} h={16} f={C.yellow} style={{ opacity: 0.08 }} />
+        </g>
+      )}
+      {/* Persiana metálica */}
+      <R x={x + 4} y={43} w={40} h={shutterH} f="#5b5f8a" />
       {slats}
-      <R x={x + 21} y={67} w={6} h={2} f={C.gray} />
+      <R x={x + 21} y={43 + shutterH - 4} w={6} h={2} f={C.gray} />
+      {/* Barra de progreso: el producto se está construyendo */}
+      {!open && (
+        <g>
+          <R x={x + 9} y={57} w={30} h={6} f={C.ink} />
+          <R x={x + 10} y={58} w={28} h={4} f="#2d2a6a" />
+          {[0, 1, 2, 3, 4].map((i) => (
+            <R key={i} x={x + 11 + i * 5} y={59} w={4} h={2} f={C.lime} className={i === 4 ? "px-blink" : undefined} />
+          ))}
+        </g>
+      )}
       {/* Luz de alguien trabajando adentro */}
       <R x={x + 5} y={71} w={38} h={1} f={C.yellow} className="px-flicker" style={{ animationDelay: `${seed * 0.7}s` }} />
     </g>
@@ -479,7 +507,7 @@ function ZoneTaller() {
   return (
     <g>
       <Garage x={30} wall="#2d2a6a" seed={1} />
-      <Garage x={86} wall="#3a2f6a" seed={2} />
+      <Garage x={86} wall="#3a2f6a" seed={2} open />
       {/* Cartel del taller */}
       <R x={52} y={12} w={64} h={11} f={C.orange} />
       <R x={56} y={23} w={1} h={5} f={C.steel} />
@@ -514,6 +542,15 @@ function ZoneTaller() {
       <g className="px-tail">
         <Pixels rows={catRows} palette={{ o: C.orange, k: C.ink }} x={40} y={22} />
       </g>
+      {/* Planos clavados y un martillo en la pared */}
+      <R x={4} y={36} w={14} h={10} f="#2f6fb3" />
+      <R x={6} y={38} w={10} h={1} f={C.white} />
+      <R x={6} y={40} w={6} h={1} f={C.white} />
+      <R x={6} y={42} w={8} h={1} f={C.white} />
+      <R x={10} y={35} w={2} h={2} f={C.red} />
+      <R x={138} y={46} w={9} h={3} f={C.steel} />
+      <R x={142} y={49} w={2} h={9} f={C.woodLight} />
+      <R x={138} y={44} w={3} h={5} f={C.gray} />
       {/* Cono y caja de herramientas */}
       <R x={141} y={70} w={9} h={2} f={C.orange} />
       <R x={143} y={64} w={5} h={6} f={C.orange} />
