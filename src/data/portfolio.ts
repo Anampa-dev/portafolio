@@ -145,6 +145,15 @@ export const profile = {
  * - cvUrl: coloca tu CV en /public (ej. /cv-gustavo.pdf) y escribe aquí la ruta.
  */
 /** URL del blog. Si cambias de dominio, define NEXT_PUBLIC_BLOG_URL en Vercel (o edita esta línea). */
+/** Canal de YouTube. */
+export const youtubeUrl = "https://www.youtube.com/@gustavoanampaventura4019";
+
+/**
+ * Videos publicados. Para agregar uno, suma un objeto con el ID de YouTube
+ * (lo que va después de "v=") y, si explica un caso, su `caseSlug`.
+ */
+export const videos: { youtube: string; title: string; description?: string; caseSlug?: string }[] = [];
+
 export const blogUrl = process.env.NEXT_PUBLIC_BLOG_URL ?? "https://blog-chi-lovat-34.vercel.app";
 
 export const contact = {
