@@ -52,6 +52,12 @@ export function LevelSelect() {
           ))}
         </ul>
 
+        <div className="mt-8">
+          <Link href="/proyectos" className="inline-flex items-center gap-2 font-hud text-xl uppercase text-accent-ink hover:underline">
+            Ver todos los proyectos y filtrarlos <ArrowRight className="size-5" aria-hidden />
+          </Link>
+        </div>
+
         {tallerCount > 0 && (
           <div className="mt-6 grid gap-6 rounded-3xl border-2 border-dashed border-line p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:items-center">
             <div className="overflow-hidden rounded-2xl">

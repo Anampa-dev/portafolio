@@ -179,7 +179,7 @@ export const githubFallback = [
 
 export const navItems: LinkItem[] = [
   { label: "Historia", href: "/#historia" },
-  { label: "Casos", href: "/#casos" },
+  { label: "Proyectos", href: "/proyectos" },
   { label: "Enfoque & Stack", href: "/#enfoque" },
   { label: "Trayectoria", href: "/#experiencia" },
   { label: "Blog", href: blogUrl },

@@ -95,6 +95,13 @@ export default async function CaseStudyPage({ params }: Params) {
 
   const idx = publicCases.findIndex((x) => x.slug === c.slug);
   const next = publicCases[(idx + 1) % publicCases.length];
+  const prev = publicCases[(idx - 1 + publicCases.length) % publicCases.length];
+  const ficha = [
+    { l: "Categoría", v: c.category },
+    { l: "Reglas de negocio", v: String(c.solution.businessRules.length) },
+    { l: "Decisiones clave", v: String(c.role.decisions.length) },
+    { l: "Entregables", v: String(c.delivery.deliverables.length) },
+  ];
 
   return (
     <article>
@@ -107,7 +114,7 @@ export default async function CaseStudyPage({ params }: Params) {
         </div>
         <Container className="pb-16 pt-10 sm:pb-20 sm:pt-12">
           <Link
-            href="/#casos"
+            href="/proyectos"
             className="group inline-flex items-center gap-2 font-hud text-xl uppercase text-muted transition-colors hover:text-fg"
           >
             <ArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-1" />
@@ -124,6 +131,15 @@ export default async function CaseStudyPage({ params }: Params) {
           <p className="mt-6 text-2xl font-semibold tracking-[-0.015em] text-fg sm:text-3xl">{c.tagline}</p>
           <p className="mt-2 text-base text-subtle">{c.category}</p>
           <p className="mt-8 max-w-[60ch] text-lg leading-relaxed text-muted">{c.summary}</p>
+
+          <dl className="mt-8 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
+            {ficha.map((f) => (
+              <div key={f.l} className="border-l-4 border-accent pl-3">
+                <dt className="font-hud text-base uppercase text-subtle">{f.l}</dt>
+                <dd className="text-base font-bold leading-tight text-fg">{f.v}</dd>
+              </div>
+            ))}
+          </dl>
 
           <div className="mt-8 flex flex-wrap gap-1.5">
             {c.stack.map((s) => (
@@ -149,6 +165,20 @@ export default async function CaseStudyPage({ params }: Params) {
           )}
         </Container>
       </header>
+
+      {/* Índice del caso en móvil (en escritorio va al costado) */}
+      <nav aria-label="Secciones del caso" className="sticky top-16 z-10 border-b border-line bg-bg/95 backdrop-blur lg:hidden">
+        <ul className="flex gap-2 overflow-x-auto px-4 py-2">
+          {sections.map((s) => (
+            <li key={s.id} className="shrink-0">
+              <a href={`#${s.id}`} className="inline-flex gap-2 border-2 border-line px-3 py-1 font-hud text-lg uppercase leading-tight text-muted hover:border-fg hover:text-fg">
+                <span className="text-accent-ink">{s.n}</span>
+                {s.short}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <Container className="grid gap-12 py-16 lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-16">
         <nav aria-label="Secciones del caso" className="hidden lg:block">
@@ -268,6 +298,17 @@ export default async function CaseStudyPage({ params }: Params) {
               </ButtonLink>
             </div>
           </div>
+          <div className="space-y-4">
+          <Link
+            href={`/proyectos/${prev.slug}`}
+            className="group flex items-center gap-4 rounded-2xl border border-line bg-bg p-4 transition-colors hover:border-accent-2-ink"
+          >
+            <ArrowLeft className="size-5 shrink-0 text-muted transition-transform duration-300 group-hover:-translate-x-0.5" />
+            <span>
+              <span className="block text-sm font-medium text-subtle">Caso anterior</span>
+              <span className="block text-lg font-bold tracking-[-0.02em] text-fg">{prev.name}</span>
+            </span>
+          </Link>
           <Link
             href={`/proyectos/${next.slug}`}
             className="group flex items-center justify-between gap-6 rounded-2xl border border-line bg-bg p-6 transition-colors hover:border-accent-2-ink"
@@ -280,6 +321,7 @@ export default async function CaseStudyPage({ params }: Params) {
               <ArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-0.5" />
             </span>
           </Link>
+          </div>
         </Container>
       </section>
     </article>
