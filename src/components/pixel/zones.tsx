@@ -195,6 +195,28 @@ function Zone0() {
       <Txt x={133} y={63} size={3.2} fill={C.white} font="hud">
         LIMA
       </Txt>
+      {/* Poste con flechas: el camino empieza aquí */}
+      <R x={72} y={44} w={2} h={28} f={C.steel} />
+      <R x={56} y={46} w={26} h={7} f={C.lime} />
+      <Txt x={69} y={51.4} size={3.6} fill={C.ink} font="hud">
+        NIVEL 01 ▶
+      </Txt>
+      <R x={64} y={55} w={22} h={6} f={C.violet} />
+      <Txt x={75} y={59.6} size={3.2} fill={C.white} font="hud">
+        DESLIZA ▼
+      </Txt>
+      <Streetlight x={92} />
+      {/* Moneda y flores */}
+      <g className="px-bounce">
+        <R x={48} y={38} w={4} h={4} f={C.yellow} className="px-pulse" />
+        <R x={49} y={39} w={1} h={2} f={C.warm} />
+      </g>
+      {[40, 44, 100].map((x, i) => (
+        <g key={x}>
+          <R x={x} y={68} w={1} h={4} f={C.lime} />
+          <R x={x - 1} y={66} w={3} h={2} f={[C.pink, C.yellow, C.cyan][i]} />
+        </g>
+      ))}
       {/* Un árbol, un basurero y el bus que pasa */}
       <Tree x={16} />
       <R x={30} y={65} w={5} h={7} f={C.steel} />
@@ -340,12 +362,43 @@ function ZoneInstituto() {
       </g>
       {/* Confeti de graduación */}
       <Confetti x0={40} w={90} n={18} seed={31} />
+      {/* Carnets de las dos instituciones */}
+      <Carnet x={50} y={23} head="#3a2418" name="ISAM" band={C.violet} />
+      <Carnet x={100} y={23} head="#3a2418" name="ZEGEL" band="#0f766e" />
+      {/* Diploma enrollado con lazo */}
+      <R x={45} y={68} w={12} h={3} f={C.white} />
+      <R x={50} y={67} w={2} h={5} f={C.red} />
+      <R x={44} y={68} w={1} h={3} f="#e4e0f5" />
+      <R x={57} y={68} w={1} h={3} f="#e4e0f5" />
       {/* Birrete flotando */}
       <g className="px-float">
-        <R x={140} y={40} w={10} h={2} f={C.ink} />
-        <R x={142} y={42} w={6} h={3} f={C.ink} />
-        <R x={149} y={41} w={1} h={4} f={C.yellow} />
+        <R x={118} y={0} w={10} h={2} f={C.ink} />
+        <R x={120} y={2} w={6} h={3} f={C.ink} />
+        <R x={127} y={1} w={1} h={4} f={C.yellow} />
       </g>
+      {/* Estrella de "doble carrera" sobre el frontón */}
+      <R x={82} y={1} w={4} h={4} f={C.yellow} className="px-pulse" />
+    </g>
+  );
+}
+
+/** Carnet de estudiante colgado de un cordón. */
+function Carnet({ x, y, head, name, band }: { x: number; y: number; head: string; name: string; band: string }) {
+  return (
+    <g className="px-sway">
+      <R x={x + 8} y={y - 8} w={2} h={8} f={band} />
+      <R x={x + 7} y={y - 1} w={4} h={2} f={C.gray} />
+      <R x={x} y={y + 1} w={18} h={24} f={C.white} />
+      <R x={x} y={y + 1} w={18} h={6} f={band} />
+      <Txt x={x + 9} y={y + 5.6} size={3.8} fill={C.white} font="hud">
+        {name}
+      </Txt>
+      <R x={x + 5} y={y + 9} w={8} h={8} f="#c9bfa0" />
+      <R x={x + 6} y={y + 10} w={6} h={3} f={head} />
+      <R x={x + 7} y={y + 12} w={4} h={4} f={C.skin} />
+      <R x={x + 3} y={y + 19} w={12} h={1} f="#c9bfa0" />
+      <R x={x + 3} y={y + 21} w={8} h={1} f="#c9bfa0" />
+      <R x={x + 14} y={y + 20} w={2} h={3} f={C.lime} className="px-blink-slow" />
     </g>
   );
 }
@@ -716,8 +769,33 @@ function ZoneMovil() {
       {/* Corazones que flotan */}
       <Pixels rows={heartRows} palette={{ k: C.pink }} x={108} y={20} className="px-blink-slow" />
       <Pixels rows={heartRows} palette={{ k: C.yellow }} x={118} y={32} className="px-blink" />
-      {/* El agente */}
-      <Pixels rows={robotRows} palette={{ y: C.lime, g: C.white, t: C.violet, v: C.cyan }} x={118} y={63} />
+      {/* Etiquetas de los botones */}
+      <Txt x={72.5} y={66.6} size={3} fill={C.white} font="hud">
+        NO
+      </Txt>
+      <Txt x={87.5} y={66.6} size={3} fill={C.lime} font="hud">
+        ENCAJA
+      </Txt>
+      {/* Aviso de coincidencia y globo del agente */}
+      <g className="px-toast">
+        <R x={102} y={44} w={30} h={9} f={C.ink} />
+        <R x={103} y={45} w={28} h={7} f="#be185d" />
+        <Txt x={117} y={50.4} size={3.4} fill={C.white} font="hud">
+          ¡MATCH!
+        </Txt>
+      </g>
+      <R x={104} y={54} w={34} h={7} f={C.white} />
+      <R x={120} y={61} w={3} h={2} f={C.white} />
+      <Txt x={121} y={59.2} size={2.8} fill={C.ink} font="hud">
+        ¿LE DOY LIKE?
+      </Txt>
+      {/* Agentes */}
+      <g className="px-bob">
+        <Pixels rows={robotRows} palette={{ y: C.lime, g: C.white, t: C.violet, v: C.cyan }} x={118} y={63} />
+      </g>
+      <g className="px-bob" style={{ animationDelay: "0.4s" }}>
+        <Pixels rows={robotRows} palette={{ y: C.pink, g: C.gray, t: C.lime, v: C.violet }} x={128} y={63} />
+      </g>
       <Streetlight x={142} />
     </g>
   );
@@ -752,6 +830,30 @@ function ZoneContinuar() {
       <Txt x={101} y={66} size={3.6} fill={C.gray} font="hud">
         PRESIONA
       </Txt>
+      {/* Marcador y ranura de crédito */}
+      <Txt x={82} y={20.6} size={3} fill={C.cyan} font="hud">
+        NIVELES 6/6 · DISPONIBLE
+      </Txt>
+      <R x={69} y={66} w={5} h={1} f={C.yellow} className="px-blink" />
+      <Txt x={68} y={70.6} size={2.6} fill={C.gray} font="hud">
+        CRÉDITO
+      </Txt>
+      {/* Flecha hacia el SÍ */}
+      <R x={82} y={55} w={1} h={5} f={C.lime} className="px-blink" />
+      <R x={83} y={56} w={1} h={3} f={C.lime} className="px-blink" />
+      <R x={84} y={57} w={1} h={1} f={C.lime} className="px-blink" />
+      {/* Trofeo */}
+      <g className="px-float">
+        <R x={132} y={54} w={10} h={7} f={C.yellow} />
+        <R x={130} y={55} w={2} h={3} f={C.yellow} />
+        <R x={142} y={55} w={2} h={3} f={C.yellow} />
+        <R x={136} y={61} w={2} h={4} f={C.yellow} />
+        <R x={134} y={65} w={6} h={2} f={C.orange} />
+      </g>
+      {/* Estrellas */}
+      {[[30, 24], [140, 28], [26, 50], [146, 44]].map(([x, y], i) => (
+        <R key={i} x={x} y={y} w={2} h={2} f={C.white} className="px-twinkle" style={{ animationDelay: `${i * 0.5}s` }} />
+      ))}
       {/* Monedas girando */}
       <g className="px-bounce">
         <R x={44} y={50} w={4} h={4} f={C.yellow} className="px-pulse" />
