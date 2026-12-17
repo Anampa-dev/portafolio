@@ -183,7 +183,7 @@ export const navItems: LinkItem[] = [
   { label: "Enfoque & Stack", href: "/#enfoque" },
   { label: "Trayectoria", href: "/#experiencia" },
   { label: "Blog", href: blogUrl },
-  { label: "Contacto", href: "/#contacto" },
+  { label: "Contacto", href: "/contacto" },
 ];
 
 /* ───────────────────────── Casos de estudio ───────────────────────── */

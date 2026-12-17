@@ -9,6 +9,8 @@ const reasons = [
   "Rol de Operaciones",
   "Soporte Administrativo",
   "Desarrollo de Producto",
+  "Proyecto o desarrollo a medida",
+  "Colaboración o pregunta",
   "Otro",
 ];
 
@@ -113,6 +115,10 @@ export function ContactForm() {
         {sent ? <Check className="size-4" /> : <Send className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />}
         {status === "sending" ? "Enviando…" : sent ? (status === "ok" ? "Mensaje enviado" : "Mensaje listo en tu correo") : "Enviar mensaje"}
       </button>
+
+      {!sent && !process.env.NEXT_PUBLIC_WEB3FORMS_KEY && !contact.email && contact.whatsapp && (
+        <p className="text-sm text-muted">Al enviar se abrirá WhatsApp con tu mensaje ya escrito; tú decides si lo mandas.</p>
+      )}
 
       {sent && (
         <p className="text-sm text-muted" role="status">

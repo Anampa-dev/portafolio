@@ -12,7 +12,6 @@ export function Contact() {
   const links = [
     contact.github && { label: "GitHub", href: contact.github, icon: <GithubIcon className="size-5" /> },
     contact.linkedin && { label: "LinkedIn", href: contact.linkedin, icon: <LinkedinIcon className="size-5" /> },
-    contact.whatsapp && { label: "WhatsApp", href: `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent("Hola Gustavo, vi tu portafolio y quiero conversar.")}`, icon: <MessageCircle className="size-5" /> },
     contact.blog && { label: "Mi blog", href: contact.blog, icon: <BookOpen className="size-5" /> },
     contact.cvUrl && { label: "Descargar CV", href: contact.cvUrl, icon: <Download className="size-5" />, download: true },
   ].filter(Boolean) as { label: string; href: string; icon: React.ReactNode; download?: boolean }[];
@@ -69,6 +68,21 @@ export function Contact() {
             <p className="mt-6 max-w-[48ch] text-lg leading-relaxed sm:text-xl">{profile.contactPitch.body}</p>
             <p className="mt-4 max-w-[48ch] text-base leading-relaxed opacity-80">{profile.availability}</p>
 
+            {contact.whatsapp && (
+              <div className="mt-10">
+                <a
+                  href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent("Hola Gustavo, vi tu portafolio y quiero conversar.")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pulse inline-flex items-center gap-3 rounded-full bg-on-accent px-6 py-3.5 text-base font-semibold text-accent [--pulse-color:var(--on-accent)] hover:bg-black"
+                >
+                  <MessageCircle className="size-5" aria-hidden />
+                  Escríbeme por WhatsApp
+                </a>
+                <p className="mt-2 text-sm font-medium opacity-80">La vía más rápida. O usa el formulario.</p>
+              </div>
+            )}
+
             {contact.email && (
               <div className="mt-10">
                 <ButtonLink href={`mailto:${contact.email}`} variant="dark" pulse>
@@ -99,6 +113,11 @@ export function Contact() {
               </ul>
             )}
             <p className="mt-8 text-sm font-medium opacity-75">{profile.location} · Remoto o presencial</p>
+            <p className="mt-2 text-sm font-semibold">
+              <Link href="/contacto" className="underline decoration-on-accent/30 decoration-2 underline-offset-4 hover:decoration-on-accent">
+                Ver todas las formas de contacto y preguntas frecuentes →
+              </Link>
+            </p>
           </div>
 
           <ContactForm />

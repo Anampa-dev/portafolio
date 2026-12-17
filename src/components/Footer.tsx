@@ -8,6 +8,11 @@ export function Footer() {
         <p>
           © {new Date().getFullYear()} {profile.fullName} · {profile.location}
         </p>
+        <nav aria-label="Enlaces del pie" className="flex flex-wrap gap-x-4 gap-y-1">
+          <a href="/proyectos" className="font-semibold text-fg underline underline-offset-4">Proyectos</a>
+          <a href="/contacto" className="font-semibold text-fg underline underline-offset-4">Contacto</a>
+          <a href="/cv-gustavo.pdf" download className="font-semibold text-fg underline underline-offset-4">CV</a>
+        </nav>
         <p>
           Pixel art escrito como código · Next.js, TypeScript y Tailwind CSS ·{" "}
           <a href={blogUrl} target="_blank" rel="noopener" className="font-semibold text-fg underline underline-offset-4">
