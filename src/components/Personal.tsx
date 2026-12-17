@@ -18,9 +18,9 @@ export function Personal() {
             Detrás de cada sistema hay una persona. Me gusta viajar, volar y conocer lugares nuevos; de ahí salen las mejores ideas para resolver problemas de verdad.
           </p>
         </div>
-        <ul className="grid gap-6 sm:grid-cols-3">
+        <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0">
           {fotos.map((f) => (
-            <li key={f.src} className="pixel-box p-3">
+            <li key={f.src} className="pixel-box w-[78%] shrink-0 snap-center p-3 sm:w-auto">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={f.src} alt={f.alt} width={800} height={800} loading="lazy" className="aspect-square w-full object-cover" />
               <p className="mt-3 font-hud text-xl uppercase leading-tight text-muted">{f.pie}</p>
