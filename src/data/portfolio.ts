@@ -199,6 +199,7 @@ export const navItems: LinkItem[] = [
   { label: "Historia", href: "/#historia" },
   { label: "Proyectos", href: "/proyectos" },
   { label: "Enfoque & Stack", href: "/#enfoque" },
+  { label: "Servicios", href: "/servicios" },
   { label: "Sobre mí", href: "/sobre-mi" },
   { label: "Blog", href: blogUrl },
   { label: "Contacto", href: "/contacto" },
