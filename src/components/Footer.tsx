@@ -6,7 +6,7 @@ export function Footer() {
     <footer className="border-t border-line py-8">
       <Container className="flex flex-col gap-2 text-sm text-subtle sm:flex-row sm:items-center sm:justify-between">
         <p>
-          © {new Date().getFullYear()} {profile.name} · {profile.location}
+          © {new Date().getFullYear()} {profile.fullName} · {profile.location}
         </p>
         <p>
           Pixel art escrito como código · Next.js, TypeScript y Tailwind CSS ·{" "}

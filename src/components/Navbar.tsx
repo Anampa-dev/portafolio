@@ -25,12 +25,12 @@ export function Navbar() {
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Principal">
-        <Link href="/#inicio" className="flex items-center gap-2 font-pixel text-xl leading-none text-fg" onClick={() => setOpen(false)}>
-          <AvatarHead className="h-6 w-8" />
-          {profile.name}
+        <Link href="/#inicio" className="flex items-center gap-2 font-pixel text-base leading-none text-fg sm:text-xl" onClick={() => setOpen(false)}>
+          <AvatarHead className="h-6 w-8 shrink-0" />
+          {profile.fullName}
         </Link>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => (
             <li key={item.href}>
               <Link
@@ -55,7 +55,7 @@ export function Navbar() {
           <ThemeToggle />
           <button
             type="button"
-            className="inline-flex size-9 items-center justify-center rounded-full border border-line text-muted md:hidden"
+            className="inline-flex size-9 items-center justify-center rounded-full border border-line text-muted lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="menu-movil"
@@ -67,7 +67,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <ul id="menu-movil" className="border-t border-line px-4 py-3 md:hidden">
+        <ul id="menu-movil" className="border-t border-line px-4 py-3 lg:hidden">
           {navItems.map((item) => (
             <li key={item.href}>
               <Link

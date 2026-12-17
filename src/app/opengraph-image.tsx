@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/data/portfolio";
 
-export const alt = `${profile.name} — Analista de negocio y sistemas · Del piso de tienda al software`;
+export const alt = `${profile.fullName} — Analista de negocio y sistemas · Del piso de tienda al software`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -67,7 +67,8 @@ function seeded(seed: number) {
 export default async function OpenGraphImage() {
   const title = profile.name.toUpperCase();
   const tag = "JUGADOR 1 · LIMA, PERÚ";
-  const font = await pixelFont(title + tag + "Del piso de tienda al software");
+  const surname = profile.surname.toUpperCase();
+  const font = await pixelFont(title + surname + tag + "Del piso de tienda al software");
 
   const rnd = seeded(7);
   const buildings: { x: number; w: number; h: number }[] = [];
@@ -138,6 +139,7 @@ export default async function OpenGraphImage() {
           >
             {title}
           </div>
+          <div style={{ fontSize: 70, lineHeight: 1, marginTop: 6, color: "#f4f1ff", textShadow: "5px 5px 0 #3a24b0", fontFamily: font ? "Pixelify" : undefined, fontWeight: 700 }}>{surname}</div>
           <div
             style={{
               marginTop: 24,

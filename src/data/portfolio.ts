@@ -119,6 +119,8 @@ export const statusMeta: Record<ProjectStatus, { label: string; description: str
 
 export const profile = {
   name: "Gustavo",
+  fullName: "Gustavo Anampa Ventura",
+  surname: "Anampa Ventura",
   role: "Analista de Negocio & Sistemas · Arquitectura de Producto",
   location: "Lima, Perú",
   headline: {

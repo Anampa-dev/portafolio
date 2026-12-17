@@ -23,20 +23,20 @@ const shareDescription =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${profile.name} — ${profile.role}`,
-    template: `%s · ${profile.name}`,
+    default: `${profile.fullName} — ${profile.role}`,
+    template: `%s · ${profile.fullName}`,
   },
   description: profile.subheadline,
   openGraph: {
     type: "website",
     locale: "es_PE",
-    siteName: `${profile.name} · Portafolio`,
-    title: `${profile.name} — Del piso de tienda al software`,
+    siteName: `${profile.fullName} · Portafolio`,
+    title: `${profile.fullName} — Del piso de tienda al software`,
     description: shareDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} — Del piso de tienda al software`,
+    title: `${profile.fullName} — Del piso de tienda al software`,
     description: shareDescription,
   },
 };

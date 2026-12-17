@@ -3,6 +3,7 @@ import { LevelSelect } from "@/components/LevelSelect";
 import { GithubRepos } from "@/components/GithubRepos";
 import { Inventory } from "@/components/Inventory";
 import { Timeline } from "@/components/Timeline";
+import { Personal } from "@/components/Personal";
 import { Contact } from "@/components/Contact";
 
 export default function HomePage() {
@@ -13,6 +14,7 @@ export default function HomePage() {
       <GithubRepos />
       <Inventory />
       <Timeline />
+      <Personal />
       <Contact />
     </>
   );

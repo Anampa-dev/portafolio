@@ -537,10 +537,15 @@ export function World() {
 
         {/* Pantalla de inicio */}
         <div ref={introRef} className="absolute inset-x-0 top-0 z-10 pt-24 sm:pt-28">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/fotos/gustavo-hero.webp" alt="Gustavo Anampa Ventura sonriendo en las dunas de Ica, Perú" width={900} height={900} className="pointer-events-none absolute right-4 top-0 hidden aspect-[4/5] w-52 rotate-2 border-4 border-[#c8f031] object-cover shadow-[8px_8px_0_#3a24b0] md:block lg:right-6 lg:w-64" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/fotos/gustavo-retrato.webp" alt="" width={120} height={120} className="mb-3 size-16 border-4 border-[#c8f031] object-cover shadow-[4px_4px_0_#3a24b0] md:hidden" />
             <p className="font-hud text-xl uppercase text-[#ffd23f]">Jugador 1 · {profile.location}</p>
             <h1 className="mt-2 font-pixel text-[clamp(3.5rem,13vw,9rem)] leading-[0.85] text-[#c8f031] [text-shadow:4px_4px_0_#3a24b0]">
-              {profile.name.toUpperCase()}
+              {profile.name.toUpperCase()}{" "}
+              <span className="mt-1 block text-[clamp(1.6rem,6vw,4.25rem)] leading-none text-fg [text-shadow:3px_3px_0_#3a24b0]">{profile.surname.toUpperCase()}</span>
             </h1>
             <p className="mt-4 font-hud text-2xl uppercase leading-tight text-fg sm:text-3xl">{profile.role}</p>
             <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-muted sm:text-lg">
