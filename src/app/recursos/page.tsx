@@ -90,6 +90,9 @@ export default function RecursosPage() {
             <Link href="/servicios" className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 font-semibold text-fg hover:bg-surface-2">
               Ver servicios
             </Link>
+            <Link href="/newsletter" className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 font-semibold text-fg hover:bg-surface-2">
+              Newsletter
+            </Link>
           </div>
         </Container>
       </section>
