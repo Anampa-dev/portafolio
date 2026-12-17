@@ -408,6 +408,43 @@ function ZonePasteleria() {
         <R x={105} y={54} w={2} h={2} f={C.red} />
         <R x={105} y={51} w={2} h={2} f={C.white} />
       </g>
+      {/* Letrero de la puerta y luces del toldo */}
+      <R x={101} y={59} w={10} h={4} f={C.lime} />
+      <Txt x={106} y={62} size={2.6} fill={C.ink} font="hud">
+        ABIERTO
+      </Txt>
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+        <R key={i} x={46 + i * 8.2} y={42.5} w={2} h={2} f={[C.yellow, C.pink, C.cyan, C.lime, C.orange][i % 5]} className={i % 2 ? "px-blink" : "px-blink-slow"} />
+      ))}
+      {/* Pizarra del día */}
+      <R x={5} y={44} w={32} h={22} f="#8a5a36" />
+      <R x={6} y={45} w={30} h={20} f="#1f2d2a" />
+      <Txt x={21} y={51} size={4} fill={C.pink}>
+        HOY
+      </Txt>
+      <R x={9} y={53} w={24} h={1} f={C.white} style={{ opacity: 0.5 }} />
+      <Txt x={21} y={58} size={3.4} fill={C.white} font="hud">
+        TORTAS · CUPCAKES
+      </Txt>
+      <Txt x={21} y={63} size={3.4} fill={C.yellow} font="hud">
+        PIDE POR WHATSAPP
+      </Txt>
+      <R x={9} y={66} w={2} h={6} f="#8a5a36" />
+      <R x={31} y={66} w={2} h={6} f="#8a5a36" />
+      {/* Aviso: entra un pedido por WhatsApp */}
+      <g className="px-toast">
+        <R x={4} y={30} w={34} h={9} f={C.ink} />
+        <R x={5} y={31} w={32} h={7} f="#128c4a" />
+        <R x={7} y={33} w={3} h={3} f={C.white} />
+        <Txt x={24} y={36.4} size={3.2} fill={C.white} font="hud">
+          + NUEVO PEDIDO
+        </Txt>
+      </g>
+      {/* Maceta con flores */}
+      <R x={116} y={65} w={6} h={7} f="#b07a4f" />
+      <R x={118} y={60} w={1} h={5} f={C.lime} />
+      <R x={117} y={58} w={3} h={2} f={C.pink} />
+      <R x={120} y={61} w={2} h={2} f={C.yellow} />
       {/* Reparto en moto */}
       <Moto className="px-drive-rev" />
     </g>
