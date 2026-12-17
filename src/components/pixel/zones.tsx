@@ -71,6 +71,111 @@ function Shelf({ x, y, w, seed }: { x: number; y: number; w: number; seed: numbe
   );
 }
 
+
+/* ── Vehículos que pasan por la calle (se animan con CSS) ── */
+function Wheel({ x, y }: { x: number; y: number }) {
+  return (
+    <g>
+      <R x={x} y={y} w={4} h={4} f={C.ink} />
+      <R x={x + 1} y={y + 1} w={2} h={2} f={C.gray} className="px-spin" />
+    </g>
+  );
+}
+
+function Bus({ className }: { className?: string }) {
+  return (
+    <g className={className}>
+      <g transform="translate(0,7)">
+      <R x={0} y={68} w={30} h={12} f={C.orange} />
+      <R x={0} y={76} w={30} h={1} f={C.ink} />
+      {[2, 8, 14, 20].map((x) => (
+        <R key={x} x={x} y={70} w={5} h={4} f={C.warm} />
+      ))}
+      <R x={25} y={70} w={4} h={7} f={C.cyan} style={{ opacity: 0.7 }} />
+      <R x={2} y={66} w={8} h={2} f={C.ink} />
+      <Txt x={6} y={67.4} size={2.2} fill={C.yellow} font="hud">
+        LIMA
+      </Txt>
+      <R x={29} y={78} w={2} h={2} f={C.yellow} className="px-flicker" />
+      <Wheel x={4} y={78} />
+      <Wheel x={22} y={78} />
+      </g>
+    </g>
+  );
+}
+
+function Truck({ className }: { className?: string }) {
+  return (
+    <g className={className}>
+      <g transform="translate(0,7)">
+      <R x={0} y={66} w={22} h={13} f={C.white} />
+      <R x={0} y={70} w={22} h={2} f={C.violet} />
+      <Txt x={11} y={69.2} size={2.6} fill={C.violet}>
+        ENVÍOS
+      </Txt>
+      <R x={22} y={70} w={9} h={9} f={C.lime} />
+      <R x={25} y={71} w={5} h={4} f={C.cyan} style={{ opacity: 0.8 }} />
+      <R x={30} y={77} w={2} h={2} f={C.yellow} className="px-flicker" />
+      <Wheel x={3} y={77} />
+      <Wheel x={24} y={77} />
+      </g>
+    </g>
+  );
+}
+
+function Moto({ className }: { className?: string }) {
+  return (
+    <g className={className}>
+      <g transform="translate(0,7)">
+      <R x={0} y={69} w={7} h={6} f={C.red} />
+      <R x={1} y={70} w={5} h={1} f={C.white} />
+      <R x={8} y={72} w={7} h={3} f={C.ink} />
+      <R x={14} y={69} w={1} h={4} f={C.steel} />
+      <R x={13} y={68} w={3} h={1} f={C.steel} />
+      <R x={3} y={66} w={3} h={3} f={skinDot} />
+      <R x={15} y={73} w={2} h={1} f={C.yellow} className="px-flicker" />
+      <Wheel x={1} y={75} />
+      <Wheel x={11} y={75} />
+      </g>
+    </g>
+  );
+}
+const skinDot = "#e8b893";
+
+function Tree({ x, y = 72 }: { x: number; y?: number }) {
+  return (
+    <g>
+      <R x={x + 3} y={y - 8} w={2} h={8} f={C.wood} />
+      <g className="px-tree">
+        <R x={x} y={y - 18} w={8} h={7} f="#1f9d55" />
+        <R x={x + 1} y={y - 21} w={6} h={4} f="#2dbd6e" />
+        <R x={x + 2} y={y - 12} w={5} h={4} f="#1f9d55" />
+      </g>
+    </g>
+  );
+}
+
+function Confetti({ x0, w, n, seed }: { x0: number; w: number; n: number; seed: number }) {
+  const rnd = seeded(seed);
+  const cols = [C.lime, C.yellow, C.pink, C.cyan, C.orange, C.violetLight];
+  return (
+    <g>
+      {Array.from({ length: n }).map((_, i) => (
+        <R
+          key={i}
+          x={x0 + Math.floor(rnd() * w)}
+          y={4 + Math.floor(rnd() * 10)}
+          w={1.5}
+          h={1.5}
+          f={cols[i % cols.length]}
+          className="px-fall"
+          style={{ animationDelay: `${-rnd() * 3.6}s`, animationDuration: `${2.8 + rnd() * 2}s` }}
+        />
+      ))}
+    </g>
+  );
+}
+
 function Zone0() {
   return (
     <g>
@@ -90,6 +195,11 @@ function Zone0() {
       <Txt x={133} y={63} size={3.2} fill={C.white} font="hud">
         LIMA
       </Txt>
+      {/* Un árbol, un basurero y el bus que pasa */}
+      <Tree x={16} />
+      <R x={30} y={65} w={5} h={7} f={C.steel} />
+      <R x={29} y={64} w={7} h={2} f={C.gray} />
+      <Bus className="px-drive-slow" />
     </g>
   );
 }
@@ -115,8 +225,8 @@ function ZoneTienda() {
       <Shelf x={99} y={64} w={28} seed={23} />
       {/* Puerta automática */}
       <R x={74} y={44} w={20} h={28} f={C.ink} />
-      <R x={75} y={45} w={8} h={27} f={C.cyan} style={{ opacity: 0.35 }} />
-      <R x={85} y={45} w={8} h={27} f={C.cyan} style={{ opacity: 0.35 }} />
+      <R x={75} y={45} w={8} h={27} f={C.cyan} style={{ opacity: 0.35 }} className="px-door-l" />
+      <R x={85} y={45} w={8} h={27} f={C.cyan} style={{ opacity: 0.35 }} className="px-door-r" />
       <Txt x={84} y={42.5} size={3} fill={C.red} font="hud" className="px-blink-slow">
         ABIERTO
       </Txt>
@@ -126,6 +236,37 @@ function ZoneTienda() {
       <R x={138} y={54} w={8} h={8} f="#b07a4f" />
       <R x={138} y={57} w={8} h={1} f="#e6c18f" />
       <R x={148} y={66} w={7} h={6} f={C.woodLight} />
+      {/* Cartel de oferta */}
+      <g className="px-pulse">
+        <R x={52} y={14} w={22} h={10} f={C.red} />
+        <R x={55} y={24} w={1} h={4} f={C.steel} />
+        <R x={70} y={24} w={1} h={4} f={C.steel} />
+        <Txt x={63} y={21.6} size={5.4} fill={C.white}>
+          -30%
+        </Txt>
+      </g>
+      {/* Carrito de compras */}
+      <R x={22} y={60} w={10} h={1} f={C.gray} />
+      <R x={23} y={61} w={9} h={5} f={C.steel} />
+      <R x={24} y={56} w={3} h={4} f={C.red} />
+      <R x={28} y={57} w={3} h={3} f={C.yellow} />
+      <R x={30} y={55} w={1} h={6} f={C.gray} />
+      <R x={24} y={67} w={2} h={2} f={C.ink} />
+      <R x={29} y={67} w={2} h={2} f={C.ink} />
+      {/* Rincón de soporte técnico: monitor con cursor y una laptop */}
+      <R x={4} y={56} w={15} h={11} f={C.ink} />
+      <R x={5} y={57} w={13} h={8} f="#0b3d4f" />
+      <R x={6} y={59} w={7} h={1} f={C.lime} />
+      <R x={6} y={61} w={9} h={1} f={C.cyan} />
+      <R x={6} y={63} w={3} h={1} f={C.lime} className="px-blink" />
+      <R x={10} y={67} w={5} h={2} f={C.gray} />
+      <R x={7} y={69} w={11} h={1} f={C.gray} />
+      <R x={3} y={44} w={22} h={7} f={C.violet} />
+      <Txt x={14} y={49.4} size={3.2} fill={C.white} font="hud">
+        SOPORTE TI
+      </Txt>
+      {/* Camión de reparto que pasa */}
+      <Truck className="px-drive" />
     </g>
   );
 }
@@ -164,6 +305,16 @@ function ZoneInstituto() {
       <Txt x={84} y={51.8} size={4.2} fill={C.ink}>
         EGRESADO x2
       </Txt>
+      {/* Reloj de la torre */}
+      <R x={39} y={18} w={9} h={7} f={C.white} />
+      <R x={43} y={19} w={1} h={1} f={C.ink} />
+      <R x={43} y={23} w={1} h={1} f={C.ink} />
+      <R x={43} y={21} w={1} h={1} f={C.ink} />
+      <g className="px-hand">
+        <R x={43} y={19} w={1} h={2.5} f={C.red} />
+      </g>
+      {/* Confeti de graduación */}
+      <Confetti x0={40} w={90} n={18} seed={31} />
       {/* Birrete flotando */}
       <g className="px-float">
         <R x={140} y={40} w={10} h={2} f={C.ink} />
@@ -201,6 +352,16 @@ function ZonePasteleria() {
       <Txt x={84} y={29.6} size={6} fill={C.pink}>
         PASTELERÍA
       </Txt>
+      {/* Banderines */}
+      <R x={42} y={30} w={84} h={1} f={C.gray} />
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <R key={i} x={46 + i * 10} y={31} w={3} h={3} f={[C.yellow, C.pink, C.cyan, C.lime][i % 4]} className="px-wave" />
+      ))}
+      {/* Humo del horno */}
+      <R x={118} y={30} w={5} h={4} f={C.steel} />
+      {[0, 1, 2].map((i) => (
+        <R key={i} x={119 + i} y={28} w={2} h={2} f={C.white} className="px-steam" style={{ animationDelay: `${i * 0.8}s` }} />
+      ))}
       {/* Torta gigante en el techo */}
       <g className="px-float">
         <Cake x={114} y={15} />
@@ -222,6 +383,8 @@ function ZonePasteleria() {
         <R x={105} y={54} w={2} h={2} f={C.red} />
         <R x={105} y={51} w={2} h={2} f={C.white} />
       </g>
+      {/* Reparto en moto */}
+      <Moto className="px-drive-rev" />
     </g>
   );
 }
@@ -262,6 +425,29 @@ function ZoneTaller() {
       <Txt x={84} y={20.4} size={6.4} fill={C.ink}>
         EN EL TALLER
       </Txt>
+      {/* Engranajes del letrero */}
+      <g className="px-spin">
+        <R x={44} y={14} w={7} h={7} f={C.steel} />
+        <R x={46} y={12} w={3} h={11} f={C.steel} />
+        <R x={42} y={16} w={11} h={3} f={C.steel} />
+        <R x={46} y={16} w={3} h={3} f={C.orange} />
+      </g>
+      <g className="px-spin-rev">
+        <R x={118} y={15} w={5} h={5} f={C.steel} />
+        <R x={119} y={13} w={3} h={9} f={C.steel} />
+        <R x={116} y={16} w={9} h={3} f={C.steel} />
+        <R x={119} y={16} w={3} h={3} f={C.orange} />
+      </g>
+      {/* Chispas de soldadura bajo la persiana */}
+      {[0, 1, 2].map((i) => (
+        <R key={i} x={108 + i * 3} y={68} w={1} h={1} f={C.yellow} className="px-spark" style={{ ["--sx" as string]: `${3 + i * 2}px`, ["--sy" as string]: `${-3 - i}px`, animationDelay: `${i * 0.35}s` }} />
+      ))}
+      {/* Foco colgante */}
+      <g className="px-sway">
+        <R x={80} y={0} w={1} h={6} f={C.gray} />
+        <R x={78} y={6} w={5} h={3} f={C.yellow} className="px-flicker" />
+        <polygon points="78,9 83,9 86,28 75,28" fill={C.yellow} opacity={0.07} />
+      </g>
       {/* El michi vigila el taller */}
       <g className="px-tail">
         <Pixels rows={catRows} palette={{ o: C.orange, k: C.ink }} x={40} y={22} />
@@ -325,6 +511,14 @@ function ZoneCitaya() {
       <Txt x={84} y={70} size={3} fill={C.gray} font="hud">
         CHESIA
       </Txt>
+      {/* Aviso: llega una reserva nueva */}
+      <g className="px-toast">
+        <R x={92} y={32} w={38} h={9} f={C.ink} />
+        <R x={93} y={33} w={36} h={7} f="#0f766e" />
+        <Txt x={111} y={38.4} size={3.2} fill={C.white} font="hud">
+          + NUEVA CITA
+        </Txt>
+      </g>
       {/* Agentes de IA */}
       <g className="px-bob">
         <Pixels rows={robotRows} palette={{ y: C.yellow, g: C.gray, t: C.cyan, v: C.violet }} x={138} y={63} />
@@ -360,11 +554,25 @@ function ZoneMovil() {
       <R x={73} y={26} w={14} h={9} f={C.violet} />
       <R x={68} y={37} w={18} h={1} f="#c9bfa0" />
       <R x={68} y={40} w={12} h={1} f="#c9bfa0" />
+      {/* Tarjeta que se desliza al aceptar */}
+      <g className="px-swipe">
+        <R x={66} y={14} w={28} h={30} f={C.warm} />
+        <R x={77} y={19} w={6} h={6} f={C.skin} />
+        <R x={73} y={26} w={14} h={9} f={C.cyan} />
+        <R x={68} y={37} w={18} h={1} f="#c9bfa0" />
+        <R x={68} y={40} w={12} h={1} f="#c9bfa0" />
+        <R x={80} y={15} w={13} h={5} f={C.lime} />
+        <Txt x={86.5} y={19} size={3.2} fill={C.ink} font="hud">
+          ENCAJA
+        </Txt>
+      </g>
       {/* Botones ✗ y ❤ */}
       <R x={67} y={50} w={11} h={11} f={C.red} />
       <Pixels rows={crossRows} palette={{ w: C.white }} x={70} y={53} />
-      <R x={82} y={50} w={11} h={11} f={C.lime} />
-      <Pixels rows={heartRows} palette={{ k: C.ink }} x={84} y={53} />
+      <g className="px-pulse">
+        <R x={82} y={50} w={11} h={11} f={C.lime} />
+        <Pixels rows={heartRows} palette={{ k: C.ink }} x={84} y={53} />
+      </g>
       {/* Corazones que flotan */}
       <Pixels rows={heartRows} palette={{ k: C.pink }} x={108} y={20} className="px-blink-slow" />
       <Pixels rows={heartRows} palette={{ k: C.yellow }} x={118} y={32} className="px-blink" />
@@ -392,6 +600,7 @@ function ZoneContinuar() {
       <Txt x={68} y={51.5} size={3.6} fill={C.yellow} font="hud" className="px-blink">
         JUGADOR 2
       </Txt>
+      <R x={59} y={43} w={18} h={1} f={C.lime} style={{ opacity: 0.35 }} className="px-scan" />
       <R x={60} y={59} w={3} h={3} f={C.red} />
       <R x={66} y={60} w={2} h={2} f={C.lime} />
       <R x={70} y={60} w={2} h={2} f={C.cyan} />
@@ -403,6 +612,16 @@ function ZoneContinuar() {
       <Txt x={101} y={66} size={3.6} fill={C.gray} font="hud">
         PRESIONA
       </Txt>
+      {/* Monedas girando */}
+      <g className="px-bounce">
+        <R x={44} y={50} w={4} h={4} f={C.yellow} className="px-pulse" />
+        <R x={45} y={51} w={1} h={2} f={C.warm} />
+      </g>
+      <g className="px-bounce" style={{ animationDelay: "0.4s" }}>
+        <R x={124} y={46} w={4} h={4} f={C.yellow} className="px-pulse" />
+        <R x={125} y={47} w={1} h={2} f={C.warm} />
+      </g>
+
     </g>
   );
 }

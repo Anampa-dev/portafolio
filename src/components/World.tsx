@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ChevronsDown, Download } from "lucide-react";
+import { ArrowRight, ChevronsDown, Download, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { contact, profile, statusMeta, publicCases, story } from "@/data/portfolio";
 import type { ZoneId } from "@/data/portfolio";
+import { isSoundOn, play, setSound, soundSupported } from "@/lib/sound";
+import type { SoundName } from "@/lib/sound";
 import { AVATAR_BOX, Avatar, Pixels } from "./pixel/Pixels";
 import type { OutfitId } from "./pixel/Pixels";
 import { GROUND, Skyline, Street, Streetlight, ZONE_H, ZONE_W, ZoneArt, seededStars } from "./pixel/zones";
@@ -315,6 +317,8 @@ export function World() {
   const sunRef = useRef<HTMLDivElement>(null);
   const moonRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const [sound, setSoundState] = useState(false);
+  const [canSound, setCanSound] = useState(false);
   const [view, setView] = useState({ w: 1280, h: 800 });
 
   const wide = view.w >= 1024;
@@ -323,6 +327,30 @@ export function World() {
   const anchor = view.w * (wide ? 0.63 : 0.5);
   /* En móvil la escena sube para dejar sitio a la mochila */
   const lift = wide ? 0 : 58;
+
+  useEffect(() => {
+    setCanSound(soundSupported());
+  }, []);
+
+  const toggleSound = () => {
+    const next = !isSoundOn();
+    setSound(next);
+    setSoundState(next);
+  };
+
+  // Al llegar a cada local suena su efecto, y cada conocimiento tintinea al llegar a la mochila.
+  useEffect(() => {
+    if (!sound) return;
+    const zone = zones[active] as SoundName;
+    play(zone);
+    const timers: number[] = [];
+    if (active > 0) {
+      story[active - 1].skills.forEach((_, j) => {
+        timers.push(window.setTimeout(() => play("coin", j % 4), absorbAt(j)));
+      });
+    }
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, [active, sound]);
 
   useEffect(() => {
     const onResize = () => setView({ w: window.innerWidth, h: window.innerHeight });
@@ -337,6 +365,8 @@ export function World() {
     let last = performance.now();
     let shown = 0;
     let lastSky = -1;
+    let lastStep = 0;
+    let stepN = 0;
     const s = scale;
     const ax = anchor;
     const vw = window.innerWidth;
@@ -366,6 +396,11 @@ export function World() {
       const walker = walkerRef.current;
       if (walker) {
         walker.classList.toggle("is-walking", Math.abs(delta) > 0.004);
+        // Pasos: un golpecito cada ~0.23 s mientras camina (solo con el sonido activado).
+        if (Math.abs(delta) > 0.004 && t - lastStep > 230 && isSoundOn()) {
+          lastStep = t;
+          play("step", stepN++);
+        }
         if (Math.abs(delta) > 0.004) walker.style.transform = `translateX(-50%) scaleX(${delta < 0 ? -1 : 1})`;
       }
       if (introRef.current) {
@@ -528,6 +563,20 @@ export function World() {
               <span key={i} className="outfit-spark" style={{ ["--a" as string]: `${i * 60}deg` }} />
             ))}
           </div>
+        )}
+
+        {/* Sonido: apagado por defecto */}
+        {canSound && (
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-pressed={sound}
+            aria-label={sound ? "Silenciar el sonido del juego" : "Activar el sonido del juego"}
+            className="absolute bottom-24 right-3 z-20 inline-flex items-center gap-2 border-2 border-[#f4f1ff] bg-[#0d0b24]/90 px-3 py-1.5 font-hud text-lg uppercase leading-none text-[#f4f1ff] transition-colors hover:border-[#c8f031] hover:text-[#c8f031] sm:bottom-28 sm:right-5"
+          >
+            {sound ? <Volume2 className="size-5" aria-hidden /> : <VolumeX className="size-5" aria-hidden />}
+            Sonido: {sound ? "sí" : "no"}
+          </button>
         )}
 
         {/* Barra de experiencia */}

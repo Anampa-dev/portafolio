@@ -399,6 +399,66 @@ svg text {
   animation: px-blink 0.9s steps(1) infinite;
 }
 
+/* ───────── Vida en las escenas ───────── */
+@keyframes px-drive {
+  0% { transform: translateX(-30px); }
+  100% { transform: translateX(190px); }
+}
+.px-drive { animation: px-drive 16s linear infinite; }
+.px-drive-slow { animation: px-drive 24s linear infinite; }
+.px-drive-rev { animation: px-drive 20s linear infinite reverse; }
+@keyframes px-door-l { 0%, 20%, 100% { transform: translateX(0); } 35%, 75% { transform: translateX(-6px); } }
+@keyframes px-door-r { 0%, 20%, 100% { transform: translateX(0); } 35%, 75% { transform: translateX(6px); } }
+.px-door-l { animation: px-door-l 7s steps(4) infinite; }
+.px-door-r { animation: px-door-r 7s steps(4) infinite; }
+@keyframes px-spin { to { transform: rotate(360deg); } }
+.px-spin { transform-box: fill-box; transform-origin: center; animation: px-spin 4s steps(8) infinite; }
+.px-spin-rev { transform-box: fill-box; transform-origin: center; animation: px-spin 4s steps(8) infinite reverse; }
+@keyframes px-steam {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 0.85; }
+  100% { transform: translateY(-10px); opacity: 0; }
+}
+.px-steam { animation: px-steam 2.4s steps(6) infinite; }
+@keyframes px-fall {
+  0% { transform: translateY(-6px); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(70px); opacity: 0.9; }
+}
+.px-fall { animation: px-fall 3.6s linear infinite; }
+@keyframes px-spark {
+  0%, 60%, 100% { opacity: 0; transform: translate(0, 0); }
+  62% { opacity: 1; transform: translate(0, 0); }
+  80% { opacity: 1; transform: translate(var(--sx, 4px), var(--sy, -3px)); }
+  90% { opacity: 0; transform: translate(var(--sx, 4px), var(--sy, 3px)); }
+}
+.px-spark { animation: px-spark 1.4s steps(1) infinite; }
+@keyframes px-sway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+.px-sway { transform-box: fill-box; transform-origin: top center; animation: px-sway 2.8s steps(4) infinite; }
+@keyframes px-swipe {
+  0%, 12% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  45% { transform: translate(34px, 2px) rotate(14deg); opacity: 0; }
+  46%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+}
+.px-swipe { transform-box: fill-box; transform-origin: bottom left; animation: px-swipe 3.6s steps(6) infinite; }
+@keyframes px-toast {
+  0%, 8% { transform: translateY(4px); opacity: 0; }
+  14%, 70% { transform: translateY(0); opacity: 1; }
+  78%, 100% { transform: translateY(-3px); opacity: 0; }
+}
+.px-toast { animation: px-toast 5s steps(4) infinite; }
+@keyframes px-scan { 0% { transform: translateY(0); } 100% { transform: translateY(11px); } }
+.px-scan { animation: px-scan 1.6s steps(8) infinite; }
+@keyframes px-pulse-px { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+.px-pulse { transform-box: fill-box; transform-origin: center; animation: px-pulse-px 1.2s steps(2) infinite; }
+@keyframes px-tree { 0%, 100% { transform: skewX(0deg); } 50% { transform: skewX(3deg); } }
+.px-tree { transform-box: fill-box; transform-origin: bottom center; animation: px-tree 3s steps(3) infinite; }
+@keyframes px-hand { to { transform: rotate(360deg); } }
+.px-hand { transform-box: fill-box; transform-origin: 50% 100%; animation: px-hand 12s steps(12) infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   .px-blink,
   .px-blink-slow,
@@ -409,6 +469,23 @@ svg text {
   .px-bounce,
   .px-wave,
   .px-tail,
+  .px-drive,
+  .px-drive-slow,
+  .px-drive-rev,
+  .px-door-l,
+  .px-door-r,
+  .px-spin,
+  .px-spin-rev,
+  .px-steam,
+  .px-fall,
+  .px-spark,
+  .px-sway,
+  .px-swipe,
+  .px-toast,
+  .px-scan,
+  .px-pulse,
+  .px-tree,
+  .px-hand,
   .walker.is-walking .leg-a,
   .walker.is-walking .leg-b,
   .caret::after {
