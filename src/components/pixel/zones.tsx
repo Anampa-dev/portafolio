@@ -253,18 +253,43 @@ function ZoneTienda() {
       <R x={30} y={55} w={1} h={6} f={C.gray} />
       <R x={24} y={67} w={2} h={2} f={C.ink} />
       <R x={29} y={67} w={2} h={2} f={C.ink} />
-      {/* Rincón de soporte técnico: monitor con cursor y una laptop */}
-      <R x={4} y={56} w={15} h={11} f={C.ink} />
-      <R x={5} y={57} w={13} h={8} f="#0b3d4f" />
-      <R x={6} y={59} w={7} h={1} f={C.lime} />
-      <R x={6} y={61} w={9} h={1} f={C.cyan} />
-      <R x={6} y={63} w={3} h={1} f={C.lime} className="px-blink" />
-      <R x={10} y={67} w={5} h={2} f={C.gray} />
-      <R x={7} y={69} w={11} h={1} f={C.gray} />
+      {/* Oficina de soporte técnico: escritorio, monitor con tickets, taza y el globo de siempre */}
       <R x={3} y={44} w={22} h={7} f={C.violet} />
       <Txt x={14} y={49.4} size={3.2} fill={C.white} font="hud">
         SOPORTE TI
       </Txt>
+      <R x={3} y={51} w={1} h={3} f={C.steel} />
+      <R x={24} y={51} w={1} h={3} f={C.steel} />
+      {/* Monitor con la lista de tickets */}
+      <R x={5} y={54} w={15} h={11} f={C.ink} />
+      <R x={6} y={55} w={13} h={8} f="#0b3d4f" />
+      <R x={7} y={56} w={11} h={1} f={C.cyan} />
+      {[0, 1, 2].map((i) => (
+        <g key={i}>
+          <R x={7} y={58 + i * 2} w={1} h={1} f={C.lime} />
+          <R x={9} y={58 + i * 2} w={7 - i} h={1} f={i === 2 ? C.yellow : C.lime} className={i === 2 ? "px-blink" : undefined} />
+        </g>
+      ))}
+      <R x={11} y={65} w={3} h={2} f={C.gray} />
+      {/* Escritorio, teclado, torre y taza con vapor */}
+      <R x={2} y={67} w={22} h={2} f={C.woodLight} />
+      <R x={3} y={69} w={2} h={3} f="#b07a4f" />
+      <R x={21} y={69} w={2} h={3} f="#b07a4f" />
+      <R x={7} y={66} w={8} h={1} f={C.white} />
+      <R x={17} y={61} w={5} h={6} f={C.steel} />
+      <R x={18} y={62} w={3} h={1} f={C.ink} />
+      <R x={19} y={64} w={1} h={1} f={C.lime} className="px-blink-slow" />
+      <R x={1} y={64} w={3} h={3} f={C.white} />
+      <R x={4} y={65} w={1} h={1} f={C.white} />
+      <R x={2} y={61} w={1} h={2} f={C.white} style={{ opacity: 0.5 }} className="px-blink-slow" />
+      {/* Globo: lo primero que pregunta todo soporte */}
+      <g className="px-toast">
+        <R x={2} y={32} w={30} h={9} f={C.white} />
+        <R x={6} y={41} w={3} h={2} f={C.white} />
+        <Txt x={17} y={38} size={3} fill={C.ink} font="hud">
+          ¿LO REINICIASTE?
+        </Txt>
+      </g>
       {/* Camión de reparto que pasa */}
       <Truck className="px-drive" />
     </g>
