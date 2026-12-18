@@ -20,6 +20,23 @@ const recursos = [
   { id: "cotizador", t: "Cotizador", d: "Una cotización clara en minutos, con descuento e impuesto opcional. Imprímela, guárdala como PDF o envíala por WhatsApp.", para: "Freelancers y negocios que cotizan seguido" },
 ];
 
+const metas = [
+  { q: "Quiero recibir pedidos por WhatsApp", id: "constructor" },
+  { q: "Quiero que mi negocio tenga una página", id: "pagina-negocio" },
+  { q: "Quiero publicar y no sé qué", id: "calendario" },
+  { q: "Quiero hacer un afiche", id: "afiches" },
+  { q: "Quiero empezar con IA", id: "prompts" },
+  { q: "Quiero cotizar un trabajo", id: "cotizador" },
+  { q: "Busco trabajo y quiero mostrarme", id: "portafolio" },
+];
+
+const faq = [
+  { q: "¿Son gratis de verdad?", a: "Sí. No piden tarjeta, no tienen versión de pago escondida y no piden registro." },
+  { q: "¿Qué pasa con lo que escribo?", a: "Las herramientas funcionan en tu navegador: lo que escribes no se envía a ningún servidor mío." },
+  { q: "¿Puedo usar lo que descargue en mi negocio?", a: "Sí, es tuyo. Cartas, afiches, páginas y cotizaciones están pensados para publicarse o enviarse tal cual." },
+  { q: "¿Y si necesito algo que no hacen?", a: "Escríbeme. Si es un caso concreto de tu negocio, puedo construirlo a tu medida." },
+];
+
 export default function RecursosPage() {
   const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent("Hola Gustavo, vi tus recursos gratis y quiero conversar.")}`;
   const ld = {
@@ -29,9 +46,16 @@ export default function RecursosPage() {
     itemListElement: recursos.map((r, i) => ({ "@type": "ListItem", position: i + 1, name: r.t, url: `${blogUrl}/recursos#${r.id}` })),
   };
 
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
       <header className="border-b border-line pt-28 sm:pt-36">
         <Container className="pb-14 sm:pb-20">
@@ -47,14 +71,41 @@ export default function RecursosPage() {
           <p className="mt-3 max-w-[60ch] text-base text-muted">
             Son aplicaciones reales y pequeñas: una buena prueba de cómo trabajo, de la idea a algo que se puede usar.
           </p>
+          <dl className="mt-10 grid max-w-2xl grid-cols-3 gap-4">
+            {[
+              { n: String(recursos.length), l: "herramientas" },
+              { n: "0", l: "registros ni pagos" },
+              { n: "100%", l: "en tu navegador" },
+            ].map((c) => (
+              <div key={c.l} className="border-l-4 border-[#c8f031] pl-4">
+                <dd className="font-pixel text-4xl leading-none text-fg tabular-nums">{c.n}</dd>
+                <dt className="mt-1 font-hud text-lg uppercase leading-tight text-subtle">{c.l}</dt>
+              </div>
+            ))}
+          </dl>
         </Container>
       </header>
+
+      <section className="border-b border-line py-14 sm:py-20">
+        <Container>
+          <h2 className="font-pixel text-3xl leading-tight text-fg sm:text-4xl">¿Qué quieres lograr?</h2>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {metas.map((m) => (
+              <li key={m.id}>
+                <a href={`#${m.id}`} className="inline-block rounded-full border-2 border-line px-4 py-2 text-base font-semibold text-fg transition-colors hover:border-accent hover:bg-surface">
+                  {m.q}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
 
       <section className="py-16 sm:py-24">
         <Container>
           <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {recursos.map((r, i) => (
-              <li key={r.id} className="flex flex-col rounded-2xl border border-line bg-surface p-6">
+              <li key={r.id} id={r.id} className="flex scroll-mt-24 flex-col rounded-2xl border border-line bg-surface p-6 target:border-accent target:shadow-[0_0_0_3px_var(--accent)]">
                 <span className="font-pixel text-3xl text-accent-ink tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 <h2 className="mt-2 text-xl font-bold text-fg">{r.t}</h2>
                 <p className="mt-2 text-base leading-relaxed text-muted">{r.d}</p>
@@ -72,6 +123,23 @@ export default function RecursosPage() {
               </li>
             ))}
           </ul>
+        </Container>
+      </section>
+
+      <section className="border-t border-line py-16 sm:py-24">
+        <Container className="max-w-4xl">
+          <h2 className="font-pixel text-3xl leading-tight text-fg sm:text-5xl">Preguntas frecuentes</h2>
+          <div className="mt-8 space-y-3">
+            {faq.map((f) => (
+              <details key={f.q} className="group rounded-2xl border border-line bg-surface p-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold text-fg marker:hidden">
+                  {f.q}
+                  <span className="font-hud text-2xl text-accent-ink transition-transform group-open:rotate-45" aria-hidden>+</span>
+                </summary>
+                <p className="mt-3 text-base leading-relaxed text-muted">{f.a}</p>
+              </details>
+            ))}
+          </div>
         </Container>
       </section>
 
