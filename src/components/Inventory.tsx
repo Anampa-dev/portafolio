@@ -15,7 +15,7 @@ const boxColors = [
 
 export function Inventory() {
   return (
-    <section id="enfoque" className="bg-accent-2 py-24 text-on-accent-2 sm:py-32">
+    <section id="enfoque" className="scroll-mt-28 bg-accent-2 py-24 text-on-accent-2 sm:py-32">
       <Container>
         <div className="mb-14 max-w-3xl">
           <h2 className="font-pixel text-4xl leading-none sm:text-6xl">Inventario de habilidades</h2>

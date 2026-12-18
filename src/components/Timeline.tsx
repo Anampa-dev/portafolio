@@ -93,7 +93,7 @@ export function Timeline() {
   const studies = timeline.filter((t) => t.type === "academico");
 
   return (
-    <section id="experiencia" className="border-t border-line py-24 sm:py-32">
+    <section id="experiencia" className="scroll-mt-28 border-t border-line py-24 sm:py-32">
       <Container>
         <SectionHeader title="Experiencia y formación" pixel description={timelineIntro} />
 

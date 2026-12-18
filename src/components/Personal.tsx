@@ -9,7 +9,7 @@ const fotos = [
 
 export function Personal() {
   return (
-    <section id="detras" className="border-t border-line py-24 sm:py-32">
+    <section id="detras" className="scroll-mt-28 border-t border-line py-24 sm:py-32">
       <Container>
         <div className="mb-12 max-w-3xl">
           <p className="font-hud text-xl uppercase text-[#ffd23f]">Detrás del jugador</p>

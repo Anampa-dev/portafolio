@@ -5,7 +5,7 @@ import { Inventory } from "@/components/Inventory";
 import { Personal } from "@/components/Personal";
 import { Timeline } from "@/components/Timeline";
 import { ButtonLink, Container } from "@/components/ui";
-import { contact, courses, profile, story } from "@/data/portfolio";
+import { contact, courses, profile, publicCases, story, timeline } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/sobre-mi" },
@@ -21,7 +21,23 @@ const principios = [
   { t: "Explicar sin jerga", d: "Si alguien del negocio no entiende lo que hice, todavía no terminé de explicarlo." },
 ];
 
+const indice = [
+  { id: "historia", t: "Historia" },
+  { id: "como-trabajo", t: "Cómo trabajo" },
+  { id: "enfoque", t: "Habilidades" },
+  { id: "experiencia", t: "Experiencia" },
+  { id: "cursos", t: "Cursos" },
+  { id: "detras", t: "Detrás del código" },
+  { id: "busco", t: "Qué busco" },
+];
+
 export default function SobreMiPage() {
+  const cifras = [
+    { n: timeline.filter((t) => t.type === "operativo").length, l: "puestos en operaciones, soporte y logística" },
+    { n: timeline.filter((t) => t.type === "academico").length, l: "carreras completas" },
+    { n: publicCases.length, l: "casos de estudio" },
+    { n: new Set(publicCases.flatMap((c) => c.stack)).size, l: "tecnologías usadas" },
+  ];
   const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent("Hola Gustavo, vi tu portafolio y quiero conversar.")}`;
   const ld = {
     "@context": "https://schema.org",
@@ -63,7 +79,34 @@ export default function SobreMiPage() {
         </Container>
       </header>
 
-      <section className="py-20 sm:py-28">
+      <nav aria-label="En esta página" className="sticky top-16 z-30 border-b border-line bg-bg/90 backdrop-blur">
+        <Container>
+          <ul className="flex gap-2 overflow-x-auto py-3 [scrollbar-width:none]">
+            {indice.map((i) => (
+              <li key={i.id} className="shrink-0">
+                <a href={`#${i.id}`} className="inline-block rounded-full border-2 border-line px-3 py-1 text-sm font-semibold text-fg hover:border-accent hover:bg-surface">
+                  {i.t}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </nav>
+
+      <section className="border-b border-line py-12 sm:py-16">
+        <Container>
+          <dl className="grid grid-cols-2 gap-6 md:grid-cols-4">
+            {cifras.map((c) => (
+              <div key={c.l} className="border-l-4 border-[#c8f031] pl-4">
+                <dd className="font-pixel text-5xl leading-none text-fg tabular-nums">{c.n}</dd>
+                <dt className="mt-1 font-hud text-lg uppercase leading-tight text-subtle">{c.l}</dt>
+              </div>
+            ))}
+          </dl>
+        </Container>
+      </section>
+
+      <section id="historia" className="scroll-mt-28 py-20 sm:py-28">
         <Container>
           <h2 className="font-pixel text-4xl leading-none text-fg sm:text-6xl">Mi historia, por niveles</h2>
           <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-muted">
@@ -90,7 +133,7 @@ export default function SobreMiPage() {
         </Container>
       </section>
 
-      <section className="border-t border-line bg-surface py-20 sm:py-28">
+      <section id="como-trabajo" className="scroll-mt-28 border-t border-line bg-surface py-20 sm:py-28">
         <Container>
           <h2 className="font-pixel text-4xl leading-none text-fg sm:text-6xl">Cómo trabajo</h2>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2">
@@ -107,7 +150,7 @@ export default function SobreMiPage() {
       <Inventory />
       <Timeline />
 
-      <section className="border-t border-line py-20 sm:py-28">
+      <section id="cursos" className="scroll-mt-28 border-t border-line py-20 sm:py-28">
         <Container>
           <h2 className="font-pixel text-4xl leading-none text-fg sm:text-6xl">Cursos y formación complementaria</h2>
           <ul className="mt-8 grid gap-x-10 gap-y-3 sm:grid-cols-2">
@@ -123,7 +166,7 @@ export default function SobreMiPage() {
 
       <Personal />
 
-      <section className="border-t border-line bg-surface py-20 sm:py-28">
+      <section id="busco" className="scroll-mt-28 border-t border-line bg-surface py-20 sm:py-28">
         <Container className="grid gap-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-center">
           <div>
             <p className="font-pixel text-3xl leading-tight text-fg sm:text-5xl">Qué estoy buscando</p>
