@@ -1,4 +1,4 @@
-import { blogUrl, contact, profile, youtubeUrl } from "@/data/portfolio";
+import { blogUrl, contact, profile, publicCases, youtubeUrl } from "@/data/portfolio";
 import { Container } from "./ui";
 
 const enlace = "font-semibold text-fg underline-offset-4 hover:underline";
@@ -13,6 +13,10 @@ const columnas: { titulo: string; items: { l: string; h: string; ext?: boolean; 
       { l: "Sobre mí", h: "/sobre-mi" },
       { l: "CV (PDF)", h: contact.cvUrl, descarga: true },
     ],
+  },
+  {
+    titulo: "Casos de estudio",
+    items: publicCases.map((c) => ({ l: c.name, h: `/proyectos/${c.slug}` })),
   },
   {
     titulo: "Contenido",
@@ -39,7 +43,7 @@ export function Footer() {
   return (
     <footer className="mt-8 border-t border-line pt-12">
       <Container>
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr]">
           <div>
             <p className="font-pixel text-2xl text-fg">{profile.fullName}</p>
             <p className="mt-2 max-w-xs text-sm text-muted">{profile.role}</p>
@@ -75,7 +79,10 @@ export function Footer() {
         </div>
         <div className="mt-10 flex flex-col gap-2 border-t border-dashed border-line pb-24 pt-6 text-sm sm:pb-6 text-subtle sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {profile.fullName} · Pixel art escrito como código · Next.js, TypeScript y Tailwind CSS</p>
-          <a href="#top" className={enlace}>↑ Volver arriba</a>
+          <span className="flex flex-wrap gap-x-5 gap-y-1">
+            <a href="/sitemap.xml" className={enlace}>Mapa del sitio</a>
+            <a href="#top" className={enlace}>↑ Volver arriba</a>
+          </span>
         </div>
       </Container>
     </footer>
