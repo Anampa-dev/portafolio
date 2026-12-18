@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
-import { caseZone, getCaseStudy, publicCases } from "@/data/portfolio";
+import { ArrowLeft, ArrowRight, ExternalLink, MessageCircle } from "lucide-react";
+import { caseZone, contact, getCaseStudy, profile, publicCases } from "@/data/portfolio";
+import { servicios } from "@/data/servicios";
+import { siteUrl } from "@/lib/site";
 import { ZoneScene } from "@/components/pixel/zones";
 import { ButtonLink, Container, StatusBadge, Tag } from "@/components/ui";
 
@@ -96,6 +98,31 @@ export default async function CaseStudyPage({ params }: Params) {
   const idx = publicCases.findIndex((x) => x.slug === c.slug);
   const next = publicCases[(idx + 1) % publicCases.length];
   const prev = publicCases[(idx - 1 + publicCases.length) % publicCases.length];
+  const relacionados = servicios.filter((s) => s.caso === c.slug);
+  const wa = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(`Hola Gustavo, vi el caso "${c.name}" en tu portafolio y quiero conversar.`)}`;
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        name: c.name,
+        headline: c.tagline,
+        description: c.summary,
+        url: `${siteUrl}/proyectos/${c.slug}`,
+        inLanguage: "es-PE",
+        author: { "@type": "Person", name: profile.fullName },
+        keywords: c.stack.join(", "),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Inicio", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: "Proyectos", item: `${siteUrl}/proyectos` },
+          { "@type": "ListItem", position: 3, name: c.name, item: `${siteUrl}/proyectos/${c.slug}` },
+        ],
+      },
+    ],
+  };
   const ficha = [
     { l: "Categoría", v: c.category },
     { l: "Reglas de negocio", v: String(c.solution.businessRules.length) },
@@ -105,6 +132,7 @@ export default async function CaseStudyPage({ params }: Params) {
 
   return (
     <article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <header className="border-b border-line">
         <div className="relative h-[38vh] min-h-[240px] overflow-hidden border-b-4 border-[#0d0b24] sm:h-[56vh]">
           <ZoneScene zone={caseZone[c.slug]} align="xMidYMid" className="absolute inset-0 h-full w-full" />
@@ -147,8 +175,14 @@ export default async function CaseStudyPage({ params }: Params) {
             ))}
           </div>
 
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border-2 border-line px-5 py-2.5 text-sm font-semibold text-fg hover:border-accent hover:bg-surface">
+              <MessageCircle className="size-4" aria-hidden /> Hablemos de este caso
+            </a>
+          </div>
+
           {c.links.length > 0 && (
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-3 flex flex-wrap gap-3">
               {c.links.map((l) => (
                 <a
                   key={l.href}
@@ -292,11 +326,28 @@ export default async function CaseStudyPage({ params }: Params) {
             <p className="font-pixel text-3xl leading-tight text-fg sm:text-5xl">
               ¿Un reto parecido en tu operación?
             </p>
-            <div className="mt-8">
-              <ButtonLink href="/#contacto" pulse>
-                Conversemos
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a href={wa} target="_blank" rel="noopener noreferrer" className="pulse inline-flex items-center gap-2 rounded-full bg-[#c8f031] px-6 py-3 font-semibold text-[#0d0b24]">
+                <MessageCircle className="size-4" aria-hidden /> Conversemos por WhatsApp
+              </a>
+              <ButtonLink href="/contacto" variant="secondary">
+                Otras formas de contacto
               </ButtonLink>
             </div>
+            {relacionados.length > 0 && (
+              <div className="mt-8">
+                <p className="font-hud text-lg uppercase text-subtle">Este caso respalda estos servicios</p>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {relacionados.map((r) => (
+                    <li key={r.t}>
+                      <Link href="/servicios" className="inline-block border-2 border-line px-3 py-1 font-hud text-lg uppercase text-fg hover:border-accent">
+                        {r.t}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
           <div className="space-y-4">
           <Link
