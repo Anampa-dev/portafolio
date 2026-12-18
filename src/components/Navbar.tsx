@@ -1,14 +1,33 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
-import { navItems, profile } from "@/data/portfolio";
+import { useEffect, useRef, useState } from "react";
+import { contact, navItems, profile } from "@/data/portfolio";
 import { ThemeToggle } from "./ThemeToggle";
 import { AvatarHead } from "./pixel/Pixels";
 
+/** Enlaces que solo aparecen en el menú del celular (en pantalla ancha están en el pie de página). */
+const extraMovil = [
+  { label: "Recursos gratis", href: "/recursos" },
+  { label: "Videos", href: "/videos" },
+  { label: "Newsletter", href: "/newsletter" },
+  { label: "CV (PDF)", href: contact.cvUrl, download: true },
+];
+
 export function Navbar() {
-  const [open, setOpen] = useState(false);
+  const path = usePathname();
+  const [abierto, setAbierto] = useState(false);
+  const [rutaAbierta, setRutaAbierta] = useState(path);
+  // El menú se cierra solo al cambiar de página.
+  const open = abierto && rutaAbierta === path;
+  const setOpen = (v: boolean | ((x: boolean) => boolean)) => {
+    setRutaAbierta(path);
+    setAbierto((x) => (typeof v === "function" ? v(x && rutaAbierta === path) : v));
+  };
+  const boton = useRef<HTMLButtonElement>(null);
+  const active = (href: string) => !href.startsWith("http") && !href.includes("#") && (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -17,6 +36,23 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const antes = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const k = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setAbierto(false);
+        boton.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", k);
+    return () => {
+      document.body.style.overflow = antes;
+      window.removeEventListener("keydown", k);
+    };
+  }, [open]);
 
   return (
     <header
@@ -35,8 +71,9 @@ export function Navbar() {
             <li key={item.href}>
               <Link
                 href={item.href}
+                aria-current={active(item.href) ? "page" : undefined}
                 {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
-                className="rounded-full px-3 py-1.5 font-hud text-xl uppercase leading-none text-muted transition-colors hover:bg-surface-2 hover:text-fg"
+                className={`rounded-full px-3 py-1.5 font-hud text-xl uppercase leading-none transition-colors hover:bg-surface-2 hover:text-fg ${active(item.href) ? "bg-surface-2 text-fg" : "text-muted"}`}
               >
                 {item.label}
                 {item.href.startsWith("http") ? " ↗" : ""}
@@ -47,13 +84,14 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <Link
-            href="/#contacto"
+            href="/contacto"
             className="hidden items-center rounded-full bg-accent px-4 py-2 text-sm font-semibold text-on-accent transition-[filter] hover:brightness-105 sm:inline-flex"
           >
             Hablemos
           </Link>
           <ThemeToggle />
           <button
+            ref={boton}
             type="button"
             className="inline-flex size-9 items-center justify-center rounded-full border border-line text-muted lg:hidden"
             onClick={() => setOpen((v) => !v)}
@@ -67,21 +105,43 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <ul id="menu-movil" className="border-t border-line px-4 py-3 lg:hidden">
-          {navItems.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                onClick={() => setOpen(false)}
-                {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
-                className="block rounded-lg px-2 py-3 text-lg font-semibold text-fg hover:bg-surface-2 hover:text-fg"
-              >
-                {item.label}
-                {item.href.startsWith("http") ? " ↗" : ""}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div id="menu-movil" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-bg px-4 py-3 lg:hidden">
+          <ul>
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={active(item.href) ? "page" : undefined}
+                  {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+                  className={`block rounded-lg px-2 py-3 text-lg font-semibold hover:bg-surface-2 ${active(item.href) ? "bg-surface-2 text-accent-ink" : "text-fg"}`}
+                >
+                  {item.label}
+                  {item.href.startsWith("http") ? " ↗" : ""}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 border-t border-line px-2 pt-3 font-hud text-lg uppercase text-subtle">Más</p>
+          <ul className="pb-3">
+            {extraMovil.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={active(item.href) ? "page" : undefined}
+                  {...(item.download ? { download: true } : {})}
+                  className={`block rounded-lg px-2 py-2.5 text-base font-medium hover:bg-surface-2 ${active(item.href) ? "bg-surface-2 text-accent-ink" : "text-muted"}`}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href="/contacto" onClick={() => setOpen(false)} className="mb-3 block rounded-full bg-accent px-4 py-3 text-center font-semibold text-on-accent">
+            Hablemos
+          </Link>
+        </div>
       )}
     </header>
   );
