@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Briefcase, Code2, Handshake, MapPin, MessageCircle } from "lucide-react";
+import { ArrowRight, Briefcase, Code2, Download, Handshake, MapPin, MessageCircle, Newspaper, Youtube } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import { Container } from "@/components/ui";
-import { contact, profile } from "@/data/portfolio";
+import { contact, profile, youtubeUrl } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: "Contacto",
@@ -13,9 +13,9 @@ export const metadata: Metadata = {
 };
 
 const temas = [
-  { icon: Briefcase, t: "Un rol en tu equipo", d: "Análisis funcional y de sistemas, operaciones, soporte administrativo o desarrollo de producto." },
-  { icon: Code2, t: "Un proyecto a medida", d: "Una herramienta, un sistema o un flujo que tu negocio necesita y todavía no existe." },
-  { icon: Handshake, t: "Colaborar o preguntar", d: "Dudas sobre alguno de mis casos, una idea para trabajar juntos o simplemente saludar." },
+  { icon: Briefcase, msg: "Hola Gustavo, vi tu portafolio y quiero conversar sobre un rol en mi equipo.", t: "Un rol en tu equipo", d: "Análisis funcional y de sistemas, operaciones, soporte administrativo o desarrollo de producto." },
+  { icon: Code2, msg: "Hola Gustavo, vi tu portafolio y tengo un proyecto a medida para conversar.", t: "Un proyecto a medida", d: "Una herramienta, un sistema o un flujo que tu negocio necesita y todavía no existe." },
+  { icon: Handshake, msg: "Hola Gustavo, vi tu portafolio y quiero colaborar o hacerte una pregunta.", t: "Colaborar o preguntar", d: "Dudas sobre alguno de mis casos, una idea para trabajar juntos o simplemente saludar." },
 ];
 
 const pasos = [
@@ -107,6 +107,45 @@ export default function ContactoPage() {
                 </span>
                 <p className="mt-4 text-xl font-bold text-fg">{t.t}</p>
                 <p className="mt-1 text-base leading-relaxed text-muted">{t.d}</p>
+                <a
+                  href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(t.msg)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-2 font-hud text-lg uppercase text-accent-ink underline underline-offset-4"
+                >
+                  Escribir sobre esto <ArrowRight className="size-4" aria-hidden />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section className="border-t border-line py-16 sm:py-24">
+        <Container>
+          <h2 className="font-pixel text-3xl leading-tight text-fg sm:text-5xl">Otras formas de encontrarme</h2>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { t: "LinkedIn", d: "Mi perfil profesional.", h: contact.linkedin, ext: true, icon: <LinkedinIcon className="size-5" /> },
+              { t: "GitHub", d: "El código de mis proyectos.", h: contact.github, ext: true, icon: <GithubIcon className="size-5" /> },
+              { t: "YouTube", d: "Mi canal de videos.", h: youtubeUrl, ext: true, icon: <Youtube className="size-5" aria-hidden /> },
+              { t: "Blog", d: "Guías de IA y tecnología, en simple.", h: contact.blog, ext: true, icon: <Newspaper className="size-5" aria-hidden /> },
+              { t: "Newsletter", d: "Un correo por semana.", h: "/newsletter", ext: false, icon: <Newspaper className="size-5" aria-hidden /> },
+              { t: "CV en PDF", d: "Mi trayectoria en una hoja.", h: contact.cvUrl, ext: false, icon: <Download className="size-5" aria-hidden />, dl: true },
+            ].map((c) => (
+              <li key={c.t}>
+                <a
+                  href={c.h}
+                  {...(c.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  {...(c.dl ? { download: true } : {})}
+                  className="flex h-full items-start gap-4 rounded-2xl border-2 border-line bg-surface p-5 transition-colors hover:border-accent"
+                >
+                  <span className="mt-0.5 text-accent-ink">{c.icon}</span>
+                  <span>
+                    <span className="block text-lg font-bold text-fg">{c.t}{c.ext ? " ↗" : ""}</span>
+                    <span className="block text-sm text-muted">{c.d}</span>
+                  </span>
+                </a>
               </li>
             ))}
           </ul>

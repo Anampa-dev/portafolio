@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Send } from "lucide-react";
+import { Check, Copy, Send } from "lucide-react";
 import { useState } from "react";
 import { contact } from "@/data/portfolio";
 
@@ -14,6 +14,16 @@ const reasons = [
   "Otro",
 ];
 
+const hints: Record<string, string> = {
+  "Rol de Analista Funcional / Sistemas": "Cuéntame de la empresa, el puesto y qué necesitan resolver.",
+  "Rol de Operaciones": "Cuéntame de la operación, el puesto y el tamaño del equipo.",
+  "Soporte Administrativo": "Cuéntame de la empresa, el puesto y las herramientas que usan.",
+  "Desarrollo de Producto": "Cuéntame del producto, la etapa en que está y qué falta construir.",
+  "Proyecto o desarrollo a medida": "Cuéntame qué se traba hoy en tu negocio y cómo lo resuelven ahora.",
+  "Colaboración o pregunta": "Cuéntame tu idea o tu duda; si es sobre un caso, dime cuál.",
+  Otro: "Cuéntame el contexto, el problema o el rol.",
+};
+
 const field =
   "w-full rounded-xl border border-line bg-bg px-4 py-3 text-base text-fg placeholder:text-subtle transition-colors focus:border-accent-ink focus:outline-none";
 
@@ -23,9 +33,24 @@ const field =
  */
 export function ContactForm() {
   const [sent, setSent] = useState(false);
+  const [reason, setReason] = useState(reasons[0]);
+  const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
   const key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
   const enabled = Boolean(key || contact.email || contact.whatsapp);
+  // Con WhatsApp no hace falta el correo del visitante; con Web3Forms o correo sí, para poder responderle.
+  const needsEmail = Boolean(key || contact.email);
+
+  async function copy(form: HTMLFormElement | null) {
+    if (!form) return;
+    const d = new FormData(form);
+    const text = `Hola Gustavo, te escribo desde tu portafolio.\nMotivo: ${d.get("reason")}\n\n${d.get("message") || ""}\n\n— ${d.get("name") || ""}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {}
+  }
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -59,7 +84,7 @@ export function ContactForm() {
     }
     if (!contact.email && contact.whatsapp) {
       // Sin clave de Web3Forms ni correo público: el mensaje se arma y se abre en WhatsApp.
-      const text = `Hola Gustavo, te escribo desde tu portafolio.\nMotivo: ${data.get("reason")}\n\n${data.get("message")}\n\n— ${data.get("name")} (${data.get("email")})`;
+      const text = `Hola Gustavo, te escribo desde tu portafolio.\nMotivo: ${data.get("reason")}\n\n${data.get("message")}\n\n— ${data.get("name")} ${data.get("email") ? `(${data.get("email")})` : ""}`;
       window.open(`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
       setStatus("idle");
       setSent(true);
@@ -83,13 +108,13 @@ export function ContactForm() {
           <input name="name" required autoComplete="name" className={field} />
         </label>
         <label className="block">
-          <span className="mb-2 block text-sm font-medium text-muted">Tu correo</span>
-          <input name="email" type="email" required autoComplete="email" className={field} />
+          <span className="mb-2 block text-sm font-medium text-muted">Tu correo{needsEmail ? "" : " (opcional)"}</span>
+          <input name="email" type="email" required={needsEmail} autoComplete="email" className={field} />
         </label>
       </div>
       <label className="block">
         <span className="mb-2 block text-sm font-medium text-muted">Motivo</span>
-        <select name="reason" className={field} defaultValue={reasons[0]}>
+        <select name="reason" className={field} value={reason} onChange={(e) => setReason(e.target.value)}>
           {reasons.map((r) => (
             <option key={r}>{r}</option>
           ))}
@@ -101,7 +126,7 @@ export function ContactForm() {
           name="message"
           required
           rows={5}
-          placeholder="Cuéntame el contexto, el problema o el rol."
+          placeholder={hints[reason]}
           className={`${field} resize-y`}
         />
       </label>
@@ -115,6 +140,17 @@ export function ContactForm() {
         {sent ? <Check className="size-4" /> : <Send className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />}
         {status === "sending" ? "Enviando…" : sent ? (status === "ok" ? "Mensaje enviado" : "Mensaje listo en tu correo") : "Enviar mensaje"}
       </button>
+
+      {!needsEmail && (
+        <button
+          type="button"
+          onClick={(e) => copy(e.currentTarget.form)}
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-line px-6 py-3 text-sm font-semibold text-fg hover:bg-surface-2"
+        >
+          {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+          {copied ? "Mensaje copiado" : "Copiar el mensaje (por si prefieres pegarlo tú)"}
+        </button>
+      )}
 
       {!sent && !process.env.NEXT_PUBLIC_WEB3FORMS_KEY && !contact.email && contact.whatsapp && (
         <p className="text-sm text-muted">Al enviar se abrirá WhatsApp con tu mensaje ya escrito; tú decides si lo mandas.</p>
