@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const c = getCaseStudy(slug);
   if (!c) return {};
-  return { title: `${c.name} — ${c.tagline}`, description: c.summary };
+  return { title: `${c.name} — ${c.tagline}`, description: c.summary, alternates: { canonical: `/proyectos/${slug}` } };
 }
 
 /* La numeración refleja la estructura fija que comparten todos los casos. */

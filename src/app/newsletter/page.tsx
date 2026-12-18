@@ -5,6 +5,7 @@ import { Container } from "@/components/ui";
 import { blogUrl } from "@/data/portfolio";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/newsletter" },
   title: "Newsletter",
   description:
     "Newsletter de IA en simple: una idea, un prompt para copiar y una herramienta explicada sin tecnicismos. Gratis, sin spam y con baja en un clic.",

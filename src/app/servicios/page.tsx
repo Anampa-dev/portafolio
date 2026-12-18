@@ -6,6 +6,7 @@ import { contact, getCaseStudy, profile } from "@/data/portfolio";
 import { servicios } from "@/data/servicios";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/servicios" },
   title: "Servicios",
   description:
     "Qué puedo hacer por tu negocio: ordenar procesos, software a medida, sitios web con pedidos por WhatsApp y herramientas con IA. Cada servicio, con un caso real que lo respalda.",

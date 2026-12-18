@@ -5,6 +5,7 @@ import { Container } from "@/components/ui";
 import { blogUrl, contact } from "@/data/portfolio";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/recursos" },
   title: "Recursos gratis",
   description:
     "Siete herramientas gratis y sin registro que construí: carta web con pedidos por WhatsApp, página de negocio, afiches, prompts, calendario de contenido, portafolio con estilo retro y cotizador.",

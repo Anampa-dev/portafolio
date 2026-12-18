@@ -5,6 +5,7 @@ import { Container } from "@/components/ui";
 import { blogUrl, videos, youtubeUrl } from "@/data/portfolio";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/videos" },
   title: "Videos",
   description:
     "Mi canal de YouTube y los videos publicados: casos de estudio explicados en pantalla, desde el problema hasta el sistema funcionando.",

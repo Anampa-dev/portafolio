@@ -8,6 +8,7 @@ import { ButtonLink, Container } from "@/components/ui";
 import { contact, courses, profile, story } from "@/data/portfolio";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/sobre-mi" },
   title: "Sobre mí",
   description:
     "Gustavo Anampa Ventura, de Lima: de las operaciones de tienda y el soporte técnico al análisis de negocio y sistemas. Mi historia, cómo trabajo, mi formación y qué busco.",

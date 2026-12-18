@@ -5,17 +5,11 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FloatingContact } from "@/components/FloatingContact";
 import { profile } from "@/data/portfolio";
+import { siteUrl } from "@/lib/site";
 
 const familjen = Familjen_Grotesk({ subsets: ["latin"], variable: "--font-familjen", display: "swap" });
 const pixelify = Pixelify_Sans({ subsets: ["latin"], variable: "--font-pixelify", display: "swap" });
 const vt323 = VT323({ subsets: ["latin"], weight: "400", variable: "--font-vt323", display: "swap" });
-
-/* URL pública: en Vercel se toma sola; en otro hosting define NEXT_PUBLIC_SITE_URL. */
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
 
 const shareDescription =
   "Analista de negocio y sistemas en Lima. Recorre mi historia como un juego: de las operaciones y el soporte técnico al software, con casos de estudio reales.";

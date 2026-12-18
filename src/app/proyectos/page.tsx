@@ -8,6 +8,7 @@ import { ButtonLink, Container } from "@/components/ui";
 import { caseZone, contact, githubUser, publicCases, statusMeta, tallerCount } from "@/data/portfolio";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/proyectos" },
   title: "Proyectos y casos de estudio",
   description:
     "Casos de estudio de negocio y sistemas con su problema, solución, arquitectura, mi rol y el estado real de lo entregado: Citaya, Nova, SwipeLab, Pastelería Almendra y análisis de ventas retail.",

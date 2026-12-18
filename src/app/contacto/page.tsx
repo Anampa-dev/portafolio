@@ -7,6 +7,7 @@ import { Container } from "@/components/ui";
 import { contact, profile, youtubeUrl } from "@/data/portfolio";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contacto" },
   title: "Contacto",
   description:
     "Escríbeme por WhatsApp o con el formulario: roles de análisis funcional y sistemas, operaciones, desarrollo de producto, proyectos a medida o colaboraciones. Lima, Perú · remoto o presencial.",

@@ -10,6 +10,8 @@ import { ServicesTeaser } from "@/components/ServicesTeaser";
 import { LatestPosts } from "@/components/LatestPosts";
 import { LearnStrip } from "@/components/LearnStrip";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export default function HomePage() {
   return (
     <>
