@@ -1,4 +1,5 @@
 import { profile } from "@/data/portfolio";
+import { Banda } from "./Banda";
 import { Container } from "./ui";
 
 const fotos = [
@@ -27,6 +28,7 @@ export function Personal() {
             </li>
           ))}
         </ul>
+        <Banda />
       </Container>
     </section>
   );

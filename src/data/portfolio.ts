@@ -117,6 +117,15 @@ export const statusMeta: Record<ProjectStatus, { label: string; description: str
 
 /* ───────────────────────── Perfil ───────────────────────── */
 
+/** Homenaje a Shaka Ponk. Sin `url` la tarjeta se muestra sin botón. */
+export const banda = {
+  titulo: "La banda con la que crecí",
+  texto:
+    "Llevo más de 20 años escuchando a Shaka Ponk, una banda francesa que encontré por casualidad. Con ella aprendí a escuchar música, a entrenar el oído y a tocar un instrumento. Les hice un homenaje en español, desde Perú.",
+  boton: "Entrar al homenaje",
+  url: "https://how-we-kill-stars.vercel.app",
+};
+
 export const profile = {
   name: "Gustavo",
   fullName: "Gustavo Anampa Ventura",
