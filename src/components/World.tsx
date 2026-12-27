@@ -578,7 +578,7 @@ export function World() {
             onClick={toggleSound}
             aria-pressed={sound}
             aria-label={sound ? "Silenciar el sonido del juego" : "Activar el sonido del juego"}
-            className="absolute bottom-24 right-3 z-20 inline-flex items-center gap-2 border-2 border-[#f4f1ff] bg-[#0d0b24]/90 px-3 py-1.5 font-hud text-lg uppercase leading-none text-[#f4f1ff] transition-colors hover:border-[#c8f031] hover:text-[#c8f031] sm:bottom-28 sm:right-5"
+            className={`absolute right-3 z-20 ${active === 0 ? "top-20" : "bottom-24"} sm:top-auto inline-flex items-center gap-2 border-2 border-[#f4f1ff] bg-[#0d0b24]/90 px-3 py-1.5 font-hud text-lg uppercase leading-none text-[#f4f1ff] transition-colors hover:border-[#c8f031] hover:text-[#c8f031] sm:bottom-28 sm:right-5`}
           >
             {sound ? <Volume2 className="size-5" aria-hidden /> : <VolumeX className="size-5" aria-hidden />}
             Sonido: {sound ? "sí" : "no"}
