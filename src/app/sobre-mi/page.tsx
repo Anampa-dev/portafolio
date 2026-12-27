@@ -75,7 +75,7 @@ export default function SobreMiPage() {
             </div>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/fotos/gustavo-hero.webp" alt="Gustavo Anampa Ventura sonriendo en las dunas de Ica, Perú" width={900} height={900} className="mx-auto aspect-[4/5] w-full max-w-xs rotate-2 border-4 border-[#c8f031] object-cover shadow-[8px_8px_0_#3a24b0]" />
+          <img src="/fotos/gustavo-hero-640.webp" alt="Gustavo Anampa Ventura sonriendo en las dunas de Ica, Perú" width={900} height={900} className="mx-auto aspect-[4/5] w-full max-w-xs rotate-2 border-4 border-[#c8f031] object-cover shadow-[8px_8px_0_#3a24b0]" />
         </Container>
       </header>
 

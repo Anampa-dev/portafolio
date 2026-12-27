@@ -25,7 +25,7 @@ export function Summary() {
             <p className="font-hud text-xl uppercase text-[#ffd23f]">Resumen en 30 segundos</p>
             <div className="mt-3 flex items-center gap-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/fotos/gustavo-retrato.webp" alt="" width={120} height={120} loading="lazy" className="size-20 shrink-0 border-4 border-[#c8f031] object-cover shadow-[4px_4px_0_#3a24b0]" />
+              <img src="/fotos/gustavo-retrato-240.webp" alt="" width={120} height={120} loading="lazy" className="size-20 shrink-0 border-4 border-[#c8f031] object-cover shadow-[4px_4px_0_#3a24b0]" />
               <div>
                 <h2 className="font-pixel text-3xl leading-none text-fg sm:text-4xl">{profile.fullName}</h2>
                 <p className="mt-1 font-hud text-xl uppercase leading-tight text-muted">{profile.role}</p>
