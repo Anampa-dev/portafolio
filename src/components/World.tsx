@@ -320,6 +320,8 @@ export function World() {
   const [sound, setSoundState] = useState(false);
   const [canSound, setCanSound] = useState(false);
   const [view, setView] = useState({ w: 1280, h: 800 });
+  /* Hasta medir la pantalla, la escena no se muestra: si no, se dibuja con medidas falsas y "salta". */
+  const [ready, setReady] = useState(false);
 
   const wide = view.w >= 1024;
   const scale = Math.min(view.h / 100, view.w / (wide ? 170 : 115));
@@ -327,6 +329,7 @@ export function World() {
   const anchor = view.w * (wide ? 0.63 : 0.5);
   /* En móvil la escena sube para dejar sitio a la mochila */
   const lift = wide ? 0 : 58;
+  const hidden = ready ? "" : "invisible";
 
   useEffect(() => {
     setCanSound(soundSupported());
@@ -353,7 +356,10 @@ export function World() {
   }, [active, sound]);
 
   useEffect(() => {
-    const onResize = () => setView({ w: window.innerWidth, h: window.innerHeight });
+    const onResize = () => {
+      setView({ w: window.innerWidth, h: window.innerHeight });
+      setReady(true);
+    };
     onResize();
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
@@ -459,7 +465,7 @@ export function World() {
       <div ref={skyRef} className="sticky top-0 h-[100svh] overflow-hidden" style={{ background: SKY_KEYS[0].sky }}>
         {/* Cielo: banda de horizonte, estrellas, nubes, sol y luna (fijos a la pantalla) */}
         <div ref={bandRef} className="absolute inset-x-0 bottom-0 h-[60%]" aria-hidden="true" />
-        <div ref={starsRef} className="absolute inset-x-0 top-0 h-[55%]" aria-hidden="true">
+        <div ref={starsRef} className={`absolute inset-x-0 top-0 h-[55%] ${hidden}`} aria-hidden="true">
           {seededStars.map((st, i) => (
             <span
               key={i}
@@ -486,7 +492,7 @@ export function World() {
             <Pixels rows={sunRows} palette={{ y: "#ffd23f", o: "#fff3b0" }} />
           </svg>
         </div>
-        <div ref={moonRef} className="absolute right-[12%] top-[16%]" aria-hidden="true">
+        <div ref={moonRef} className={`absolute right-[12%] top-[16%] ${hidden}`} aria-hidden="true">
           <svg viewBox="0 0 7 7" shapeRendering="crispEdges" style={{ width: 7 * scale, height: 7 * scale }}>
             <Pixels rows={moonRows} palette={{ m: "#ffe9a8" }} />
           </svg>
@@ -495,7 +501,7 @@ export function World() {
         {/* Capa lejana: skyline en silueta */}
         <svg
           ref={farRef}
-          className="absolute left-0 will-change-transform"
+          className={`absolute left-0 will-change-transform ${hidden}`}
           style={{ bottom: lift, opacity: 0.6 }}
           width={FAR_W * scale}
           height={ZONE_H * scale}
@@ -509,7 +515,7 @@ export function World() {
         {/* Capa cercana: calle y locales */}
         <svg
           ref={nearRef}
-          className="absolute left-0 will-change-transform"
+          className={`absolute left-0 will-change-transform ${hidden}`}
           style={{ bottom: lift }}
           width={WORLD_W * scale}
           height={ZONE_H * scale}
@@ -531,7 +537,7 @@ export function World() {
         {/* Gustavo: siempre al centro, la calle se mueve bajo sus pies */}
         <svg
           ref={walkerRef}
-          className="walker absolute will-change-transform"
+          className={`walker absolute will-change-transform ${hidden}`}
           style={{
             left: anchor - 30 * scale,
             bottom: lift + (ZONE_H - GROUND) * scale,
