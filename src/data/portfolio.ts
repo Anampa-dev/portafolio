@@ -130,7 +130,7 @@ export const profile = {
   name: "Gustavo",
   fullName: "Gustavo Anampa Ventura",
   surname: "Anampa Ventura",
-  role: "Analista de Negocio & Sistemas · Arquitectura de Producto",
+  role: "Desarrollo web y front-end (Next.js, React, PHP/MySQL), soporte TI y análisis funcional",
   location: "Lima, Perú",
   headline: {
     lead: "De la operación",
@@ -145,7 +145,7 @@ export const profile = {
     body: "Cuéntame qué se traba en tu operación o qué producto quieres construir, y lo conversamos. Te respondo personalmente.",
   },
   availability:
-    "Disponible para roles de Analista Funcional / Sistemas, Operaciones, Soporte Administrativo o Desarrollo de Producto.",
+    "Disponible para roles de Desarrollo Web y Front-end, Soporte TI y Análisis Funcional.",
 };
 
 /**
@@ -210,7 +210,7 @@ export const githubFallback = [
   { name: "nova-vendedor-virtual-ia", description: "Nova: vendedora virtual con IA para TikTok LIVE. Lee el chat, responde con el catálogo, personaje 3D en Unity, voz y panel de control. Datos de ejemplo.", language: "JavaScript" },
   { name: "SwipeLab", description: "Agente Android (AccessibilityService + Compose) que lee los perfiles que aparecen en otras apps, aplica tus filtros y explica cada decisión en una capa flotante.", language: "Kotlin" },
   { name: "Bocaditos-ALMENDRA", description: "Carta web de una pastelería de Lima con armado de pedidos por WhatsApp (HTML, CSS y JS sin dependencias).", language: "JavaScript", homepage: "https://anampa-dev.github.io/Bocaditos-ALMENDRA/" },
-  { name: "analisis-ventas-retail-sql", description: "Análisis de ventas retail con SQL (DuckDB): modelo estrella, KPIs, estacionalidad, surtido, mermas y clientes, con tablero web.", language: "JavaScript" },
+  { name: "analisis-ventas-retail-sql", description: "Análisis de ventas retail con SQL (DuckDB): modelo estrella, KPIs, estacionalidad, surtido, mermas y clientes, con tablero web.", language: "JavaScript", homepage: "https://anampa-dev.github.io/analisis-ventas-retail-sql/" },
 ];
 
 export const navItems: LinkItem[] = [
@@ -232,11 +232,11 @@ export const caseStudies: CaseStudy[] = [
     name: "Citaya",
     tagline: "Plataforma SaaS de reservas y agendamiento",
     category: "SaaS · Gestión de Citas · Orquestación de Producto",
-    status: "produccion",
+    status: "prototipo",
     summary:
       "SaaS multi-negocio de reservas online para barberías, peluquerías, estética o fisioterapia: web pública por negocio, panel de gestión y zona privada del cliente, sobre PostgreSQL sin reservas dobles.",
     stack: ["Next.js (App Router)", "TypeScript", "Tailwind CSS 4", "PostgreSQL", "RLS", "PWA", "node:test", "GitHub", "CHESIA Workspace", "Claude Code"],
-    links: [{ label: "citaya.chesia.app", href: "https://citaya.chesia.app" }],
+    links: [],
     context: {
       problem:
         "Los negocios de servicios (salones, consultorios, estudios) manejan su agenda con mensajes, cuadernos u hojas sueltas. Cada cambio de horario, cancelación o confirmación depende de una persona respondiendo a mano, lo que genera cruces de citas, huecos no aprovechados y una experiencia inconsistente para el cliente final.",
@@ -314,9 +314,9 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     delivery: {
-      statusNote: "Publicada en citaya.chesia.app con un negocio de demostración.",
+      statusNote: "Construida y probada con un negocio de demostración. La demo pública no está disponible ahora mismo.",
       deliverables: [
-        "Web pública, panel de gestión y zona de cliente en producción.",
+        "Web pública, panel de gestión y zona de cliente.",
         "Modelo de datos multi-negocio con aislamiento y sin reservas dobles.",
         "Suites de pruebas automatizadas y guía de despliegue con vuelta atrás.",
         "Documentación de historias de reserva y pruebas manuales.",
@@ -433,7 +433,10 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Análisis de 1,067,371 líneas de factura reales de un minorista del Reino Unido (2009–2011): modelo estrella en DuckDB, consultas SQL comentadas, KPIs comerciales y un tablero web con hallazgos y recomendaciones.",
     stack: ["SQL", "DuckDB", "Node.js", "HTML", "CSS", "JavaScript (SVG)", "Git / GitHub"],
-    links: [{ label: "Código y SQL en GitHub", href: "https://github.com/Anampa-dev/analisis-ventas-retail-sql" }],
+    links: [
+      { label: "Tablero en vivo", href: "https://anampa-dev.github.io/analisis-ventas-retail-sql/" },
+      { label: "Código y SQL en GitHub", href: "https://github.com/Anampa-dev/analisis-ventas-retail-sql" },
+    ],
     context: {
       problem:
         "Un minorista online de artículos de regalo y hogar cerró dos años comerciales casi iguales (venta neta +1.4 %). Antes de planificar el siguiente, la pregunta era de dónde vino ese crecimiento, qué categorías empujan o frenan y dónde se pierde venta o mercadería.",
@@ -1005,7 +1008,7 @@ export const story: StoryLevel[] = [
     level: "05",
     title: "Modo equipo",
     place: "Citaya · CHESIA",
-    text: "Con el equipo de CHESIA llevamos a producción un SaaS de reservas multi-negocio. Mi parte: reglas de negocio, verificación funcional de los flujos y orquestación del desarrollo con agentes de IA.",
+    text: "Con el equipo de CHESIA construimos un SaaS de reservas multi-negocio. Mi parte: reglas de negocio, verificación funcional de los flujos y orquestación del desarrollo con agentes de IA.",
     loot: ["Reglas de negocio", "QA funcional", "Orquestación con IA"],
     skills: ["Reglas de negocio", "Row-Level Security", "Tailwind CSS", "Pruebas automatizadas", "Git / GitHub", "Claude Code", "Codex", "Gemini"],
     caseSlug: "citaya",
@@ -1015,7 +1018,7 @@ export const story: StoryLevel[] = [
     level: "06",
     title: "¿Continuar?",
     place: "Lima, Perú · Disponible",
-    text: "La siguiente misión puede ser en tu equipo: análisis funcional, sistemas, operaciones o producto. Presiona SÍ y conversemos.",
+    text: "La siguiente misión puede ser en tu equipo: desarrollo web, soporte TI o análisis funcional. Presiona SÍ y conversemos.",
     loot: [],
     skills: [],
   },

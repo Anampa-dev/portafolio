@@ -12,7 +12,7 @@ const pixelify = Pixelify_Sans({ subsets: ["latin"], variable: "--font-pixelify"
 const vt323 = VT323({ subsets: ["latin"], weight: "400", variable: "--font-vt323", display: "swap" });
 
 const shareDescription =
-  "Analista de negocio y sistemas en Lima. Recorre mi historia como un juego: de las operaciones y el soporte técnico al software, con casos de estudio reales.";
+  "Desarrollo web y front-end, soporte TI y análisis funcional en Lima. Recorre mi historia como un juego: de las operaciones y el soporte técnico al software, con casos de estudio reales.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

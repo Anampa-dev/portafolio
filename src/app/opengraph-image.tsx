@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/data/portfolio";
 
-export const alt = `${profile.fullName} — Analista de negocio y sistemas · De la operación al software`;
+export const alt = `${profile.fullName} — Desarrollo web y front-end · De la operación al software`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

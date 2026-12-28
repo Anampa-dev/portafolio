@@ -5,6 +5,7 @@ import { useState } from "react";
 import { contact } from "@/data/portfolio";
 
 const reasons = [
+  "Desarrollo web / front-end",
   "Rol de Analista Funcional / Sistemas",
   "Rol de Operaciones",
   "Soporte Administrativo",
@@ -15,6 +16,7 @@ const reasons = [
 ];
 
 const hints: Record<string, string> = {
+  "Desarrollo web / front-end": "Cuéntame de la empresa, el puesto y la tecnología que usan.",
   "Rol de Analista Funcional / Sistemas": "Cuéntame de la empresa, el puesto y qué necesitan resolver.",
   "Rol de Operaciones": "Cuéntame de la operación, el puesto y el tamaño del equipo.",
   "Soporte Administrativo": "Cuéntame de la empresa, el puesto y las herramientas que usan.",
