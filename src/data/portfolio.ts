@@ -236,7 +236,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "SaaS multi-negocio de reservas online para barberías, peluquerías, estética o fisioterapia: web pública por negocio, panel de gestión y zona privada del cliente, sobre PostgreSQL sin reservas dobles.",
     stack: ["Next.js (App Router)", "TypeScript", "Tailwind CSS 4", "PostgreSQL", "RLS", "PWA", "node:test", "GitHub", "CHESIA Workspace", "Claude Code"],
-    links: [{ label: "Ver la demo", href: "https://citaya-demo.vercel.app/" }],
+    links: [{ label: "Ver adaptación para una escuela de danza", href: "https://citaya-demo.vercel.app/" }],
     context: {
       problem:
         "Los negocios de servicios (salones, consultorios, estudios) manejan su agenda con mensajes, cuadernos u hojas sueltas. Cada cambio de horario, cancelación o confirmación depende de una persona respondiendo a mano, lo que genera cruces de citas, huecos no aprovechados y una experiencia inconsistente para el cliente final.",
@@ -314,7 +314,7 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
     delivery: {
-      statusNote: "Construida y probada con un negocio de demostración. La demo pública está en citaya-demo.vercel.app, con datos ficticios.",
+      statusNote: "Construida y probada con un negocio de demostración. La versión en línea está en citaya-demo.vercel.app: una adaptación para una escuela de danza, con reserva de clases con cupos, en revisión.",
       deliverables: [
         "Web pública, panel de gestión y zona de cliente.",
         "Modelo de datos multi-negocio con aislamiento y sin reservas dobles.",
