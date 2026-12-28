@@ -606,7 +606,7 @@ export function World() {
               {profile.name.toUpperCase()}{" "}
               <span className="mt-1 block text-[clamp(1.6rem,6vw,4.25rem)] leading-none text-fg [text-shadow:3px_3px_0_#3a24b0]">{profile.surname.toUpperCase()}</span>
             </h1>
-            <p className="mt-4 font-hud text-2xl uppercase leading-tight text-fg sm:text-3xl">{profile.role}</p>
+            <p className="mt-4 font-hud text-lg uppercase leading-tight text-fg sm:text-3xl">{profile.role}</p>
             <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-muted sm:text-lg">
               ¿Cómo alguien que pasó por tiendas, soporte técnico y logística terminó diseñando sistemas? Desliza y camina conmigo.
             </p>
