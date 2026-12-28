@@ -159,7 +159,7 @@ export default function ContactoPage() {
           <ol className="mt-8 grid gap-4 md:grid-cols-3">
             {pasos.map((p) => (
               <li key={p.n} className="rounded-2xl border-2 border-line p-6">
-                <span className="font-pixel text-4xl text-accent-ink tabular-nums">{p.n}</span>
+                <span className="font-sans font-extrabold text-4xl text-accent-ink tabular-nums">{p.n}</span>
                 <p className="mt-2 text-xl font-bold text-fg">{p.t}</p>
                 <p className="mt-1 text-base leading-relaxed text-muted">{p.d}</p>
               </li>

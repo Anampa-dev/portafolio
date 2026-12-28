@@ -786,7 +786,7 @@ export const approach = {
         "Integración de servicios por HTTP",
         "Automatización de procesos",
       ],
-      tools: ["PostgreSQL", "MySQL", "Supabase", "SQL / DuckDB", "Node.js", "Unity", "OBS", "PowerShell", "Kotlin", "Git", "GitHub"],
+      tools: ["WordPress", "PostgreSQL", "MySQL", "Supabase", "SQL / DuckDB", "Node.js", "Unity", "OBS", "PowerShell", "Kotlin", "Git", "GitHub"],
       evidence: [
         { slug: "citaya", note: "PostgreSQL multi-negocio con aislamiento por RLS y sin reservas dobles" },
         { slug: "nova-vendedor-ia", note: "piezas locales desacopladas por HTTP y un catálogo como fuente única de verdad" },
@@ -889,7 +889,7 @@ export const timeline: TimelineItem[] = [
   {
     org: "Supermercados Peruanos (Mass)",
     role: "Supervisor Retail · operaciones de tienda",
-    period: "Ene. 2016 – Ene. 2019",
+    period: "Ene. 2016 – Dic. 2018",
     type: "operativo",
     status: "Experiencia laboral",
     summary:

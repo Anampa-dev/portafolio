@@ -53,7 +53,7 @@ export function Summary() {
                 <div key={s.l} className="border-l-4 border-[#c8f031] pl-4">
                   <dt className="sr-only">{s.l}</dt>
                   <dd>
-                    <span className="block font-pixel text-5xl leading-none text-fg tabular-nums">{s.n}</span>
+                    <span className="block font-sans font-extrabold text-5xl leading-none text-fg tabular-nums">{s.n}</span>
                     <span className="mt-1 block font-hud text-lg uppercase leading-tight text-subtle">{s.l}</span>
                   </dd>
                 </div>

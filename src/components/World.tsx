@@ -275,7 +275,7 @@ function Backpack({ active }: { active: number }) {
       <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-2.5 sm:px-6 sm:py-3">
         <div className="shrink-0 text-[#f4f1ff]">
           <p className="font-hud text-base uppercase leading-none text-[#ffd23f] sm:text-lg">Mochila</p>
-          <p className="font-pixel text-2xl leading-none tabular-nums sm:text-3xl">
+          <p className="font-sans font-extrabold text-2xl leading-none tabular-nums sm:text-3xl">
             {collected.length}
             <span className="text-base text-[#9690c2] sm:text-lg">/{TOTAL_SKILLS}</span>
           </p>

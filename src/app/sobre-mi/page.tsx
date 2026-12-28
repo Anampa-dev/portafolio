@@ -98,7 +98,7 @@ export default function SobreMiPage() {
           <dl className="grid grid-cols-2 gap-6 md:grid-cols-4">
             {cifras.map((c) => (
               <div key={c.l} className="border-l-4 border-[#c8f031] pl-4">
-                <dd className="font-pixel text-5xl leading-none text-fg tabular-nums">{c.n}</dd>
+                <dd className="font-sans font-extrabold text-5xl leading-none text-fg tabular-nums">{c.n}</dd>
                 <dt className="mt-1 font-hud text-lg uppercase leading-tight text-subtle">{c.l}</dt>
               </div>
             ))}

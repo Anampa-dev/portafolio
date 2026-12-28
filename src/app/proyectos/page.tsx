@@ -71,7 +71,7 @@ export default function ProyectosPage() {
               <div key={s.l} className="border-l-4 border-accent pl-4">
                 <dt className="sr-only">{s.l}</dt>
                 <dd>
-                  <span className="block font-pixel text-4xl leading-none text-fg tabular-nums">{s.n}</span>
+                  <span className="block font-sans font-extrabold text-4xl leading-none text-fg tabular-nums">{s.n}</span>
                   <span className="mt-1 block font-hud text-lg uppercase text-subtle">{s.l}</span>
                 </dd>
               </div>
@@ -114,7 +114,7 @@ export default function ProyectosPage() {
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {pasos.map((p) => (
               <li key={p.n} className="rounded-2xl border border-line bg-surface p-5">
-                <span className="font-pixel text-3xl text-accent-ink tabular-nums">{p.n}</span>
+                <span className="font-sans font-extrabold text-3xl text-accent-ink tabular-nums">{p.n}</span>
                 <p className="mt-2 text-lg font-bold text-fg">{p.t}</p>
                 <p className="mt-1 text-base leading-snug text-muted">{p.d}</p>
               </li>

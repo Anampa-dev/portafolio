@@ -79,7 +79,7 @@ export default function RecursosPage() {
               { n: "100%", l: "en tu navegador" },
             ].map((c) => (
               <div key={c.l} className="border-l-4 border-[#c8f031] pl-4">
-                <dd className="font-pixel text-4xl leading-none text-fg tabular-nums">{c.n}</dd>
+                <dd className="font-sans font-extrabold text-4xl leading-none text-fg tabular-nums">{c.n}</dd>
                 <dt className="mt-1 font-hud text-lg uppercase leading-tight text-subtle">{c.l}</dt>
               </div>
             ))}
@@ -107,7 +107,7 @@ export default function RecursosPage() {
           <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {recursos.map((r, i) => (
               <li key={r.id} id={r.id} className="flex scroll-mt-24 flex-col rounded-2xl border border-line bg-surface p-6 target:border-accent target:shadow-[0_0_0_3px_var(--accent)]">
-                <span className="font-pixel text-3xl text-accent-ink tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-sans font-extrabold text-3xl text-accent-ink tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 <h2 className="mt-2 text-xl font-bold text-fg">{r.t}</h2>
                 <p className="mt-2 text-base leading-relaxed text-muted">{r.d}</p>
                 <p className="mt-3 font-hud text-lg uppercase leading-tight text-accent-2-ink">Para: {r.para}</p>
